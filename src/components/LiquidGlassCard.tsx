@@ -13,15 +13,15 @@ export interface LiquidGlassCardProps {
 
 const PAD_MAP = {
   none: '',
-  sm: 'p-3.5 sm:p-4',
-  md: 'p-4 sm:p-5',
+  sm: 'p-4 sm:p-5',
+  md: 'p-5 sm:p-6',
   lg: 'p-6 sm:p-8',
 } as const;
 
 /**
- * Unified Biotech Lab Machined Liquid Glass Double-Bezel container.
- * Uses consistent 14px outer tray -> 10px refractive inner core with pointer-tracked
- * optical sheen and subtle architectural '+' corner registration crosshairs.
+ * Seamless Organic Apple Liquid Glass Surface.
+ * Eliminates harsh square corners in favor of fluid 28px/23px concentric refractive glass,
+ * specular edge refraction, and pointer-tracked caustic light sheen.
  */
 export function LiquidGlassCard({
   children,
@@ -29,14 +29,13 @@ export function LiquidGlassCard({
   coreClassName,
   padding = 'md',
   interactive = false,
-  crosshairs = true,
 }: LiquidGlassCardProps) {
   return (
     <div
       className={twMerge(
         clsx(
           'liquid-glass-shell',
-          interactive && 'hover:border-[var(--accent-cobalt)]/60 hover:-translate-y-[1px] cursor-pointer',
+          interactive && 'hover:border-[var(--accent-cobalt)]/50 hover:-translate-y-[1px] cursor-pointer',
           className
         )
       )}
@@ -50,22 +49,6 @@ export function LiquidGlassCard({
           )
         )}
       >
-        {crosshairs && (
-          <>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute top-1.5 left-2 z-20 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
-            >
-              +
-            </span>
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute top-1.5 right-2 z-20 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
-            >
-              +
-            </span>
-          </>
-        )}
         <div className="relative z-10 h-full w-full">{children}</div>
       </div>
     </div>

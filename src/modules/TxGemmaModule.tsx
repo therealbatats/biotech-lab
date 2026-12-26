@@ -462,7 +462,7 @@ export function TxGemmaModule({
               value={compoundQuery}
               onChange={(e) => setCompoundQuery(e.target.value)}
               placeholder="Search small molecule in PubChem / ChEMBL (e.g. Osimertinib, Sotorasib, Imatinib)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-[8px] text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
             />
           </div>
           <SplitCurtainButton
@@ -510,7 +510,7 @@ export function TxGemmaModule({
         </div>
 
         {compoundError && (
-          <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+          <div className="mt-3 rounded-[20px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
             <WarningCircle size={15} weight="regular" />
             {compoundError}
           </div>
@@ -523,16 +523,16 @@ export function TxGemmaModule({
         <LiquidGlassCard className="lg:col-span-4" padding="md" crosshairs>
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] text-[var(--ink-muted)]">06.A</span>
+              <span className="font-mono text-[10px] text-[var(--ink-muted)]"></span>
               <h2 className="text-sm font-medium text-[var(--ink-primary)] truncate">{compound.name}</h2>
             </div>
             <span className="font-mono text-[11px] text-[var(--ink-secondary)]">{compound.formula}</span>
           </div>
 
           {/* 2D Depiction Frame */}
-          <div className="relative h-44 rounded-[10px] border border-[var(--hairline)] bg-white/95 dark:bg-white/[0.94] flex items-center justify-center overflow-hidden p-3">
+          <div className="relative h-44 rounded-[20px] border border-[var(--hairline)] bg-white/95 dark:bg-white/[0.94] flex items-center justify-center overflow-hidden p-3">
             {loadingCompound ? (
-              <div className="w-28 h-28 rounded-[8px] bg-slate-200 animate-pulse" />
+              <div className="w-28 h-28 rounded-full bg-slate-200 animate-pulse" />
             ) : compound.image2DUrl && !imgFailed ? (
               <img
                 src={compound.image2DUrl}
@@ -615,7 +615,7 @@ export function TxGemmaModule({
                 {copiedSmiles ? 'Copied' : 'Copy SMILES'}
               </button>
             </div>
-            <div className="rounded-[8px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-2.5 py-1.5 font-mono text-[10px] text-[var(--ink-secondary)] truncate">
+            <div className="rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-2.5 py-1.5 font-mono text-[10px] text-[var(--ink-secondary)] truncate">
               {compound.smiles || 'Unavailable'}
             </div>
             <div className="flex items-center justify-between text-[10px] font-mono text-[var(--ink-muted)]">
@@ -629,7 +629,7 @@ export function TxGemmaModule({
         <LiquidGlassCard className="lg:col-span-4" padding="md" crosshairs>
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] text-[var(--ink-muted)]">06.B</span>
+              <span className="font-mono text-[10px] text-[var(--ink-muted)]"></span>
               <h2 className="text-sm font-medium text-[var(--ink-primary)]">3D Conformer Viewport</h2>
             </div>
             <span className="baseline-chip">
@@ -639,7 +639,7 @@ export function TxGemmaModule({
           </div>
 
           {loadingCompound ? (
-            <div className="h-[305px] rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-stage)] animate-pulse flex items-center justify-center">
+            <div className="h-[305px] rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-stage)] animate-pulse flex items-center justify-center">
               <span className="font-mono text-xs text-[var(--ink-muted)]">Loading 3D conformer coordinates...</span>
             </div>
           ) : (
@@ -662,7 +662,7 @@ export function TxGemmaModule({
         <LiquidGlassCard className="lg:col-span-4" padding="md" crosshairs>
           <div className="flex items-center justify-between gap-2 mb-2">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] text-[var(--ink-muted)]">06.C</span>
+              <span className="font-mono text-[10px] text-[var(--ink-muted)]"></span>
               <h2 className="text-sm font-medium text-[var(--ink-primary)]">6-Axis ADMET Radar</h2>
             </div>
             <div className="flex items-center gap-2 font-mono text-[9.5px] text-[var(--ink-muted)]">
@@ -677,7 +677,7 @@ export function TxGemmaModule({
             </div>
           </div>
 
-          <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
+          <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
             <svg
               viewBox="0 0 290 264"
               className="w-full h-auto block select-none"
@@ -808,7 +808,7 @@ export function TxGemmaModule({
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] text-[var(--ink-muted)]">FIG 06.D</span>
+                <span className="font-mono text-[10px] text-[var(--ink-muted)]"></span>
                 <h2 className="text-sm font-medium text-[var(--ink-primary)]">
                   ChEMBL Target Bioactivity Potency (Log-Scale nM)
                 </h2>
@@ -823,11 +823,11 @@ export function TxGemmaModule({
           {loadingCompound ? (
             <div className="space-y-3 animate-pulse py-4">
               {[0, 1, 2, 3].map((k) => (
-                <div key={k} className="h-11 rounded-[8px] bg-[var(--hairline)]/60" />
+                <div key={k} className="h-11 rounded-full bg-[var(--hairline)]/60" />
               ))}
             </div>
           ) : bioassayBars.length === 0 ? (
-            <div className="rounded-[10px] border border-dashed border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-6 text-center space-y-1.5">
+            <div className="rounded-[20px] border border-dashed border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-6 text-center space-y-1.5">
               <p className="text-xs font-medium text-[var(--ink-primary)]">
                 No quantitative IC50/Ki records returned by ChEMBL for {compound.name}.
               </p>
@@ -836,7 +836,7 @@ export function TxGemmaModule({
               </p>
             </div>
           ) : (
-            <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5 space-y-3">
+            <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5 space-y-3">
               {/* Log-scale ruler header */}
               <div className="flex items-center justify-between font-mono text-[9.5px] text-[var(--ink-muted)] px-1 border-b border-[var(--hairline)] pb-1.5">
                 <span>10 uM (pAct 5)</span>
@@ -856,7 +856,7 @@ export function TxGemmaModule({
                       onMouseEnter={() => setHoveredAssayIdx(idx)}
                       onMouseLeave={() => setHoveredAssayIdx(null)}
                       className={clsx(
-                        'rounded-[8px] border p-2.5 transition-colors',
+                        'rounded-full border p-2.5 transition-colors',
                         isHov
                           ? 'border-[var(--accent-cobalt)]/60 bg-[var(--accent-cobalt-soft)]/40'
                           : 'border-[var(--hairline)] bg-[var(--surface-glass-pill)]/35'
@@ -911,7 +911,7 @@ export function TxGemmaModule({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-3">
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] text-[var(--ink-muted)]">FIG 06.E</span>
+                <span className="font-mono text-[10px] text-[var(--ink-muted)]"></span>
                 <h2 className="text-sm font-medium text-[var(--ink-primary)]">
                   Open Targets Target-Disease Evidence
                 </h2>
@@ -934,7 +934,7 @@ export function TxGemmaModule({
                 value={geneQuery}
                 onChange={(e) => setGeneQuery(e.target.value)}
                 placeholder="Gene (EGFR)"
-                className="px-3 py-1.5 rounded-[8px] text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-cobalt)] w-28"
+                className="px-3 py-1.5 rounded-full text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-cobalt)] w-28"
               />
               <button
                 type="submit"
@@ -988,7 +988,7 @@ export function TxGemmaModule({
           )}
 
           {otError && (
-            <div className="mb-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">
+            <div className="mb-3 rounded-[20px] border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">
               {otError}
             </div>
           )}
@@ -996,11 +996,11 @@ export function TxGemmaModule({
           {loadingOt ? (
             <div className="space-y-2.5 animate-pulse py-3">
               {[0, 1, 2, 3, 4].map((k) => (
-                <div key={k} className="h-10 rounded-[8px] bg-[var(--hairline)]/60" />
+                <div key={k} className="h-10 rounded-full bg-[var(--hairline)]/60" />
               ))}
             </div>
           ) : (
-            <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 space-y-2.5">
+            <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 space-y-2.5">
               {/* Evidence Channel Legend */}
               <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--hairline)] font-mono text-[9.5px] text-[var(--ink-muted)]">
                 <span>Disease Indication</span>
@@ -1020,7 +1020,7 @@ export function TxGemmaModule({
                     onMouseEnter={() => setHoveredDiseaseIdx(idx)}
                     onMouseLeave={() => setHoveredDiseaseIdx(null)}
                     className={clsx(
-                      'rounded-[8px] border px-3 py-2 transition-colors',
+                      'rounded-full border px-3 py-2 transition-colors',
                       isHov
                         ? 'border-[var(--accent-cobalt)]/60 bg-[var(--accent-cobalt-soft)]/35'
                         : 'border-[var(--hairline)] bg-[var(--surface-glass-pill)]/30'
@@ -1084,7 +1084,7 @@ export function TxGemmaModule({
           </div>
 
           {/* Machined Mode Toggle Switcher */}
-          <div className="liquid-glass-pill inline-flex p-1 rounded-[10px] self-start lg:self-auto">
+          <div className="liquid-glass-pill inline-flex p-1 rounded-[20px] self-start lg:self-auto">
             {(
               [
                 { id: 'txgemma', label: 'TxGemma Preclinical ADMET' },
@@ -1101,7 +1101,7 @@ export function TxGemmaModule({
                     setReasonMode(m.id);
                   }}
                   className={clsx(
-                    'relative px-3.5 py-1.5 rounded-[8px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer active:scale-[0.965]',
+                    'relative px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer active:scale-[0.965]',
                     isActive ? 'text-white' : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   )}
                 >
@@ -1109,7 +1109,7 @@ export function TxGemmaModule({
                     <motion.span
                       layoutId="tx-mode-pill"
                       transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
-                      className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
+                      className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
                     />
                   )}
                   <span className="relative z-10 whitespace-nowrap">{m.label}</span>
@@ -1140,7 +1140,7 @@ export function TxGemmaModule({
           ))}
         </div>
 
-        <div className="rounded-[10px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-3">
+        <div className="rounded-[20px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-3">
           <textarea
             value={promptInput}
             onChange={(e) => setPromptInput(e.target.value)}
@@ -1180,14 +1180,14 @@ export function TxGemmaModule({
         </div>
 
         {reasonError && (
-          <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+          <div className="mt-3 rounded-[20px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
             <WarningCircle size={15} weight="regular" />
             {reasonError}
           </div>
         )}
 
         {loadingReason && (
-          <div className="mt-4 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-4 space-y-2.5 animate-pulse">
+          <div className="mt-4 rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-4 space-y-2.5 animate-pulse">
             <div className="h-4 w-44 rounded bg-[var(--hairline-strong)]" />
             <div className="h-3.5 w-full rounded bg-[var(--hairline)]" />
             <div className="h-3.5 w-5/6 rounded bg-[var(--hairline)]" />
@@ -1196,7 +1196,7 @@ export function TxGemmaModule({
         )}
 
         {reasonResult && !loadingReason && (
-          <div className="mt-4 rounded-[10px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-4 space-y-3">
+          <div className="mt-4 rounded-[20px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--hairline)]">
               <div className="flex items-center gap-2">
                 <span className="baseline-chip border-[var(--accent-cobalt)]/45 text-[var(--accent-cobalt)] dark:text-sky-300">

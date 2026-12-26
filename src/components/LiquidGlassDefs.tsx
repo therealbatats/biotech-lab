@@ -1,9 +1,8 @@
 import React, { useEffect } from 'react';
 
 /**
- * Hidden global SVG optical filters for subtle Apple Liquid Glass surface refraction
- * + lightweight GPU pointer-sheen tracker updating `--mx` / `--my` on `.apple-liquid-glass` cards
- * without triggering React re-renders.
+ * Global SVG optical refraction filters for the Liquid Glass mouse droplet & surfaces
+ * + lightweight GPU pointer-sheen tracker updating `--mx` / `--my` on `.apple-liquid-glass`.
  */
 export function LiquidGlassDefs() {
   useEffect(() => {
@@ -28,19 +27,19 @@ export function LiquidGlassDefs() {
       focusable="false"
     >
       <defs>
-        <filter id="apple-liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%">
+        <filter id="liquid-mouse-refract" x="-20%" y="-20%" width="140%" height="140%">
           <feTurbulence
             type="fractalNoise"
-            baseFrequency="0.014 0.018"
+            baseFrequency="0.025 0.025"
             numOctaves="2"
-            seed="7"
+            seed="11"
             result="noise"
           />
-          <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
+          <feGaussianBlur in="noise" stdDeviation="3" result="smoothNoise" />
           <feDisplacementMap
             in="SourceGraphic"
-            in2="softNoise"
-            scale="8"
+            in2="smoothNoise"
+            scale="10"
             xChannelSelector="R"
             yChannelSelector="G"
           />

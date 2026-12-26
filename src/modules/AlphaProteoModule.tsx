@@ -745,7 +745,7 @@ export function AlphaProteoModule({
             <div
               role="tablist"
               aria-label="AlphaProteo module workspaces"
-              className="liquid-glass-pill inline-flex flex-wrap lg:flex-nowrap p-1 rounded-[10px]"
+              className="liquid-glass-pill inline-flex flex-wrap lg:flex-nowrap p-1 rounded-[20px]"
             >
               {(
                 [
@@ -767,7 +767,7 @@ export function AlphaProteoModule({
                       setActiveTab(tab.id);
                     }}
                     className={clsx(
-                      'relative px-3.5 py-2 rounded-[8px] text-xs font-medium tracking-[-0.01em] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer active:scale-[0.965]',
+                      'relative px-3.5 py-2 rounded-full text-xs font-medium tracking-[-0.01em] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer active:scale-[0.965]',
                       isActive ? 'text-white' : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     )}
                   >
@@ -775,7 +775,7 @@ export function AlphaProteoModule({
                       <motion.span
                         layoutId="ap-active-tab-pill"
                         transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
-                        className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
+                        className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
                       />
                     )}
                     <Icon size={14} weight="regular" className="relative z-10 shrink-0" />
@@ -847,7 +847,7 @@ export function AlphaProteoModule({
                       value={customAccInput}
                       onChange={(e) => setCustomAccInput(e.target.value)}
                       placeholder="UniProt ID (e.g. P01375)"
-                      className="pl-8 pr-3 py-1.5 rounded-[8px] text-xs font-mono bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-44"
+                      className="pl-8 pr-3 py-1.5 rounded-full text-xs font-mono bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-44"
                     />
                   </div>
                   <button
@@ -861,7 +861,7 @@ export function AlphaProteoModule({
               </div>
 
               {targetError && (
-                <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+                <div className="mt-3 rounded-[20px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
                   <WarningCircle size={15} weight="regular" />
                   {targetError}
                 </div>
@@ -907,7 +907,7 @@ export function AlphaProteoModule({
                   </div>
 
                   {loadingTarget ? (
-                    <div className="h-[440px] rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-stage)] animate-pulse flex items-center justify-center">
+                    <div className="h-[440px] rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-stage)] animate-pulse flex items-center justify-center">
                       <span className="font-mono text-xs text-[var(--ink-muted)]">
                         Fetching AlphaFold DB structure coordinates for {targetAccession}...
                       </span>
@@ -961,7 +961,7 @@ export function AlphaProteoModule({
                     </div>
 
                     {hotspots.length === 0 ? (
-                      <div className="rounded-[10px] border border-dashed border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] px-3.5 py-3 text-xs text-[var(--ink-muted)] font-mono">
+                      <div className="rounded-[20px] border border-dashed border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] px-3.5 py-3 text-xs text-[var(--ink-muted)] font-mono">
                         No hotspot residues selected. Click residues on the 3D surface above or use Suggest Patch.
                       </div>
                     ) : (
@@ -1023,25 +1023,25 @@ export function AlphaProteoModule({
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
+                    <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
                       <div className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">Max Patch Span</div>
                       <div className="mt-1 font-editorial text-2xl text-[var(--ink-primary)] tabular-nums">
                         {hotspotGeometry.maxSpanA.toFixed(1)} A
                       </div>
                     </div>
-                    <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
+                    <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
                       <div className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">Mean Pairwise</div>
                       <div className="mt-1 font-editorial text-2xl text-[var(--ink-primary)] tabular-nums">
                         {hotspotGeometry.meanPairwiseA.toFixed(1)} A
                       </div>
                     </div>
-                    <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
+                    <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
                       <div className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">Est. Area</div>
                       <div className="mt-1 font-editorial text-2xl text-[var(--ink-primary)] tabular-nums">
                         {hotspotGeometry.approxAreaA2} A^2
                       </div>
                     </div>
-                    <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
+                    <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
                       <div className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">Patch pLDDT</div>
                       <div className="mt-1 font-editorial text-2xl text-[var(--accent-cobalt)] dark:text-sky-300 tabular-nums">
                         {hotspotGeometry.meanPlddt.toFixed(1)}
@@ -1247,7 +1247,7 @@ export function AlphaProteoModule({
                     </button>
                   </div>
 
-                  <pre className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 font-mono text-[10.5px] leading-relaxed text-[var(--ink-secondary)] max-h-56 overflow-auto">
+                  <pre className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 font-mono text-[10.5px] leading-relaxed text-[var(--ink-secondary)] max-h-56 overflow-auto">
                     {pipelineSpecJson}
                   </pre>
 
@@ -1355,7 +1355,7 @@ export function AlphaProteoModule({
               )}
 
               {foldseekError && (
-                <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
+                <div className="mt-3 rounded-[20px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2">
                     <WarningCircle size={15} weight="regular" />
                     {foldseekError}
@@ -1379,7 +1379,7 @@ export function AlphaProteoModule({
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-[var(--ink-muted)]">FIG 05.B</span>
+                    <span className="font-mono text-[10px] text-[var(--ink-muted)]"></span>
                     <h3 className="text-sm font-medium text-[var(--ink-primary)]">
                       Alignment Probability vs Query Coverage
                     </h3>
@@ -1401,7 +1401,7 @@ export function AlphaProteoModule({
                 </div>
               </div>
 
-              <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2.5">
+              <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2.5">
                 <svg
                   viewBox={`0 0 ${fsW} ${fsH}`}
                   className="w-full h-auto block select-none"
@@ -1567,7 +1567,7 @@ export function AlphaProteoModule({
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)]">
+              <div className="overflow-x-auto rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)]">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[var(--hairline)] bg-[var(--surface-glass-pill)]/55 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
@@ -1703,7 +1703,7 @@ export function AlphaProteoModule({
                       value={stringGeneInput}
                       onChange={(e) => setStringGeneInput(e.target.value)}
                       placeholder="Human gene symbol (e.g. TP53)"
-                      className="pl-9 pr-3.5 py-2 rounded-[8px] text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-52"
+                      className="pl-9 pr-3.5 py-2 rounded-full text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-52"
                     />
                   </div>
                   <SplitCurtainButton
@@ -1756,7 +1756,7 @@ export function AlphaProteoModule({
               </div>
 
               {stringError && (
-                <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
+                <div className="mt-3 rounded-[20px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
                   <WarningCircle size={15} weight="regular" />
                   {stringError}
                 </div>
@@ -1770,7 +1770,7 @@ export function AlphaProteoModule({
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] text-[var(--ink-muted)]">FIG 05.C</span>
+                      <span className="font-mono text-[10px] text-[var(--ink-muted)]"></span>
                       <h3 className="text-sm font-medium text-[var(--ink-primary)]">
                         {stringGraph.focalName} Human Interactome (Homo sapiens / 9606)
                       </h3>
@@ -1785,13 +1785,13 @@ export function AlphaProteoModule({
                 </div>
 
                 {loadingString ? (
-                  <div className="h-[410px] rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] animate-pulse flex items-center justify-center">
+                  <div className="h-[410px] rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] animate-pulse flex items-center justify-center">
                     <span className="font-mono text-xs text-[var(--ink-muted)]">
                       Querying STRING DB v12 interaction network for {stringFocalGene}...
                     </span>
                   </div>
                 ) : (
-                  <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
+                  <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
                     <svg
                       viewBox="0 0 620 410"
                       className="w-full h-auto block select-none"

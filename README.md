@@ -2,7 +2,7 @@
 
 An Apple Liquid Glass inspired macOS desktop workstation and interactive scientific interface for Google DeepMind and open computational biology engines.
 
-> **Open-Source Interface Edition (v2.0.0)**: This public repository contains the complete macOS desktop & web UI, unified machined Liquid Glass design system, interactive 3D/2D scientific visualizers, macOS `.app` packager, and plug-and-play API connector layer ready to connect to your own endpoints and keys. Zero personal data, API keys, or private configurations are bundled.
+> **Open-Source Interface Edition (v2.2.0)**: This public repository contains the complete macOS desktop & web UI, unified machined Liquid Glass design system, interactive 3D/2D scientific visualizers, macOS `.app` packager, and plug-and-play API connector layer ready to connect to your own endpoints and keys. Zero personal data, API keys, or private configurations are bundled.
 
 ---
 
@@ -71,4 +71,4 @@ Computational outputs from AlphaFold 2/3, AlphaMissense, AlphaGenome, TxGemma, M
 
 ## License
 
-MIT License. Copyright (c) 2026 Ali Ahmed Fadil. All rights reserved to Ali Ahmed Fadil. See [LICENSE](LICENSE).
+Built by Ali Ahmed Fadel. MIT License. Copyright (c) 2026 Ali Ahmed Fadel. All rights reserved to Ali Ahmed Fadel. See [LICENSE](LICENSE).

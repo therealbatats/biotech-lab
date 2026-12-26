@@ -278,7 +278,7 @@ export function AlphaFold2Module({
           {/* Live UniProtKB Search Bar + Curated Target Chips */}
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <form onSubmit={handleSearchSubmit} className="flex w-full items-center gap-2 xl:max-w-lg">
-              <div className="liquid-glass-pill flex flex-1 items-center gap-2 rounded-[8px] border border-[var(--hairline-strong)] px-3 py-2 transition-colors focus-within:border-[var(--accent-cobalt)]">
+              <div className="liquid-glass-pill flex flex-1 items-center gap-2 rounded-full border border-[var(--hairline-strong)] px-3 py-2 transition-colors focus-within:border-[var(--accent-cobalt)]">
                 <MagnifyingGlass
                   size={15}
                   weight="regular"
@@ -355,7 +355,7 @@ export function AlphaFold2Module({
                 animate={{ opacity: 1, y: 0 }}
                 exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
                 transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
-                className="rounded-[10px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-2.5"
+                className="rounded-[20px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-2.5"
               >
                 <div className="mb-2 flex items-center justify-between px-1.5">
                   <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
@@ -384,7 +384,7 @@ export function AlphaFold2Module({
                         key={hit.accession}
                         type="button"
                         onClick={() => handleSelectUniProtHit(hit)}
-                        className="flex w-full items-start justify-between gap-3 rounded-[8px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-3 py-2 text-left transition-colors hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
+                        className="flex w-full items-start justify-between gap-3 rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-3 py-2 text-left transition-colors hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
@@ -577,7 +577,7 @@ export function AlphaFold2Module({
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">
-                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-amber-600/30 bg-amber-500/15 text-amber-800 [.dark_&]:border-amber-400/35 [.dark_&]:text-amber-300">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-600/30 bg-amber-500/15 text-amber-800 [.dark_&]:border-amber-400/35 [.dark_&]:text-amber-300">
                     <Warning size={19} weight="regular" />
                   </div>
                   <div className="space-y-0.5">
@@ -658,7 +658,7 @@ export function AlphaFold2Module({
 
             {/* 3D WebGL Viewport */}
             <div className="relative flex-1 p-3 sm:p-4">
-              <div className="relative overflow-hidden rounded-[10px] border border-[var(--hairline-strong)]">
+              <div className="relative overflow-hidden rounded-[20px] border border-[var(--hairline-strong)]">
                 {result ? (
                   <Mol3DViewer
                     data={result.pdbText}
@@ -682,7 +682,7 @@ export function AlphaFold2Module({
 
                 {loading && result && (
                   <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/45 backdrop-blur-sm">
-                    <div className="liquid-glass-pill inline-flex items-center gap-2 rounded-[8px] px-4 py-2 font-mono text-xs text-[var(--ink-primary)]">
+                    <div className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs text-[var(--ink-primary)]">
                       <ArrowsClockwise
                         size={14}
                         weight="regular"
@@ -702,7 +702,7 @@ export function AlphaFold2Module({
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReducedMotion ? undefined : { opacity: 0, y: 4 }}
                     transition={{ duration: 0.22, ease: EASE_OUT_QUINT }}
-                    className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--accent-cobalt)] bg-[var(--surface-glass-outer)] px-3.5 py-2"
+                    className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-[var(--accent-cobalt)] bg-[var(--surface-glass-outer)] px-3.5 py-2"
                   >
                     <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
                       <Crosshair
@@ -820,7 +820,7 @@ export function AlphaFold2Module({
               </div>
 
               {result && result.paeMatrix.length > 0 ? (
-                <div className="overflow-hidden rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
+                <div className="overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
                   <PaeHeatmapCanvas
                     matrix={result.paeMatrix}
                     step={result.paeStep}
@@ -833,7 +833,7 @@ export function AlphaFold2Module({
                   />
                 </div>
               ) : (
-                <div className="flex h-64 items-center justify-center rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] font-mono text-xs text-[var(--ink-secondary)]">
+                <div className="flex h-64 items-center justify-center rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] font-mono text-xs text-[var(--ink-secondary)]">
                   {loading ? 'Decoding PAE matrix...' : 'PAE matrix unavailable for this entry.'}
                 </div>
               )}
@@ -869,7 +869,7 @@ export function AlphaFold2Module({
                         type="button"
                         onClick={() => handleFocusDomain(dom)}
                         className={clsx(
-                          'w-full rounded-[10px] border p-3 text-left transition-all hover:border-[var(--accent-cobalt)] active:scale-[0.985]',
+                          'w-full rounded-[20px] border p-3 text-left transition-all hover:border-[var(--accent-cobalt)] active:scale-[0.985]',
                           isFocused
                             ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]'
                             : 'border-[var(--hairline)] bg-[var(--surface-glass-outer)]'
@@ -908,7 +908,7 @@ export function AlphaFold2Module({
                   })}
                 </div>
               ) : (
-                <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-4 font-mono text-xs leading-relaxed text-[var(--ink-secondary)]">
+                <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-4 font-mono text-xs leading-relaxed text-[var(--ink-secondary)]">
                   {loading
                     ? 'Segmenting low-PAE rigid blocks...'
                     : 'No rigid domain exceeded the minimum 22-residue low-PAE threshold. This occurs in predominantly disordered chains or short flexible peptides.'}
@@ -953,7 +953,7 @@ export function AlphaFold2Module({
           </div>
 
           {result && result.perResiduePlddt.length > 0 ? (
-            <div className="overflow-hidden rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2.5">
+            <div className="overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2.5">
               <PlddtTrackChart
                 values={result.perResiduePlddt}
                 domains={result.domains}
@@ -965,7 +965,7 @@ export function AlphaFold2Module({
               />
             </div>
           ) : (
-            <div className="flex h-32 items-center justify-center rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] font-mono text-xs text-[var(--ink-secondary)]">
+            <div className="flex h-32 items-center justify-center rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] font-mono text-xs text-[var(--ink-secondary)]">
               {loading ? 'Extracting per-residue pLDDT profile...' : 'No pLDDT track available.'}
             </div>
           )}

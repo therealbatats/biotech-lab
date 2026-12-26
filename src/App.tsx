@@ -134,14 +134,8 @@ export function App() {
         onSelectModule={handleNavigate}
       />
 
-      {/* Full-Bleed Architectural Workspace (No Bulky Left Sidebar!) */}
-      <main
-        className={
-          isOverview
-            ? 'relative z-10 w-full'
-            : 'relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-7 pt-6 pb-28'
-        }
-      >
+      {/* Full-Bleed Seamless Architectural Workspace Across ALL Views */}
+      <main className="relative z-10 w-full">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeModule}
@@ -149,6 +143,7 @@ export function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: reducedMotion ? 0.01 : 0.24, ease: EASE_EXPO }}
+            className={isOverview ? 'w-full' : 'w-full pb-28 [&>*]:max-w-none [&>*>section:first-child]:mb-6 [&>*>:not(section:first-child)]:max-w-[1600px] [&>*>:not(section:first-child)]:mx-auto [&>*>:not(section:first-child)]:px-5 sm:[&>*>:not(section:first-child)]:px-8'}
           >
             {activeModule === 'overview' && (
               <OverviewModule
@@ -227,11 +222,11 @@ export function App() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Subtle Architectural Attribution Strip on All Scientific Workbenches */}
+        {/* Seamless Attribution Footer Strip on All Scientific Workbenches */}
         {!isOverview && (
-          <footer className="mt-10 pt-5 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-[var(--ink-muted)]">
-            <span>Biotech Lab · Computational Research Workbench</span>
-            <span>MIT License · All rights reserved to Ali Ahmed Fadil</span>
+          <footer className="mt-10 w-full border-t border-[var(--hairline)] px-6 sm:px-10 py-6 pb-24 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-[var(--ink-muted)] apple-liquid-glass">
+            <span>Biotech Lab · Built by Ali Ahmed Fadel</span>
+            <span>MIT License · All rights reserved to Ali Ahmed Fadel</span>
           </footer>
         )}
       </main>

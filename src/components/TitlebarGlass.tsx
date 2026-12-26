@@ -103,11 +103,8 @@ export function TitlebarGlass({
 
         {activeModule !== 'overview' && (
           <div className="hidden sm:flex items-center gap-2 min-w-0 pl-3 border-l border-[var(--hairline)]">
-            <span className="font-mono text-[11px] tabular-nums text-[var(--accent-cobalt)]">
-              ({currentModuleMeta.index})
-            </span>
             <span className="text-[13px] font-medium tracking-[-0.02em] text-[var(--ink-primary)] truncate">
-              {currentModuleMeta.label}
+              {currentModuleMeta.shortLabel}
             </span>
             <span className="hidden lg:inline text-[12px] text-[var(--ink-secondary)] truncate">
               / {currentModuleMeta.subtitle}
@@ -209,7 +206,7 @@ export function TitlebarGlass({
           aria-label={sfxEnabled ? 'Mute sound effects' : 'Enable subtle sound effects'}
           aria-pressed={sfxEnabled}
           className={clsx(
-            'w-[34px] h-[34px] rounded-[8px] border inline-flex items-center justify-center transition-colors cursor-pointer',
+            'w-[34px] h-[34px] rounded-full border inline-flex items-center justify-center transition-colors cursor-pointer',
             sfxEnabled
               ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white shadow-[0_6px_18px_rgba(0,85,255,0.3)]'
               : 'glass-btn p-0 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'

@@ -837,7 +837,7 @@ export function AlphaMissenseModule({
                   soundEngine.playTick(580, 0.025);
                   onOpenConnections();
                 }}
-                className="glass-btn rounded-[8px] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
+                className="glass-btn rounded-full px-3 py-2 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
               >
                 <PlugsConnected size={14} weight="regular" className={cobaltText} />
                 Connect Live AFDB
@@ -877,7 +877,7 @@ export function AlphaMissenseModule({
                     value={accessionInput}
                     onChange={(e) => setAccessionInput(e.target.value)}
                     placeholder="P04637 or TP53, EGFR, BRAF..."
-                    className="w-full rounded-[8px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
+                    className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -926,7 +926,7 @@ export function AlphaMissenseModule({
                       }
                     }}
                     placeholder="Filter variant or residue position (R175H, 175, V600E)..."
-                    className="w-full rounded-[8px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-8 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
+                    className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-8 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
                   />
                   {variantQuery && (
                     <button
@@ -946,7 +946,7 @@ export function AlphaMissenseModule({
                   type="button"
                   onClick={handleVariantLocate}
                   disabled={!variantQuery.trim()}
-                  className="glass-btn rounded-[8px] px-3 py-2.5 font-mono text-xs text-[var(--ink-primary)] disabled:opacity-55 disabled:cursor-not-allowed whitespace-nowrap"
+                  className="glass-btn rounded-full px-3 py-2.5 font-mono text-xs text-[var(--ink-primary)] disabled:opacity-55 disabled:cursor-not-allowed whitespace-nowrap"
                 >
                   <Target size={14} weight="regular" className={cobaltText} />
                   Focus
@@ -971,7 +971,7 @@ export function AlphaMissenseModule({
                     loadAccession(preset.accession);
                   }}
                   className={clsx(
-                    'glass-btn rounded-[8px] px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap',
+                    'glass-btn rounded-full px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap',
                     isActive
                       ? 'border-[var(--accent-cobalt)] ring-1 ring-[var(--accent-cobalt)]/25 text-[var(--ink-primary)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -995,7 +995,7 @@ export function AlphaMissenseModule({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.22, ease: EASE_OUT_QUINT }}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt-soft)] px-3.5 py-2.5"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt-soft)] px-3.5 py-2.5"
               >
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
                   <span className="font-semibold text-[var(--ink-primary)]">
@@ -1028,7 +1028,7 @@ export function AlphaMissenseModule({
                   onClick={() =>
                     jumpToResidue(parsedVariantFilter.foundResidue!.position, parsedVariantFilter.mut)
                   }
-                  className="glass-btn rounded-[8px] border-[var(--accent-cobalt)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--ink-primary)] whitespace-nowrap"
+                  className="glass-btn rounded-full border-[var(--accent-cobalt)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--ink-primary)] whitespace-nowrap"
                 >
                   <Crosshair size={13} weight="regular" className={cobaltText} />
                   Jump Heatmap &amp; 3D
@@ -1041,7 +1041,7 @@ export function AlphaMissenseModule({
           {errorMsg && (
             <div
               className={clsx(
-                'flex items-center gap-2 rounded-[10px] border px-3 py-2 text-xs',
+                'flex items-center gap-2 rounded-[20px] border px-3 py-2 text-xs',
                 darkTheme
                   ? 'border-amber-500/35 bg-amber-500/12 text-amber-300'
                   : 'border-amber-600/35 bg-amber-500/12 text-amber-800'
@@ -1160,7 +1160,7 @@ export function AlphaMissenseModule({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
-                <span className="font-mono text-[11px] text-[var(--ink-muted)]">03.1</span>
+                <span className="font-mono text-[11px] text-[var(--ink-muted)]"></span>
                 <SlidersHorizontal size={15} weight="regular" className={cobaltText} />
                 <h2 className="text-sm sm:text-base font-medium tracking-tight text-[var(--ink-primary)]">
                   20 AA x Residue Saturation Heatmap
@@ -1177,7 +1177,7 @@ export function AlphaMissenseModule({
               <div
                 role="group"
                 aria-label="Heatmap residue window size"
-                className="liquid-glass-pill rounded-[10px] p-1 inline-flex items-center gap-1"
+                className="liquid-glass-pill rounded-[20px] p-1 inline-flex items-center gap-1"
               >
                 {WINDOW_SIZES.map((sz) => {
                   const isActive = windowSize === sz;
@@ -1190,7 +1190,7 @@ export function AlphaMissenseModule({
                         setWindowSize(sz);
                       }}
                       className={clsx(
-                        'glass-btn after:hidden !overflow-visible relative rounded-[8px] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors',
+                        'glass-btn after:hidden !overflow-visible relative rounded-full px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors',
                         isActive
                           ? 'border-transparent text-white shadow-none'
                           : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -1200,7 +1200,7 @@ export function AlphaMissenseModule({
                         <motion.span
                           layoutId="am-win-pill"
                           transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_OUT_EXPO }}
-                          className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.3)]"
+                          className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.3)]"
                         />
                       )}
                       <span className="relative z-10">{sz} AA</span>
@@ -1212,7 +1212,7 @@ export function AlphaMissenseModule({
           </div>
 
           {/* Glass Cell Inspector Readout */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3.5 py-2.5 min-h-[44px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3.5 py-2.5 min-h-[44px]">
             {inspectorPayload ? (
               <>
                 <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
@@ -1249,7 +1249,7 @@ export function AlphaMissenseModule({
           </div>
 
           {/* Full-Protein Pathogenicity Sparkline Scrubber + Window Range Slider */}
-          <div className="space-y-2 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
+          <div className="space-y-2 rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
             <div className="flex items-center justify-between font-mono text-[10.5px] text-[var(--ink-secondary)]">
               <span className="tabular-nums">
                 Showing residues <strong className="text-[var(--ink-primary)]">{visibleStartPos} - {visibleEndPos}</strong> of {totalResidues}
@@ -1263,7 +1263,7 @@ export function AlphaMissenseModule({
                   }}
                   disabled={clampedStartIdx === 0}
                   aria-label="Pan window left"
-                  className="glass-btn rounded-[8px] h-7 w-7 p-0 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-35 disabled:pointer-events-none"
+                  className="glass-btn rounded-full h-7 w-7 p-0 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-35 disabled:pointer-events-none"
                 >
                   <CaretLeft size={12} weight="regular" />
                 </button>
@@ -1275,7 +1275,7 @@ export function AlphaMissenseModule({
                   }}
                   disabled={clampedStartIdx >= maxWindowStart}
                   aria-label="Pan window right"
-                  className="glass-btn rounded-[8px] h-7 w-7 p-0 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-35 disabled:pointer-events-none"
+                  className="glass-btn rounded-full h-7 w-7 p-0 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-35 disabled:pointer-events-none"
                 >
                   <CaretRight size={12} weight="regular" />
                 </button>
@@ -1297,7 +1297,7 @@ export function AlphaMissenseModule({
                 setWindowStartIdx(nextStart);
                 soundEngine.playTick(620, 0.018);
               }}
-              className="relative h-7 w-full cursor-pointer rounded-[8px] overflow-hidden border border-[var(--hairline)] bg-[var(--surface-canvas)]/55"
+              className="relative h-7 w-full cursor-pointer rounded-full overflow-hidden border border-[var(--hairline)] bg-[var(--surface-canvas)]/55"
               title="Click anywhere along sequence to jump heatmap window"
             >
               <div className="absolute inset-0 flex items-end gap-px px-0.5 py-0.5">
@@ -1341,7 +1341,7 @@ export function AlphaMissenseModule({
           {/* High-DPI Canvas Container */}
           <div
             ref={canvasHostRef}
-            className="relative w-full rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2 overflow-hidden"
+            className="relative w-full rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2 overflow-hidden"
           >
             {loading ? (
               <div
@@ -1395,7 +1395,7 @@ export function AlphaMissenseModule({
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] text-[var(--ink-muted)]">03.2</span>
+                  <span className="font-mono text-[11px] text-[var(--ink-muted)]"></span>
                   <Cube size={15} weight="regular" className={cobaltText} />
                   <h2 className="text-sm sm:text-base font-medium tracking-tight text-[var(--ink-primary)]">
                     Synced 3D Structural Pathogenicity
@@ -1413,7 +1413,7 @@ export function AlphaMissenseModule({
               )}
             </div>
 
-            <div className="rounded-[10px] border border-[var(--hairline)] overflow-hidden">
+            <div className="rounded-[20px] border border-[var(--hairline)] overflow-hidden">
               <Mol3DViewer
                 data={af2Data.pdbText}
                 format="pdb"
@@ -1429,7 +1429,7 @@ export function AlphaMissenseModule({
 
           {/* Selected Residue 19-Substitution Breakdown Strip */}
           {selectedResidueData && (
-            <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 space-y-2.5">
+            <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-mono text-xs">
                   <span className="font-semibold text-[var(--ink-primary)]">
@@ -1490,7 +1490,7 @@ export function AlphaMissenseModule({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[11px] text-[var(--ink-muted)]">03.3</span>
+              <span className="font-mono text-[11px] text-[var(--ink-muted)]"></span>
               <TableIcon size={15} weight="regular" className={cobaltText} />
               <h2 className="text-sm sm:text-base font-medium tracking-tight text-[var(--ink-primary)]">
                 Top Pathogenic Hotspots &amp; Variant Catalog
@@ -1505,7 +1505,7 @@ export function AlphaMissenseModule({
           <div
             role="group"
             aria-label="Filter variants by classification"
-            className="liquid-glass-pill rounded-[10px] p-1 inline-flex flex-wrap items-center gap-1"
+            className="liquid-glass-pill rounded-[20px] p-1 inline-flex flex-wrap items-center gap-1"
           >
             {(
               [
@@ -1525,7 +1525,7 @@ export function AlphaMissenseModule({
                     setTableClassFilter(opt.id);
                   }}
                   className={clsx(
-                    'glass-btn after:hidden !overflow-visible relative rounded-[8px] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors',
+                    'glass-btn after:hidden !overflow-visible relative rounded-full px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors',
                     isActive
                       ? 'border-transparent text-white shadow-none'
                       : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -1535,7 +1535,7 @@ export function AlphaMissenseModule({
                     <motion.span
                       layoutId="am-class-filter-pill"
                       transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_OUT_EXPO }}
-                      className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.28)]"
+                      className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.28)]"
                     />
                   )}
                   <span className="relative z-10">{opt.label}</span>
@@ -1547,7 +1547,7 @@ export function AlphaMissenseModule({
 
         <div className="baseline-dashed-rule" />
 
-        <div className="overflow-x-auto rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3">
+        <div className="overflow-x-auto rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-[var(--hairline-strong)] font-mono text-[10.5px] uppercase tracking-wider text-[var(--ink-muted)]">
@@ -1619,7 +1619,7 @@ export function AlphaMissenseModule({
                         </span>
                       </td>
                       <td className="py-2.5 pl-3 text-right">
-                        <span className="glass-btn rounded-[8px] px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-secondary)] group-hover:border-[var(--accent-cobalt)] group-hover:text-[var(--ink-primary)] whitespace-nowrap">
+                        <span className="glass-btn rounded-full px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-secondary)] group-hover:border-[var(--accent-cobalt)] group-hover:text-[var(--ink-primary)] whitespace-nowrap">
                           <Crosshair size={12} weight="regular" className={cobaltText} />
                           Focus 3D
                         </span>

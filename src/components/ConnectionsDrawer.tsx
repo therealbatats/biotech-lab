@@ -372,7 +372,7 @@ export function ConnectionsDrawer({
             {/* Scrollable Body */}
             <div className="flex-1 space-y-6 overflow-y-auto px-6 pb-6">
               {/* One-Click Toggle for Open Scientific APIs */}
-              <div className="apple-liquid-glass rounded-[10px] border border-[var(--hairline-strong)] p-4">
+              <div className="apple-liquid-glass rounded-[20px] border border-[var(--hairline-strong)] p-4">
                 <div className="relative z-10 flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -423,7 +423,7 @@ export function ConnectionsDrawer({
               {feedback && (
                 <div
                   className={clsx(
-                    'flex items-center gap-2 rounded-[10px] border px-3.5 py-2.5 text-[12px]',
+                    'flex items-center gap-2 rounded-[20px] border px-3.5 py-2.5 text-[12px]',
                     feedback.kind === 'success'
                       ? 'border-emerald-600/35 bg-emerald-500/12 text-emerald-800 [.dark_&]:border-emerald-400/35 [.dark_&]:text-emerald-200'
                       : 'border-rose-600/35 bg-rose-500/12 text-rose-800 [.dark_&]:border-rose-400/35 [.dark_&]:text-rose-200'
@@ -449,8 +449,7 @@ export function ConnectionsDrawer({
               {/* Provider Status Directory */}
               <section aria-label="Provider Status List">
                 <div className="mb-3 flex items-center justify-between">
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">
-                    01 / Provider Endpoints
+                  <h3 className="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">Provider Endpoints
                   </h3>
                   <span className="font-mono text-[10.5px] tabular-nums text-[var(--ink-muted)]">
                     {providers.length} REGISTERED
@@ -463,7 +462,7 @@ export function ConnectionsDrawer({
                     return (
                       <div
                         key={provider.id}
-                        className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5 transition-colors hover:border-[var(--hairline-strong)]"
+                        className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5 transition-colors hover:border-[var(--hairline-strong)]"
                       >
                         <div className="flex items-start justify-between gap-2.5">
                           <div className="min-w-0">
@@ -516,8 +515,7 @@ export function ConnectionsDrawer({
               <form id="biotech-lab-credentials-form" onSubmit={handleSave} className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h3 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">
-                    <Key size={13} weight="light" />
-                    02 / API Keys & Cloud Bridge
+                    <Key size={13} weight="light" />API Keys & Cloud Bridge
                   </h3>
                   <span className="font-mono text-[10px] text-[var(--ink-muted)]">
                     MASKED INPUT
@@ -534,7 +532,7 @@ export function ConnectionsDrawer({
                     return (
                       <div
                         key={field.key}
-                        className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3"
+                        className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3"
                       >
                         <div className="mb-1.5 flex items-center justify-between gap-2">
                           <label
@@ -592,7 +590,7 @@ export function ConnectionsDrawer({
                                 ? 'Configured locally (enter new value to replace)'
                                 : field.placeholder
                             }
-                            className="h-9 w-full rounded-[8px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] pr-10 pl-3 font-mono text-[12px] text-[var(--ink-primary)] transition-colors placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                            className="h-9 w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] pr-10 pl-3 font-mono text-[12px] text-[var(--ink-primary)] transition-colors placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                           />
                           <button
                             type="button"
@@ -628,8 +626,7 @@ export function ConnectionsDrawer({
                 <div className="baseline-dashed-rule mb-5" />
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">
-                    <Cpu size={13} weight="light" />
-                    03 / Local Python Scientific Runtime
+                    <Cpu size={13} weight="light" />Local Python Scientific Runtime
                   </h3>
                   <span
                     className={clsx(
@@ -643,7 +640,7 @@ export function ConnectionsDrawer({
                   </span>
                 </div>
 
-                <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5">
+                <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5">
                   {pythonInfo?.python && (
                     <div className="mb-2.5 truncate font-mono text-[10.5px] text-[var(--ink-muted)]">
                       Runtime: {pythonInfo.python}
@@ -655,7 +652,7 @@ export function ConnectionsDrawer({
                       {pythonPackages.map(([pkgName, installed]) => (
                         <div
                           key={pkgName}
-                          className="flex items-center justify-between gap-2 rounded-[8px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-2.5 py-1.5"
+                          className="flex items-center justify-between gap-2 rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-2.5 py-1.5"
                         >
                           <span className="truncate font-mono text-[11px] text-[var(--ink-primary)]">
                             {pkgName}
@@ -685,7 +682,7 @@ export function ConnectionsDrawer({
               </section>
 
               {/* Local Privacy Notice */}
-              <div className="relative rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-4">
+              <div className="relative rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-4">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none select-none absolute top-1.5 left-2 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"

@@ -608,7 +608,7 @@ export function DeepVariantModule({
             <div
               role="tablist"
               aria-label="DeepVariant and Literature workspaces"
-              className="liquid-glass-pill inline-flex p-1 rounded-[10px]"
+              className="liquid-glass-pill inline-flex p-1 rounded-[20px]"
             >
               {(
                 [
@@ -629,7 +629,7 @@ export function DeepVariantModule({
                       setActiveTab(tab.id);
                     }}
                     className={clsx(
-                      'relative px-3.5 py-2 rounded-[8px] text-xs font-medium tracking-[-0.01em] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer active:scale-[0.965]',
+                      'relative px-3.5 py-2 rounded-full text-xs font-medium tracking-[-0.01em] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer active:scale-[0.965]',
                       isActive ? 'text-white' : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     )}
                   >
@@ -637,7 +637,7 @@ export function DeepVariantModule({
                       <motion.span
                         layoutId="dv-tab-pill"
                         transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
-                        className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
+                        className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
                       />
                     )}
                     <Icon size={14} weight="regular" className="relative z-10 shrink-0" />
@@ -689,7 +689,7 @@ export function DeepVariantModule({
                   onDragLeave={() => setIsDraggingFile(false)}
                   onDrop={handleDrop}
                   className={clsx(
-                    'rounded-[10px] border border-dashed transition-colors p-3 mb-3',
+                    'rounded-[20px] border border-dashed transition-colors p-3 mb-3',
                     isDraggingFile
                       ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]'
                       : 'border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)]'
@@ -734,7 +734,7 @@ export function DeepVariantModule({
                 </div>
 
                 {variantError && (
-                  <div className="mb-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-700 dark:text-rose-300">
+                  <div className="mb-3 rounded-[20px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-700 dark:text-rose-300">
                     <span className="flex items-center gap-2">
                       <WarningCircle size={15} weight="regular" />
                       {variantError}
@@ -798,7 +798,7 @@ export function DeepVariantModule({
                   <span className="font-mono text-[10px] text-[var(--ink-muted)] select-none">+</span>
                 </div>
 
-                <div className="relative grid grid-cols-2 border border-[var(--hairline)] rounded-[10px] bg-[var(--surface-glass-outer)] overflow-hidden">
+                <div className="relative grid grid-cols-2 border border-[var(--hairline)] rounded-[20px] bg-[var(--surface-glass-outer)] overflow-hidden">
                   {/* Center hairline crosshair */}
                   <span
                     aria-hidden="true"
@@ -876,7 +876,7 @@ export function DeepVariantModule({
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] text-[var(--ink-muted)]">FIG 07.A</span>
+                      <span className="font-mono text-[10px] text-[var(--ink-muted)]"></span>
                       <h3 className="text-sm font-medium text-[var(--ink-primary)]">
                         Variant Quality (QUAL) vs Variant Allele Frequency (VAF)
                       </h3>
@@ -901,13 +901,13 @@ export function DeepVariantModule({
                 </div>
 
                 {loadingVariants ? (
-                  <div className="h-[290px] rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] animate-pulse flex items-center justify-center">
+                  <div className="h-[290px] rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] animate-pulse flex items-center justify-center">
                     <span className="font-mono text-xs text-[var(--ink-muted)]">
                       Querying Ensembl VEP and computing callset distributions...
                     </span>
                   </div>
                 ) : (
-                  <div className="relative rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
+                  <div className="relative rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
                     <svg
                       viewBox={`0 0 ${scatterW} ${scatterH}`}
                       className="w-full h-auto block select-none"
@@ -1098,7 +1098,7 @@ export function DeepVariantModule({
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] text-[var(--ink-muted)] whitespace-nowrap shrink-0">FIG 07.B</span>
+                      <span className="font-mono text-[10px] text-[var(--ink-muted)] whitespace-nowrap shrink-0"></span>
                       <h3 className="text-sm font-medium text-[var(--ink-primary)] truncate">
                         Ti/Tv Spectrum &amp; Consequences
                       </h3>
@@ -1113,7 +1113,7 @@ export function DeepVariantModule({
                 </div>
 
                 {/* Ti/Tv Ring + 6-Channel Substitution Bar SVG */}
-                <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5">
+                <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5">
                   <div className="flex items-center gap-4">
                     {/* Donut Gauge */}
                     <svg width="96" height="96" viewBox="0 0 96 96" className="shrink-0" role="img" aria-label="Transition versus transversion ring chart">
@@ -1297,7 +1297,7 @@ export function DeepVariantModule({
                       value={tableSearch}
                       onChange={(e) => setTableSearch(e.target.value)}
                       placeholder="Filter gene, locus, consequence..."
-                      className="pl-8 pr-3 py-1.5 rounded-[8px] text-xs bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-56"
+                      className="pl-8 pr-3 py-1.5 rounded-full text-xs bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-56"
                     />
                   </div>
 
@@ -1347,7 +1347,7 @@ export function DeepVariantModule({
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)]">
+              <div className="overflow-x-auto rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)]">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[var(--hairline)] bg-[var(--surface-glass-pill)]/55 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
@@ -1503,7 +1503,7 @@ export function DeepVariantModule({
                     value={litQuery}
                     onChange={(e) => setLitQuery(e.target.value)}
                     placeholder="Search Europe PMC (e.g., AlphaFold 3, AlphaGenome splicing, TxGemma ADMET)..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-[8px] text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-full text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
                   />
                 </div>
                 <SplitCurtainButton
@@ -1589,7 +1589,7 @@ export function DeepVariantModule({
               </div>
 
               {litError && (
-                <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-rose-700 dark:text-rose-300">
+                <div className="mt-3 rounded-[20px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-rose-700 dark:text-rose-300">
                   <span className="flex items-center gap-2">
                     <WarningCircle size={15} weight="regular" />
                     {litError}
@@ -1696,7 +1696,7 @@ export function DeepVariantModule({
                                   animate={{ opacity: 1, y: 0 }}
                                   exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -4 }}
                                   transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: EASE_QUINT }}
-                                  className="mt-2.5 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 text-xs leading-relaxed text-[var(--ink-secondary)]"
+                                  className="mt-2.5 rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 text-xs leading-relaxed text-[var(--ink-secondary)]"
                                 >
                                   {paper.abstractText || 'Abstract unavailable for this record.'}
                                 </motion.div>

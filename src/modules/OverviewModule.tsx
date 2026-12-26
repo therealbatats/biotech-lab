@@ -477,7 +477,7 @@ export function OverviewModule({
             {/* Bottom-Right Quadrant: Refractive Apple Liquid Glass 3D Molecular Showreel Stage */}
             <div className="p-5 sm:p-6 lg:min-h-[44%] flex flex-col justify-between gap-3 border-t border-[var(--hairline)] lg:border-t-0">
               <div className="relative flex-1 min-h-[285px] rounded-[14px] p-[4px] apple-liquid-glass overflow-hidden">
-                <div className="relative h-full w-full rounded-[10px] overflow-hidden bg-[#07080c]">
+                <div className="relative h-full w-full rounded-[20px] overflow-hidden bg-[#07080c]">
                   <Mol3DViewer
                     data={stageData.pdbText}
                     format="pdb"
@@ -587,7 +587,7 @@ export function OverviewModule({
                     soundEngine.playTick();
                     onOpenConnections();
                   }}
-                  className="px-4 py-[9px] rounded-[8px] bg-white/12 text-white text-[12.5px] font-medium tracking-[-0.015em] border border-white/18 inline-flex items-center gap-2 hover:bg-white/22 transition-colors cursor-pointer"
+                  className="px-4 py-[9px] rounded-full bg-white/12 text-white text-[12.5px] font-medium tracking-[-0.015em] border border-white/18 inline-flex items-center gap-2 hover:bg-white/22 transition-colors cursor-pointer"
                 >
                   <span>API Status</span>
                   <PlugsConnected size={13} weight="light" />
@@ -666,7 +666,7 @@ export function OverviewModule({
                 ))}
               </div>
               <span className="font-mono text-[11px] text-white/45 uppercase">
-                Live Scientific Index (01-07)
+                Live Scientific Engines
               </span>
             </div>
 
@@ -700,14 +700,6 @@ export function OverviewModule({
                     )}
                   >
                     <div className="flex items-baseline gap-4 min-w-0">
-                      <span
-                        className={clsx(
-                          'font-mono text-[12px] tabular-nums transition-colors',
-                          isSelected ? 'text-[#4d8dff]' : 'text-white/35'
-                        )}
-                      >
-                        ({engine.num})
-                      </span>
                       <div className="min-w-0">
                         <div className="text-[22px] sm:text-[28px] font-medium tracking-[-0.03em] leading-tight flex items-center gap-3">
                           <span>{engine.name}</span>
@@ -745,7 +737,7 @@ export function OverviewModule({
                               'inset 0 1px 0 rgba(255,255,255,0.34), 0 18px 42px rgba(0,0,0,0.45)',
                           }}
                         >
-                          <span className="w-9 h-9 rounded-[10px] bg-white text-[#0d0e11] flex items-center justify-center shrink-0">
+                          <span className="w-9 h-9 rounded-[20px] bg-white text-[#0d0e11] flex items-center justify-center shrink-0">
                             <Icon size={19} weight="regular" />
                           </span>
                           <div className="text-left">
@@ -844,7 +836,7 @@ export function OverviewModule({
         <div className="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10">
           <div className="mb-8 flex items-center justify-between text-[11px] font-mono text-[var(--ink-muted)]">
             <span>KINETIC SEQUENCE FIELD / MOVE CURSOR TO FOCUS GLASS LENS</span>
-            <span>(004)</span>
+            <span>LIVE OPTICS</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 text-[15px] sm:text-[16.5px] leading-[1.58] tracking-[-0.015em]">
@@ -936,7 +928,7 @@ export function OverviewModule({
                 soundEngine.playTick();
                 onOpenConnections();
               }}
-              className="px-5 py-[9px] rounded-[8px] bg-white/12 text-white text-[13px] font-medium tracking-[-0.015em] border border-white/22 hover:bg-white hover:text-[#0d0e11] transition-colors cursor-pointer"
+              className="px-5 py-[9px] rounded-full bg-white/12 text-white text-[13px] font-medium tracking-[-0.015em] border border-white/22 hover:bg-white hover:text-[#0d0e11] transition-colors cursor-pointer"
             >
               Configure API Connectors
             </button>
@@ -950,8 +942,8 @@ export function OverviewModule({
               Computational outputs from AlphaFold, AlphaMissense, AlphaGenome, and TxGemma are for non-commercial molecular research only.
             </p>
           </div>
-          <div className="font-mono text-[11px] text-white/55">
-            MIT License · All rights reserved to Ali Ahmed Fadil
+          <div className="font-mono text-[11px] text-white/60">
+            Built by Ali Ahmed Fadel · MIT License · All rights reserved to Ali Ahmed Fadel
           </div>
         </div>
       </section>
@@ -1108,8 +1100,8 @@ export function OverviewModule({
 
           <div className="space-y-2 text-left sm:text-right">
             <BiotechLabLogo className="text-white scale-110 origin-bottom-left sm:origin-bottom-right" />
-            <div className="font-mono text-[10.5px] text-white/48">
-              © 2026 Ali Ahmed Fadil · MIT License · All rights reserved to Ali Ahmed Fadil
+            <div className="font-mono text-[10.5px] text-white/52">
+              Built by Ali Ahmed Fadel · © 2026 MIT License · All rights reserved to Ali Ahmed Fadel
             </div>
           </div>
         </div>

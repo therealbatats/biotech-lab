@@ -11,9 +11,8 @@ export interface FloatingLiquidDockProps {
 }
 
 /**
- * Apple macOS Tahoe / visionOS Floating Liquid Glass Bottom Dock.
- * Replaces bulky left sidebars so every Baseline editorial section and
- * scientific visualizer gets 100% edge-to-edge architectural width.
+ * Apple Liquid Glass Floating Bottom Dock.
+ * Clean module labels only (no numbers): Overview, AF2, AF3, AM, AG, Proteo, TxGemma, DV + Lit.
  */
 export function FloatingLiquidDock({
   activeModule,
@@ -44,7 +43,7 @@ export function FloatingLiquidDock({
               onMouseEnter={() => setHoveredId(mod.id)}
               onMouseLeave={() => setHoveredId(null)}
               aria-current={isActive ? 'page' : undefined}
-              title={`${mod.index} · ${mod.label} (${mod.subtitle})`}
+              title={`${mod.label} (${mod.subtitle})`}
               className={clsx(
                 'relative flex items-center gap-1.5 rounded-full transition-colors cursor-pointer select-none whitespace-nowrap active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]',
                 isActive ? 'px-3.5 py-2' : 'px-2.5 py-2'
@@ -85,16 +84,11 @@ export function FloatingLiquidDock({
                 className={clsx(
                   'relative z-10 text-[12px] tracking-[-0.02em] font-medium transition-colors',
                   isActive
-                    ? 'text-[var(--surface-canvas)] inline-flex items-center gap-1.5'
-                    : 'hidden xl:inline-flex items-center gap-1 text-[var(--ink-secondary)]'
+                    ? 'text-[var(--surface-canvas)] inline-flex items-center'
+                    : 'hidden xl:inline-flex items-center text-[var(--ink-secondary)]'
                 )}
               >
                 <span>{mod.shortLabel}</span>
-                {isActive && (
-                  <span className="font-mono text-[10px] opacity-65 tabular-nums">
-                    {mod.index}
-                  </span>
-                )}
               </span>
             </button>
           );

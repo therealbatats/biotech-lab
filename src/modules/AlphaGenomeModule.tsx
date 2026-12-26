@@ -725,7 +725,7 @@ export function AlphaGenomeModule({
                   soundEngine.playTick(580, 0.025);
                   onOpenConnections();
                 }}
-                className="glass-btn rounded-[8px] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
+                className="glass-btn rounded-full px-3 py-2 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
               >
                 <PlugsConnected size={14} weight="regular" className={cobaltText} />
                 Connect AlphaGenome Key
@@ -764,7 +764,7 @@ export function AlphaGenomeModule({
                   value={variantInput}
                   onChange={(e) => setVariantInput(e.target.value)}
                   placeholder="chr17:7675088:C>T"
-                  className="w-full rounded-[8px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
+                  className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -783,7 +783,7 @@ export function AlphaGenomeModule({
                 value={geneInput}
                 onChange={(e) => setGeneInput(e.target.value.toUpperCase())}
                 placeholder="TP53"
-                className="w-full rounded-[8px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2.5 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
+                className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2.5 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
               />
             </div>
 
@@ -800,7 +800,7 @@ export function AlphaGenomeModule({
                 id="ag-biosample-select"
                 value={biosample}
                 onChange={(e) => handleBiosampleChange(e.target.value)}
-                className="w-full rounded-[8px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2.5 font-mono text-xs text-[var(--ink-primary)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors cursor-pointer"
+                className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2.5 font-mono text-xs text-[var(--ink-primary)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors cursor-pointer"
               >
                 {BIOSAMPLE_OPTIONS.map((opt) => (
                   <option
@@ -847,7 +847,7 @@ export function AlphaGenomeModule({
                     type="button"
                     onClick={() => handlePresetClick(preset)}
                     className={clsx(
-                      'glass-btn rounded-[8px] px-2.5 py-1.5 text-left whitespace-nowrap',
+                      'glass-btn rounded-full px-2.5 py-1.5 text-left whitespace-nowrap',
                       isActive
                         ? 'border-[var(--accent-cobalt)] ring-1 ring-[var(--accent-cobalt)]/25 text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -876,7 +876,7 @@ export function AlphaGenomeModule({
                     type="button"
                     onClick={() => handleBiosampleChange(opt.curie)}
                     className={clsx(
-                      'glass-btn rounded-[8px] px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap',
+                      'glass-btn rounded-full px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap',
                       isActive
                         ? 'border-[var(--accent-cobalt)] ring-1 ring-[var(--accent-cobalt)]/25 text-[var(--ink-primary)] font-medium'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -897,7 +897,7 @@ export function AlphaGenomeModule({
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
                 className={clsx(
-                  'flex items-center gap-2 rounded-[10px] border px-3 py-2 text-xs',
+                  'flex items-center gap-2 rounded-[20px] border px-3 py-2 text-xs',
                   darkTheme
                     ? 'border-red-500/40 bg-red-500/12 text-red-300'
                     : 'border-red-600/35 bg-red-500/10 text-red-700'
@@ -915,7 +915,7 @@ export function AlphaGenomeModule({
       <div
         role="note"
         aria-label="Research Use Only Notice"
-        className="apple-liquid-glass flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--hairline)] px-4 py-2.5"
+        className="apple-liquid-glass flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-[var(--hairline)] px-4 py-2.5"
       >
         <div className="relative z-10 flex items-start sm:items-center gap-2.5 text-xs">
           <ShieldWarning size={16} weight="regular" className={clsx('shrink-0 mt-0.5 sm:mt-0', cobaltText)} />
@@ -1022,7 +1022,7 @@ export function AlphaGenomeModule({
                   <button
                     type="button"
                     onClick={handleCopyVariant}
-                    className="glass-btn rounded-[8px] px-2 py-1 font-mono text-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap"
+                    className="glass-btn rounded-full px-2 py-1 font-mono text-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap"
                     title="Copy variant string"
                   >
                     {copiedVariant ? (
@@ -1055,7 +1055,7 @@ export function AlphaGenomeModule({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] text-[var(--ink-muted)]">04.1</span>
+                  <span className="font-mono text-[11px] text-[var(--ink-muted)]"></span>
                   <Waveform size={15} weight="regular" className={cobaltText} />
                   <h2 className="text-sm sm:text-base font-medium tracking-tight text-[var(--ink-primary)]">
                     Synchronized Multi-Track Genomic Signal Browser
@@ -1070,7 +1070,7 @@ export function AlphaGenomeModule({
                 <div
                   role="group"
                   aria-label="Track display mode"
-                  className="liquid-glass-pill rounded-[10px] p-1 inline-flex items-center gap-1"
+                  className="liquid-glass-pill rounded-[20px] p-1 inline-flex items-center gap-1"
                 >
                   {(
                     [
@@ -1088,7 +1088,7 @@ export function AlphaGenomeModule({
                           setViewMode(mode.id);
                         }}
                         className={clsx(
-                          'glass-btn after:hidden !overflow-visible relative rounded-[8px] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors',
+                          'glass-btn after:hidden !overflow-visible relative rounded-full px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors',
                           isActive
                             ? 'border-transparent text-white shadow-none'
                             : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -1098,7 +1098,7 @@ export function AlphaGenomeModule({
                           <motion.span
                             layoutId="ag-view-pill"
                             transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_OUT_EXPO }}
-                            className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.3)]"
+                            className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.3)]"
                           />
                         )}
                         <span className="relative z-10">{mode.label}</span>
@@ -1115,7 +1115,7 @@ export function AlphaGenomeModule({
                       setShowDeltaRibbon((v) => !v);
                     }}
                     className={clsx(
-                      'glass-btn rounded-[8px] px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap',
+                      'glass-btn rounded-full px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap',
                       showDeltaRibbon
                         ? 'border-[var(--accent-cobalt)] ring-1 ring-[var(--accent-cobalt)]/25 text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -1130,7 +1130,7 @@ export function AlphaGenomeModule({
 
             {/* Live Coordinate Crosshair Inspector Strip */}
             {hoveredReadout && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3 py-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3 py-2">
                 <div className="flex items-center gap-2 font-mono text-[11px]">
                   <Crosshair size={14} weight="regular" className={cobaltText} />
                   <span className="text-[var(--ink-primary)] font-medium tabular-nums">
@@ -1206,7 +1206,7 @@ export function AlphaGenomeModule({
             {/* Custom High-DPI Synchronized Multi-Track SVG */}
             <div
               ref={svgContainerRef}
-              className="w-full overflow-x-auto rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2"
+              className="w-full overflow-x-auto rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2"
             >
               <svg
                 viewBox={`0 0 ${SVG_W} ${SVG_H}`}
@@ -1869,7 +1869,7 @@ export function AlphaGenomeModule({
                       setActiveJunctionIdx((prev) => (prev === idx ? null : idx));
                     }}
                     className={clsx(
-                      'rounded-[10px] border p-3 text-left cursor-pointer transition-colors',
+                      'rounded-[20px] border p-3 text-left cursor-pointer transition-colors',
                       isActive
                         ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]'
                         : 'border-[var(--hairline)] bg-[var(--surface-glass-outer)] hover:border-[var(--hairline-strong)]'
@@ -1909,7 +1909,7 @@ export function AlphaGenomeModule({
 
             {/* Full-Transcript Context Mini-Map when Ensembl returns broader gene span */}
             {fullGeneSpan && result.exons.length > 3 && (
-              <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3.5 py-2.5 space-y-1.5">
+              <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3.5 py-2.5 space-y-1.5">
                 <div className="flex items-center justify-between font-mono text-[10px] text-[var(--ink-secondary)]">
                   <span>Full Canonical Transcript Span ({result.transcriptId})</span>
                   <span className="tabular-nums">
@@ -1952,7 +1952,7 @@ export function AlphaGenomeModule({
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] text-[var(--ink-muted)]">04.2</span>
+                      <span className="font-mono text-[11px] text-[var(--ink-muted)]"></span>
                       <ChartBar size={15} weight="regular" className={cobaltText} />
                       <h2 className="text-sm sm:text-base font-medium tracking-tight text-[var(--ink-primary)]">
                         Biological Feature Attribution
@@ -1999,7 +1999,7 @@ export function AlphaGenomeModule({
                         onMouseEnter={() => setHoveredModality(mod.name)}
                         onMouseLeave={() => setHoveredModality(null)}
                         className={clsx(
-                          'rounded-[10px] border px-2.5 py-2 transition-colors',
+                          'rounded-[20px] border px-2.5 py-2 transition-colors',
                           isHovered
                             ? 'border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)]'
                             : 'border-transparent hover:border-[var(--hairline)]'
@@ -2067,7 +2067,7 @@ export function AlphaGenomeModule({
               {/* Molecular Interpretation Card */}
               <div className="space-y-3 pt-2">
                 <div className="baseline-dashed-rule" />
-                <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5 space-y-2">
+                <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[var(--ink-primary)]">
                       <Info size={14} weight="regular" className={cobaltText} />

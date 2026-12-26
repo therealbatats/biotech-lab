@@ -190,7 +190,7 @@ export function NavigationDock({
             onClick={handleToggleCollapse}
             title={isCollapsed ? 'Expand navigation dock' : 'Collapse navigation dock'}
             aria-label={isCollapsed ? 'Expand navigation dock' : 'Collapse navigation dock'}
-            className="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-pill)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--hairline-strong)] active:scale-[0.96] transition-transform cursor-pointer"
+            className="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-glass-pill)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--hairline-strong)] active:scale-[0.96] transition-transform cursor-pointer"
           >
             <SidebarSimple size={15} weight="light" />
           </button>

@@ -363,7 +363,7 @@ export function CommandPalette({
                           onMouseEnter={() => setSelectedIndex(flatIndex)}
                           onClick={() => executeItem(item)}
                           className={clsx(
-                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] border px-2.5 py-2 text-left transition-colors',
+                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-full border px-2.5 py-2 text-left transition-colors',
                             isSelected
                               ? 'border-[var(--accent-cobalt)]/45 bg-[var(--accent-cobalt-soft)] text-[var(--ink-primary)]'
                               : 'border-transparent bg-transparent text-[var(--ink-secondary)] hover:border-[var(--hairline)] hover:bg-[var(--surface-glass-outer)] hover:text-[var(--ink-primary)]'
@@ -372,7 +372,7 @@ export function CommandPalette({
                           <div className="flex min-w-0 items-center gap-2.5">
                             <span
                               className={clsx(
-                                'flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] border',
+                                'flex h-7 w-7 shrink-0 items-center justify-center rounded-full border',
                                 isSelected
                                   ? 'border-[var(--accent-cobalt)]/50 bg-[var(--accent-cobalt)] text-white'
                                   : 'border-[var(--hairline)] bg-[var(--surface-glass-outer)] text-[var(--ink-secondary)]'
