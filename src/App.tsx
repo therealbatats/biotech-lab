@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CommandPalette } from './components/CommandPalette';
 import { ConnectionsDrawer } from './components/ConnectionsDrawer';
 import { FloatingLiquidDock } from './components/FloatingLiquidDock';
+import { LiquidCausticCanvas } from './components/LiquidCausticCanvas';
 import { LiquidGlassCursor } from './components/LiquidGlassCursor';
 import { LiquidGlassDefs } from './components/LiquidGlassDefs';
 import { TitlebarGlass } from './components/TitlebarGlass';
@@ -113,8 +114,9 @@ export function App() {
       {/* Global SVG Optical Refraction Defs & Pointer Sheen Tracker */}
       <LiquidGlassDefs />
 
-      {/* Atmospheric Liquid Backdrop & Baseline Pixel Film Grain */}
+      {/* Atmospheric Liquid Backdrop, Live Refractive Caustic Field & Optical Film Grain */}
       <div aria-hidden="true" className="liquid-canvas-backdrop" />
+      <LiquidCausticCanvas darkTheme={darkTheme} />
       <div aria-hidden="true" className="liquid-grain-overlay" />
 
       {/* Subtle Spring Liquid Glass Cursor Ring */}

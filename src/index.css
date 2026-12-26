@@ -46,14 +46,14 @@
   --accent-cobalt-glow: rgba(0, 85, 255, 0.30);
 
   /* Architectural Silver Frost Liquid Glass (Light Mode Default) */
-  --surface-canvas: #d6d9de;
-  --surface-canvas-alt: #eceff3;
-  --surface-editorial-light: #f4f6f8;
+  --surface-canvas: #d2d6dd;
+  --surface-canvas-alt: #eaedf2;
+  --surface-editorial-light: rgba(244, 246, 249, 0.82);
   --surface-editorial-dark: #101216;
-  --surface-glass-outer: rgba(255, 255, 255, 0.42);
-  --surface-glass-core: rgba(255, 255, 255, 0.64);
-  --surface-glass-elevated: rgba(246, 248, 252, 0.74);
-  --surface-glass-pill: rgba(255, 255, 255, 0.62);
+  --surface-glass-outer: rgba(255, 255, 255, 0.34);
+  --surface-glass-core: rgba(255, 255, 255, 0.52);
+  --surface-glass-elevated: rgba(248, 250, 254, 0.66);
+  --surface-glass-pill: rgba(255, 255, 255, 0.54);
   --surface-stage: #0a0c11;
 
   --ink-primary: #0c0e12;
@@ -729,6 +729,59 @@ html.dark .apple-liquid-glass::before {
 
 .baseline-underline:hover::after {
   animation: underlineWipe 620ms var(--ease-expo);
+}
+
+/* Custom Liquid Glass Mouse Cursor Rules (Fine Desktop Pointers Only) */
+@media (hover: hover) and (pointer: fine) {
+  html.liquid-cursor-active,
+  html.liquid-cursor-active body,
+  html.liquid-cursor-active button,
+  html.liquid-cursor-active a,
+  html.liquid-cursor-active [role="button"],
+  html.liquid-cursor-active [role="tab"] {
+    cursor: none !important;
+  }
+
+  html.liquid-cursor-active input,
+  html.liquid-cursor-active textarea,
+  html.liquid-cursor-active select {
+    cursor: text !important;
+  }
+}
+
+.liquid-cursor-lens {
+  background:
+    radial-gradient(
+      circle at 30% 24%,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.14) 44%,
+      rgba(0, 85, 255, 0.08) 78%,
+      rgba(255, 255, 255, 0.24) 100%
+    );
+  backdrop-filter: blur(2px) saturate(210%) brightness(1.06);
+  -webkit-backdrop-filter: blur(2px) saturate(210%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px rgba(0, 85, 255, 0.22),
+    0 8px 24px rgba(15, 23, 42, 0.16),
+    0 0 0 0.5px rgba(12, 14, 18, 0.14);
+}
+
+html.dark .liquid-cursor-lens {
+  background:
+    radial-gradient(
+      circle at 30% 24%,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0.06) 46%,
+      rgba(0, 85, 255, 0.16) 80%,
+      rgba(255, 255, 255, 0.14) 100%
+    );
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -1.5px 2px rgba(0, 85, 255, 0.38),
+    0 10px 28px rgba(0, 0, 0, 0.42);
 }
 
 /* Custom sleek scrollbars */
