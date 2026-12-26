@@ -712,7 +712,7 @@ export function AlphaProteoModule({
   const accentSvgColor = darkTheme ? '#60a5fa' : '#0055ff';
 
   return (
-    <div className="space-y-6 pb-10">
+    <div className="space-y-0">
       {/* Unified Architectural Workbench Header */}
       <WorkbenchHeader
         index="05"
@@ -775,7 +775,7 @@ export function AlphaProteoModule({
                       <motion.span
                         layoutId="ap-active-tab-pill"
                         transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
-                        className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
+                        className="absolute inset-0 rounded-[3px] bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
                       />
                     )}
                     <Icon size={14} weight="regular" className="relative z-10 shrink-0" />
@@ -797,7 +797,7 @@ export function AlphaProteoModule({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -8 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: EASE_EXPO }}
-            className="space-y-5"
+            className="space-y-0"
           >
             {/* Target Selection Bar */}
             <LiquidGlassCard padding="md" crosshairs>
@@ -847,7 +847,7 @@ export function AlphaProteoModule({
                       value={customAccInput}
                       onChange={(e) => setCustomAccInput(e.target.value)}
                       placeholder="UniProt ID (e.g. P01375)"
-                      className="pl-8 pr-3 py-1.5 rounded-full text-xs font-mono bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-44"
+                      className="pl-8 pr-3 py-1.5 rounded-[3px] text-xs font-mono bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-44"
                     />
                   </div>
                   <button
@@ -869,7 +869,7 @@ export function AlphaProteoModule({
             </LiquidGlassCard>
 
             {/* 3D Target Surface + Hotspot Controls */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-0">
               {/* Left: 3D Mol3DViewer + Hotspot Chips + Geometric Summary */}
               <div className="xl:col-span-7 space-y-5">
                 <LiquidGlassCard padding="md" crosshairs>
@@ -1075,7 +1075,7 @@ export function AlphaProteoModule({
                     <span className="font-mono text-[10px] text-[var(--ink-muted)]">DIFFUSION SPEC</span>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-0">
                     {/* Target Binder Length */}
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
@@ -1277,7 +1277,7 @@ export function AlphaProteoModule({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -8 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: EASE_EXPO }}
-            className="space-y-5"
+            className="space-y-0"
           >
             {/* Database Selector & Query Submission */}
             <LiquidGlassCard padding="md" crosshairs>
@@ -1680,7 +1680,7 @@ export function AlphaProteoModule({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -8 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: EASE_EXPO }}
-            className="space-y-5"
+            className="space-y-0"
           >
             {/* Gene Search & Confidence Threshold Bar */}
             <LiquidGlassCard padding="md" crosshairs>
@@ -1703,7 +1703,7 @@ export function AlphaProteoModule({
                       value={stringGeneInput}
                       onChange={(e) => setStringGeneInput(e.target.value)}
                       placeholder="Human gene symbol (e.g. TP53)"
-                      className="pl-9 pr-3.5 py-2 rounded-full text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-52"
+                      className="pl-9 pr-3.5 py-2 rounded-[3px] text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-52"
                     />
                   </div>
                   <SplitCurtainButton
@@ -1764,7 +1764,7 @@ export function AlphaProteoModule({
             </LiquidGlassCard>
 
             {/* Radial Interactive SVG Graph + Evidence Inspector */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-0">
               {/* Interactive Network SVG */}
               <LiquidGlassCard className="xl:col-span-8" padding="md" crosshairs>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">

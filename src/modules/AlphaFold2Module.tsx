@@ -240,7 +240,7 @@ export function AlphaFold2Module({
     : ['PDB / mmCIF', 'PAE Matrix', 'UniProtKB Live'];
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-0">
       {/* UNIFIED ARCHITECTURAL WORKBENCH HEADER + LIVE UNIPROT SEARCH + CURATED TARGETS */}
       <WorkbenchHeader
         index="01"
@@ -278,7 +278,7 @@ export function AlphaFold2Module({
           {/* Live UniProtKB Search Bar + Curated Target Chips */}
           <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
             <form onSubmit={handleSearchSubmit} className="flex w-full items-center gap-2 xl:max-w-lg">
-              <div className="liquid-glass-pill flex flex-1 items-center gap-2 rounded-full border border-[var(--hairline-strong)] px-3 py-2 transition-colors focus-within:border-[var(--accent-cobalt)]">
+              <div className="liquid-glass-pill flex flex-1 items-center gap-2 rounded-[3px] border border-[var(--hairline-strong)] px-3 py-2 transition-colors focus-within:border-[var(--accent-cobalt)]">
                 <MagnifyingGlass
                   size={15}
                   weight="regular"
@@ -384,7 +384,7 @@ export function AlphaFold2Module({
                         key={hit.accession}
                         type="button"
                         onClick={() => handleSelectUniProtHit(hit)}
-                        className="flex w-full items-start justify-between gap-3 rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-3 py-2 text-left transition-colors hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
+                        className="flex w-full items-start justify-between gap-3 rounded-[3px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-3 py-2 text-left transition-colors hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
@@ -602,7 +602,7 @@ export function AlphaFold2Module({
       </AnimatePresence>
 
       {/* MAIN VISUAL STAGE: 7-col 3D WebGL Viewer + 5-col PAE & Rigid Domains */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-0 lg:grid-cols-12">
         {/* LEFT PRIMARY (7 cols): Interactive Mol3DViewer + Stage Bar + Handoffs */}
         <div className="lg:col-span-7">
           <LiquidGlassCard padding="none" className="h-full" coreClassName="flex h-full flex-col" crosshairs>
@@ -682,7 +682,7 @@ export function AlphaFold2Module({
 
                 {loading && result && (
                   <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/45 backdrop-blur-sm">
-                    <div className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs text-[var(--ink-primary)]">
+                    <div className="liquid-glass-pill inline-flex items-center gap-2 rounded-[3px] px-4 py-2 font-mono text-xs text-[var(--ink-primary)]">
                       <ArrowsClockwise
                         size={14}
                         weight="regular"

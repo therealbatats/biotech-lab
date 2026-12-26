@@ -410,7 +410,7 @@ export function TxGemmaModule({
   const accentSvgColor = darkTheme ? '#60a5fa' : '#0055ff';
 
   return (
-    <div className="space-y-6 pb-10">
+    <div className="space-y-0">
       {/* Unified Architectural Workbench Header with Compound Search & Presets */}
       <WorkbenchHeader
         index="06"
@@ -462,7 +462,7 @@ export function TxGemmaModule({
               value={compoundQuery}
               onChange={(e) => setCompoundQuery(e.target.value)}
               placeholder="Search small molecule in PubChem / ChEMBL (e.g. Osimertinib, Sotorasib, Imatinib)..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-full text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
+              className="w-full pl-10 pr-4 py-2.5 rounded-[3px] text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
             />
           </div>
           <SplitCurtainButton
@@ -518,7 +518,7 @@ export function TxGemmaModule({
       </WorkbenchHeader>
 
       {/* VISUAL TOP ROW: 2D Depiction | 3D Conformer | 6-Axis ADMET Radar */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
         {/* Left Card: 2D Chemical Depiction & Drug-Likeness Fingerprint */}
         <LiquidGlassCard className="lg:col-span-4" padding="md" crosshairs>
           <div className="flex items-center justify-between gap-2 mb-3">
@@ -532,7 +532,7 @@ export function TxGemmaModule({
           {/* 2D Depiction Frame */}
           <div className="relative h-44 rounded-[20px] border border-[var(--hairline)] bg-white/95 dark:bg-white/[0.94] flex items-center justify-center overflow-hidden p-3">
             {loadingCompound ? (
-              <div className="w-28 h-28 rounded-full bg-slate-200 animate-pulse" />
+              <div className="w-28 h-28 rounded-[3px] bg-slate-200 animate-pulse" />
             ) : compound.image2DUrl && !imgFailed ? (
               <img
                 src={compound.image2DUrl}
@@ -615,7 +615,7 @@ export function TxGemmaModule({
                 {copiedSmiles ? 'Copied' : 'Copy SMILES'}
               </button>
             </div>
-            <div className="rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-2.5 py-1.5 font-mono text-[10px] text-[var(--ink-secondary)] truncate">
+            <div className="rounded-[3px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-2.5 py-1.5 font-mono text-[10px] text-[var(--ink-secondary)] truncate">
               {compound.smiles || 'Unavailable'}
             </div>
             <div className="flex items-center justify-between text-[10px] font-mono text-[var(--ink-muted)]">
@@ -802,7 +802,7 @@ export function TxGemmaModule({
       </div>
 
       {/* MIDDLE ROW: ChEMBL Bioactivity Chart | Open Targets Disease Evidence */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-0">
         {/* Left: ChEMBL Target Bioactivity Chart */}
         <LiquidGlassCard className="xl:col-span-6" padding="md" crosshairs>
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
@@ -823,7 +823,7 @@ export function TxGemmaModule({
           {loadingCompound ? (
             <div className="space-y-3 animate-pulse py-4">
               {[0, 1, 2, 3].map((k) => (
-                <div key={k} className="h-11 rounded-full bg-[var(--hairline)]/60" />
+                <div key={k} className="h-11 rounded-[3px] bg-[var(--hairline)]/60" />
               ))}
             </div>
           ) : bioassayBars.length === 0 ? (
@@ -934,7 +934,7 @@ export function TxGemmaModule({
                 value={geneQuery}
                 onChange={(e) => setGeneQuery(e.target.value)}
                 placeholder="Gene (EGFR)"
-                className="px-3 py-1.5 rounded-full text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-cobalt)] w-28"
+                className="px-3 py-1.5 rounded-[3px] text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] focus:outline-none focus:border-[var(--accent-cobalt)] w-28"
               />
               <button
                 type="submit"
@@ -996,7 +996,7 @@ export function TxGemmaModule({
           {loadingOt ? (
             <div className="space-y-2.5 animate-pulse py-3">
               {[0, 1, 2, 3, 4].map((k) => (
-                <div key={k} className="h-10 rounded-full bg-[var(--hairline)]/60" />
+                <div key={k} className="h-10 rounded-[3px] bg-[var(--hairline)]/60" />
               ))}
             </div>
           ) : (
@@ -1109,7 +1109,7 @@ export function TxGemmaModule({
                     <motion.span
                       layoutId="tx-mode-pill"
                       transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
-                      className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
+                      className="absolute inset-0 rounded-[3px] bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
                     />
                   )}
                   <span className="relative z-10 whitespace-nowrap">{m.label}</span>

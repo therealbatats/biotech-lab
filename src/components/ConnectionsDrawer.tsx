@@ -590,7 +590,7 @@ export function ConnectionsDrawer({
                                 ? 'Configured locally (enter new value to replace)'
                                 : field.placeholder
                             }
-                            className="h-9 w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] pr-10 pl-3 font-mono text-[12px] text-[var(--ink-primary)] transition-colors placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                            className="h-9 w-full rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] pr-10 pl-3 font-mono text-[12px] text-[var(--ink-primary)] transition-colors placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                           />
                           <button
                             type="button"
@@ -652,7 +652,7 @@ export function ConnectionsDrawer({
                       {pythonPackages.map(([pkgName, installed]) => (
                         <div
                           key={pkgName}
-                          className="flex items-center justify-between gap-2 rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-2.5 py-1.5"
+                          className="flex items-center justify-between gap-2 rounded-[3px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-2.5 py-1.5"
                         >
                           <span className="truncate font-mono text-[11px] text-[var(--ink-primary)]">
                             {pkgName}

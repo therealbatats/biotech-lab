@@ -731,7 +731,7 @@ export function AlphaFold3Module({
   ] as const;
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-0">
       {/* UNIFIED ARCHITECTURAL WORKBENCH HEADER + 3-MODE SEGMENTED TAB BAR */}
       <WorkbenchHeader
         index="02"
@@ -778,7 +778,7 @@ export function AlphaFold3Module({
                           ? { duration: 0.01 }
                           : { duration: 0.34, ease: [0.19, 1, 0.22, 1] }
                       }
-                      className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_4px_14px_var(--accent-cobalt-glow)]"
+                      className="absolute inset-0 rounded-[3px] bg-[var(--accent-cobalt)] shadow-[0_4px_14px_var(--accent-cobalt-glow)]"
                     />
                   )}
                   <Icon size={14} weight="regular" className="relative z-10 shrink-0" />
@@ -799,12 +799,12 @@ export function AlphaFold3Module({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-          className="grid grid-cols-1 gap-5 lg:grid-cols-12"
+          className="grid grid-cols-1 gap-0 lg:grid-cols-12"
         >
           {/* LEFT PANE (7 cols): Job Header + Entities + PTMs + Covalent Bonds */}
           <div className="space-y-5 lg:col-span-7">
             <LiquidGlassCard padding="md" crosshairs>
-              <div className="space-y-4">
+              <div className="space-y-0">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div className="min-w-[200px] flex-1 space-y-1">
                     <label
@@ -818,7 +818,7 @@ export function AlphaFold3Module({
                       type="text"
                       value={jobName}
                       onChange={(e) => setJobName(e.target.value)}
-                      className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent-cobalt)]"
+                      className="w-full rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none transition-colors focus:border-[var(--accent-cobalt)]"
                     />
                   </div>
 
@@ -879,7 +879,7 @@ export function AlphaFold3Module({
                                   .filter(Boolean);
                                 updateEntity(ent.id, { chainIds: parsed.length ? parsed : ['A'] });
                               }}
-                              className="w-20 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                              className="w-20 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                             />
                           </label>
                         </div>
@@ -916,7 +916,7 @@ export function AlphaFold3Module({
                                 sequence: e.target.value.toUpperCase().replace(/[^A-Z]/g, ''),
                               })
                             }
-                            className="w-full rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-core)] p-2.5 font-mono text-xs leading-relaxed text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                            className="w-full rounded-[3px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] p-2.5 font-mono text-xs leading-relaxed text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                           />
 
                           {/* PTM Modifications for Protein Chains */}
@@ -948,7 +948,7 @@ export function AlphaFold3Module({
                                     return (
                                       <div
                                         key={`${ent.id}_mod_${modIdx}`}
-                                        className="flex flex-wrap items-center gap-2 rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-2.5 py-1.5 font-mono text-[11px]"
+                                        className="flex flex-wrap items-center gap-2 rounded-[3px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-2.5 py-1.5 font-mono text-[11px]"
                                       >
                                         <span className="text-[var(--ink-muted)]">CCD</span>
                                         <input
@@ -959,7 +959,7 @@ export function AlphaFold3Module({
                                               ptmType: e.target.value.toUpperCase(),
                                             })
                                           }
-                                          className="w-16 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-1.5 py-0.5 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                                          className="w-16 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-1.5 py-0.5 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                                         />
                                         <span className="text-[var(--ink-muted)]">Pos (1-based)</span>
                                         <input
@@ -971,7 +971,7 @@ export function AlphaFold3Module({
                                               ptmPosition: Math.max(1, parseInt(e.target.value, 10) || 1),
                                             })
                                           }
-                                          className="w-16 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-1.5 py-0.5 tabular-nums text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                                          className="w-16 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-1.5 py-0.5 tabular-nums text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                                         />
                                         <span className="baseline-chip">Residue: {seqChar}</span>
                                         <button
@@ -1036,7 +1036,7 @@ export function AlphaFold3Module({
                               value={ent.smiles}
                               onChange={(e) => updateEntity(ent.id, { smiles: e.target.value })}
                               placeholder="Enter canonical SMILES string"
-                              className="w-full rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
+                              className="w-full rounded-[3px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
                             />
                           ) : (
                             <div className="space-y-2">
@@ -1052,7 +1052,7 @@ export function AlphaFold3Module({
                                   })
                                 }
                                 placeholder="CCD codes comma separated (e.g. ATP, MG)"
-                                className="w-full rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
+                                className="w-full rounded-[3px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
                               />
                               <div className="flex flex-wrap items-center gap-1.5">
                                 {QUICK_CCDS.map((code) => (
@@ -1119,7 +1119,7 @@ export function AlphaFold3Module({
                           type="text"
                           value={bond.atom1[0]}
                           onChange={(e) => updateBond(bIdx, 'atom1', 0, e.target.value)}
-                          className="w-11 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                          className="w-11 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                           title="Chain ID"
                         />
                         <input
@@ -1127,14 +1127,14 @@ export function AlphaFold3Module({
                           min={1}
                           value={bond.atom1[1]}
                           onChange={(e) => updateBond(bIdx, 'atom1', 1, e.target.value)}
-                          className="w-16 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 tabular-nums text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                          className="w-16 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 tabular-nums text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                           title="1-based residue index"
                         />
                         <input
                           type="text"
                           value={bond.atom1[2]}
                           onChange={(e) => updateBond(bIdx, 'atom1', 2, e.target.value)}
-                          className="w-14 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                          className="w-14 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                           title="Atom name (e.g. SG)"
                         />
 
@@ -1145,20 +1145,20 @@ export function AlphaFold3Module({
                           type="text"
                           value={bond.atom2[0]}
                           onChange={(e) => updateBond(bIdx, 'atom2', 0, e.target.value)}
-                          className="w-11 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                          className="w-11 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                         />
                         <input
                           type="number"
                           min={1}
                           value={bond.atom2[1]}
                           onChange={(e) => updateBond(bIdx, 'atom2', 1, e.target.value)}
-                          className="w-16 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 tabular-nums text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                          className="w-16 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 tabular-nums text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                         />
                         <input
                           type="text"
                           value={bond.atom2[2]}
                           onChange={(e) => updateBond(bIdx, 'atom2', 2, e.target.value)}
-                          className="w-14 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                          className="w-14 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] px-1.5 py-1 text-center text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                         />
 
                         <button
@@ -1180,7 +1180,7 @@ export function AlphaFold3Module({
           {/* RIGHT PANE (5 cols): Validation Telemetry + GPU Tier Cost + Live fold_input.json */}
           <div className="space-y-5 lg:col-span-5">
             <LiquidGlassCard padding="md" crosshairs>
-              <div className="space-y-4">
+              <div className="space-y-0">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h2 className="text-sm font-medium text-[var(--ink-primary)]">
@@ -1380,13 +1380,13 @@ export function AlphaFold3Module({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-          className="grid grid-cols-1 gap-5 lg:grid-cols-12"
+          className="grid grid-cols-1 gap-0 lg:grid-cols-12"
         >
           {/* LEFT PANE (7 cols): Dropzone + RCSB Loader & Presets + 3D Mol3DViewer */}
           <div className="space-y-5 lg:col-span-7">
             {/* Local CIF/PDB + summary_confidences.json Dropzone & RCSB Loader */}
             <LiquidGlassCard padding="md" crosshairs>
-              <div className="space-y-4">
+              <div className="space-y-0">
                 <div
                   onDragOver={(e) => {
                     e.preventDefault();
@@ -1402,7 +1402,7 @@ export function AlphaFold3Module({
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] text-[var(--accent-cobalt)]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] text-[var(--accent-cobalt)]">
                       <UploadSimple size={18} weight="regular" />
                     </div>
                     <div>
@@ -1461,7 +1461,7 @@ export function AlphaFold3Module({
                       onChange={(e) => setPdbIdInput(e.target.value.toUpperCase())}
                       placeholder="Enter 4-char PDB ID (e.g. 1TUP, 4HHB)"
                       aria-label="RCSB PDB ID"
-                      className="min-w-[180px] flex-1 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs uppercase text-[var(--ink-primary)] outline-none placeholder:normal-case placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
+                      className="min-w-[180px] flex-1 rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs uppercase text-[var(--ink-primary)] outline-none placeholder:normal-case placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)]"
                     />
                     <SplitCurtainButton
                       type="submit"
@@ -1570,7 +1570,7 @@ export function AlphaFold3Module({
                   />
                   {loadingComplex && (
                     <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/45 backdrop-blur-sm">
-                      <div className="liquid-glass-pill rounded-full px-4 py-2 font-mono text-xs text-[var(--ink-primary)]">
+                      <div className="liquid-glass-pill rounded-[3px] px-4 py-2 font-mono text-xs text-[var(--ink-primary)]">
                         Fetching RCSB complex {activePresetId}...
                       </div>
                     </div>
@@ -1583,7 +1583,7 @@ export function AlphaFold3Module({
           {/* RIGHT PANE (5 cols): AF3 Confidence Metrics Dashboard + Interactive chain_pair_iptm SVG Heatmap */}
           <div className="space-y-5 lg:col-span-5">
             <LiquidGlassCard padding="md" crosshairs>
-              <div className="space-y-4">
+              <div className="space-y-0">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-2">
@@ -1821,12 +1821,12 @@ export function AlphaFold3Module({
           initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-          className="grid grid-cols-1 gap-5 lg:grid-cols-12"
+          className="grid grid-cols-1 gap-0 lg:grid-cols-12"
         >
           {/* LEFT PANE (5 cols): GCP Target Parameters & Architecture Comparison */}
           <div className="space-y-5 lg:col-span-5">
             <LiquidGlassCard padding="md" crosshairs>
-              <div className="space-y-4">
+              <div className="space-y-0">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h2 className="text-sm font-medium text-[var(--ink-primary)]">
@@ -1858,7 +1858,7 @@ export function AlphaFold3Module({
                       type="text"
                       value={gcpProjectInput}
                       onChange={(e) => setGcpProjectInput(e.target.value)}
-                      className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                      className="w-full rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                     />
                   </div>
 
@@ -1870,7 +1870,7 @@ export function AlphaFold3Module({
                       type="text"
                       value={gcpBucketInput}
                       onChange={(e) => setGcpBucketInput(e.target.value)}
-                      className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                      className="w-full rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                     />
                   </div>
 
@@ -1882,7 +1882,7 @@ export function AlphaFold3Module({
                       <select
                         value={gcpRegion}
                         onChange={(e) => setGcpRegion(e.target.value)}
-                        className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
+                        className="w-full rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2 font-mono text-xs text-[var(--ink-primary)] outline-none focus:border-[var(--accent-cobalt)]"
                       >
                         <option value="us-central1">us-central1</option>
                         <option value="us-east4">us-east4</option>
@@ -1971,7 +1971,7 @@ export function AlphaFold3Module({
           {/* RIGHT PANE (7 cols): Ready-to-Run CLI Pipeline */}
           <div className="space-y-5 lg:col-span-7">
             <LiquidGlassCard padding="md" crosshairs>
-              <div className="space-y-4">
+              <div className="space-y-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <TerminalWindow size={16} weight="regular" className="text-[var(--accent-cobalt)]" />
@@ -2012,7 +2012,7 @@ export function AlphaFold3Module({
                           {copiedCmdId === item.id ? 'Copied' : 'Copy'}
                         </button>
                       </div>
-                      <pre className="overflow-x-auto rounded-full border border-[var(--hairline)] bg-[var(--surface-stage)] p-3 font-mono text-[11px] leading-relaxed text-slate-200">
+                      <pre className="overflow-x-auto rounded-[3px] border border-[var(--hairline)] bg-[var(--surface-stage)] p-3 font-mono text-[11px] leading-relaxed text-slate-200">
                         {item.cmd}
                       </pre>
                     </div>

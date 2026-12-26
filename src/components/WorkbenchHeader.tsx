@@ -39,7 +39,7 @@ export function WorkbenchHeader({
         +
       </span>
 
-      <div className="relative z-10 max-w-[1600px] mx-auto px-6 sm:px-10 py-8 sm:py-10 flex flex-col gap-6">
+      <div className="relative z-10 w-full px-6 sm:px-10 py-8 sm:py-10 flex flex-col gap-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="min-w-0 space-y-2.5">
             <div className="flex flex-wrap items-center gap-2">

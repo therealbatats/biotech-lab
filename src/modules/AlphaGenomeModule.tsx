@@ -701,7 +701,7 @@ export function AlphaGenomeModule({
       initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-      className="space-y-6 pb-10"
+      className="space-y-0"
       aria-label="AlphaGenome Variant Regulatory Workbench"
     >
       {/* Unified Architectural Workbench Header + Variant & Biosample Query Controls */}
@@ -725,7 +725,7 @@ export function AlphaGenomeModule({
                   soundEngine.playTick(580, 0.025);
                   onOpenConnections();
                 }}
-                className="glass-btn rounded-full px-3 py-2 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
+                className="glass-btn rounded-[3px] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
               >
                 <PlugsConnected size={14} weight="regular" className={cobaltText} />
                 Connect AlphaGenome Key
@@ -741,7 +741,7 @@ export function AlphaGenomeModule({
           </>
         }
       >
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-0">
           <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
             {/* Variant Input */}
             <div className="md:col-span-4 space-y-1.5">
@@ -764,7 +764,7 @@ export function AlphaGenomeModule({
                   value={variantInput}
                   onChange={(e) => setVariantInput(e.target.value)}
                   placeholder="chr17:7675088:C>T"
-                  className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
+                  className="w-full rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-3 font-mono text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
                 />
               </div>
             </div>
@@ -783,7 +783,7 @@ export function AlphaGenomeModule({
                 value={geneInput}
                 onChange={(e) => setGeneInput(e.target.value.toUpperCase())}
                 placeholder="TP53"
-                className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2.5 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
+                className="w-full rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2.5 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
               />
             </div>
 
@@ -800,7 +800,7 @@ export function AlphaGenomeModule({
                 id="ag-biosample-select"
                 value={biosample}
                 onChange={(e) => handleBiosampleChange(e.target.value)}
-                className="w-full rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2.5 font-mono text-xs text-[var(--ink-primary)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors cursor-pointer"
+                className="w-full rounded-[3px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2.5 font-mono text-xs text-[var(--ink-primary)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors cursor-pointer"
               >
                 {BIOSAMPLE_OPTIONS.map((opt) => (
                   <option
@@ -1022,7 +1022,7 @@ export function AlphaGenomeModule({
                   <button
                     type="button"
                     onClick={handleCopyVariant}
-                    className="glass-btn rounded-full px-2 py-1 font-mono text-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap"
+                    className="glass-btn rounded-[3px] px-2 py-1 font-mono text-[10px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap"
                     title="Copy variant string"
                   >
                     {copiedVariant ? (
@@ -1048,7 +1048,7 @@ export function AlphaGenomeModule({
       </LiquidGlassCard>
 
       {/* Main Grid: Synchronized Multi-Track Genomic Signal Browser + Feature Attribution */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+      <div className="grid grid-cols-1 gap-0 xl:grid-cols-12">
         {/* LEFT / PRIMARY: Synchronized Multi-Track Browser (8 cols on XL) */}
         <LiquidGlassCard padding="md" className="xl:col-span-8" crosshairs coreClassName="space-y-4">
             {/* Browser Header & View Controls */}
@@ -1098,7 +1098,7 @@ export function AlphaGenomeModule({
                           <motion.span
                             layoutId="ag-view-pill"
                             transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_OUT_EXPO }}
-                            className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.3)]"
+                            className="absolute inset-0 rounded-[3px] bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.3)]"
                           />
                         )}
                         <span className="relative z-10">{mode.label}</span>
@@ -1948,7 +1948,7 @@ export function AlphaGenomeModule({
         {/* RIGHT: Biological Feature Attribution Panel (4 cols on XL) */}
         <div className="xl:col-span-4 flex flex-col gap-6">
           <LiquidGlassCard padding="md" className="flex-1" crosshairs coreClassName="flex flex-col justify-between gap-5">
-              <div className="space-y-4">
+              <div className="space-y-0">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">

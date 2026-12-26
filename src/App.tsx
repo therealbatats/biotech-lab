@@ -4,7 +4,6 @@ import { CommandPalette } from './components/CommandPalette';
 import { ConnectionsDrawer } from './components/ConnectionsDrawer';
 import { FloatingLiquidDock } from './components/FloatingLiquidDock';
 import { LiquidCausticCanvas } from './components/LiquidCausticCanvas';
-import { LiquidGlassCursor } from './components/LiquidGlassCursor';
 import { LiquidGlassDefs } from './components/LiquidGlassDefs';
 import { TitlebarGlass } from './components/TitlebarGlass';
 import { fetchProvidersStatus, type ProvidersResponse } from './lib/apiClient';
@@ -119,9 +118,6 @@ export function App() {
       <LiquidCausticCanvas darkTheme={darkTheme} />
       <div aria-hidden="true" className="liquid-grain-overlay" />
 
-      {/* Subtle Spring Liquid Glass Cursor Ring */}
-      <LiquidGlassCursor />
-
       {/* Floating Native macOS Apple Liquid Glass Top Header */}
       <TitlebarGlass
         activeModule={activeModule}
@@ -143,7 +139,7 @@ export function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
             transition={{ duration: reducedMotion ? 0.01 : 0.24, ease: EASE_EXPO }}
-            className={isOverview ? 'w-full' : 'w-full pb-28 [&>*]:max-w-none [&>*>section:first-child]:mb-6 [&>*>:not(section:first-child)]:max-w-[1600px] [&>*>:not(section:first-child)]:mx-auto [&>*>:not(section:first-child)]:px-5 sm:[&>*>:not(section:first-child)]:px-8'}
+            className="w-full"
           >
             {activeModule === 'overview' && (
               <OverviewModule
@@ -222,9 +218,9 @@ export function App() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Seamless Attribution Footer Strip on All Scientific Workbenches */}
+        {/* Seamless Dark Editorial Attribution Footer on All Scientific Workbenches */}
         {!isOverview && (
-          <footer className="mt-10 w-full border-t border-[var(--hairline)] px-6 sm:px-10 py-6 pb-24 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-[var(--ink-muted)] apple-liquid-glass">
+          <footer className="w-full bg-[#090a0d] text-white border-t border-white/10 px-6 sm:px-10 py-8 pb-24 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-white/55">
             <span>Biotech Lab · Built by Ali Ahmed Fadel</span>
             <span>MIT License · All rights reserved to Ali Ahmed Fadel</span>
           </footer>

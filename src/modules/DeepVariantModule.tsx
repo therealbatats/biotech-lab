@@ -575,7 +575,7 @@ export function DeepVariantModule({
   const accentSvgColor = darkTheme ? '#60a5fa' : '#0055ff';
 
   return (
-    <div className="space-y-6 pb-10">
+    <div className="space-y-0">
       {/* Unified Architectural Workbench Header */}
       <WorkbenchHeader
         index="07"
@@ -637,7 +637,7 @@ export function DeepVariantModule({
                       <motion.span
                         layoutId="dv-tab-pill"
                         transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
-                        className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
+                        className="absolute inset-0 rounded-[3px] bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
                       />
                     )}
                     <Icon size={14} weight="regular" className="relative z-10 shrink-0" />
@@ -658,10 +658,10 @@ export function DeepVariantModule({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -8 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: EASE_EXPO }}
-            className="space-y-6"
+            className="space-y-0"
           >
             {/* VCF Intake + KPI Strip */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-0">
               {/* VCF Dropzone & Paste Console */}
               <LiquidGlassCard className="xl:col-span-7" padding="md" crosshairs>
                 <div className="flex items-center justify-between gap-3 mb-3">
@@ -870,7 +870,7 @@ export function DeepVariantModule({
             </div>
 
             {/* Two Side-by-Side Custom SVG Plots */}
-            <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-0">
               {/* Plot 1: QUAL vs VAF Scatter Plot */}
               <LiquidGlassCard className="xl:col-span-7" padding="md" crosshairs>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -1297,7 +1297,7 @@ export function DeepVariantModule({
                       value={tableSearch}
                       onChange={(e) => setTableSearch(e.target.value)}
                       placeholder="Filter gene, locus, consequence..."
-                      className="pl-8 pr-3 py-1.5 rounded-full text-xs bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-56"
+                      className="pl-8 pr-3 py-1.5 rounded-[3px] text-xs bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-56"
                     />
                   </div>
 
@@ -1481,7 +1481,7 @@ export function DeepVariantModule({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -8 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: EASE_EXPO }}
-            className="space-y-6"
+            className="space-y-0"
           >
             {/* Literature Search Bar & Quick Topic Pills */}
             <LiquidGlassCard padding="md" crosshairs>
@@ -1503,7 +1503,7 @@ export function DeepVariantModule({
                     value={litQuery}
                     onChange={(e) => setLitQuery(e.target.value)}
                     placeholder="Search Europe PMC (e.g., AlphaFold 3, AlphaGenome splicing, TxGemma ADMET)..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-full text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-[3px] text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
                   />
                 </div>
                 <SplitCurtainButton
@@ -1610,7 +1610,7 @@ export function DeepVariantModule({
 
             {/* Papers Editorial Grid */}
             {loadingLit ? (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
                 {[0, 1, 2, 3].map((i) => (
                   <LiquidGlassCard key={i} padding="md" crosshairs>
                     <div className="space-y-3 animate-pulse">
@@ -1637,7 +1637,7 @@ export function DeepVariantModule({
                 </div>
               </LiquidGlassCard>
             ) : (
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
                 {sortedPapers.map((paper, idx) => {
                   const isExpanded = Boolean(expandedPaperIds[paper.id]);
                   const isCopied = copiedBibtexId === paper.id;

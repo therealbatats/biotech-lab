@@ -29,13 +29,14 @@ export function LiquidGlassCard({
   coreClassName,
   padding = 'md',
   interactive = false,
+  crosshairs = true,
 }: LiquidGlassCardProps) {
   return (
     <div
       className={twMerge(
         clsx(
           'liquid-glass-shell',
-          interactive && 'hover:border-[var(--accent-cobalt)]/50 hover:-translate-y-[1px] cursor-pointer',
+          interactive && 'hover:border-[var(--accent-cobalt)]/60 cursor-pointer',
           className
         )
       )}
@@ -49,6 +50,22 @@ export function LiquidGlassCard({
           )
         )}
       >
+        {crosshairs && (
+          <>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute top-2 left-2.5 z-20 font-mono text-[10px] leading-none text-[var(--ink-muted)]/60"
+            >
+              +
+            </span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none select-none absolute top-2 right-2.5 z-20 font-mono text-[10px] leading-none text-[var(--ink-muted)]/60"
+            >
+              +
+            </span>
+          </>
+        )}
         <div className="relative z-10 h-full w-full">{children}</div>
       </div>
     </div>
