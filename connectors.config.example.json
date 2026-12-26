@@ -1,0 +1,34 @@
+{
+  "edition": "public",
+  "openBioEndpoints": {
+    "enabledByDefault": false,
+    "alphafoldDb": "https://alphafold.ebi.ac.uk/api/prediction/{uniprot}",
+    "uniprotKb": "https://rest.uniprot.org/uniprotkb/search",
+    "rcsbPdb": "https://data.rcsb.org/rest/v1/core/entry/{pdbId}",
+    "foldseek": "https://search.foldseek.com/api/ticket",
+    "ensemblRest": "https://rest.ensembl.org",
+    "openTargets": "https://api.platform.opentargets.org/api/v4/graphql",
+    "pubchem": "https://pubchem.ncbi.nlm.nih.gov/rest/pug",
+    "chembl": "https://www.ebi.ac.uk/chembl/api/data",
+    "stringDb": "https://string-db.org/api/json/network",
+    "europePmc": "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+  },
+  "keyedProviders": {
+    "alphaGenome": {
+      "env": "ALPHAGENOME_API_KEY",
+      "docs": "https://alphagenome.google/api"
+    },
+    "geminiBio": {
+      "env": "GEMINI_API_KEY",
+      "docs": "https://ai.google.dev/"
+    },
+    "txGemmaMedGemma": {
+      "env": "HF_TOKEN",
+      "models": ["google/txgemma-9b-predict", "google/medgemma-4b-it"]
+    },
+    "alphaFold3Cloud": {
+      "env": ["GCP_PROJECT_ID", "GCP_BUCKET"],
+      "docs": "https://alphafoldserver.com/"
+    }
+  }
+}

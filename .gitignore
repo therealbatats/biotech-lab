@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dist-mac/
+.venv/
+.env
+.env.*
+!.env.example
+credentials.json
+runtime-local.json
+*.log
+.DS_Store
+*.pyc
+__pycache__/
