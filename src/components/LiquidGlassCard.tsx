@@ -8,61 +8,45 @@ export interface LiquidGlassCardProps {
   coreClassName?: string;
   padding?: 'none' | 'sm' | 'md' | 'lg';
   interactive?: boolean;
-  onClick?: () => void;
-  id?: string;
-  'aria-label'?: string;
 }
 
-const PADDING_MAP: Record<NonNullable<LiquidGlassCardProps['padding']>, string> = {
-  none: 'p-0',
-  sm: 'p-3.5',
-  md: 'p-5',
-  lg: 'p-6 sm:p-7',
-};
+const PAD_MAP = {
+  none: '',
+  sm: 'p-3.5 sm:p-4',
+  md: 'p-4 sm:p-5',
+  lg: 'p-6 sm:p-8',
+} as const;
 
+/**
+ * Apple Liquid Glass Double-Bezel container with pointer-tracked specular rim highlight.
+ */
 export function LiquidGlassCard({
   children,
   className,
   coreClassName,
   padding = 'md',
   interactive = false,
-  onClick,
-  id,
-  'aria-label': ariaLabel,
 }: LiquidGlassCardProps) {
-  const isClickable = interactive || Boolean(onClick);
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!onClick) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      onClick();
-    }
-  };
-
   return (
     <div
-      id={id}
-      aria-label={ariaLabel}
-      role={onClick ? 'button' : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      onClick={onClick}
-      onKeyDown={onClick ? handleKeyDown : undefined}
       className={twMerge(
         clsx(
           'liquid-glass-shell',
-          isClickable &&
-            'cursor-pointer hover:border-[var(--hairline-strong)] hover:-translate-y-[1px] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-canvas)]',
+          interactive && 'hover:border-[var(--hairline-strong)] hover:-translate-y-[1px] cursor-pointer',
           className
         )
       )}
     >
       <div
         className={twMerge(
-          clsx('liquid-glass-core h-full w-full overflow-hidden', PADDING_MAP[padding], coreClassName)
+          clsx(
+            'liquid-glass-core apple-liquid-glass h-full w-full overflow-hidden',
+            PAD_MAP[padding],
+            coreClassName
+          )
         )}
       >
-        {children}
+        <div className="relative z-10 h-full w-full">{children}</div>
       </div>
     </div>
   );

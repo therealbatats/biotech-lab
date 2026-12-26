@@ -63,7 +63,7 @@ function createWindow() {
     height: 940,
     minWidth: 1120,
     minHeight: 720,
-    title: 'Biotech Google Lab',
+    title: 'Biotech Lab',
     backgroundColor: isMac ? '#00000000' : '#07090e',
     titleBarStyle: isMac ? 'hiddenInset' : 'default',
     trafficLightPosition: isMac ? { x: 18, y: 17 } : undefined,

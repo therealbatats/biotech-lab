@@ -27,6 +27,7 @@ export interface Mol3DViewerProps {
   className?: string;
   onResidueClick?: (resi: number, resn: string, chain: string) => void;
   darkTheme?: boolean;
+  showLegend?: boolean;
 }
 
 const CHAIN_PALETTE = [
@@ -97,6 +98,7 @@ export function Mol3DViewer({
   className,
   onResidueClick,
   darkTheme = true,
+  showLegend = true,
 }: Mol3DViewerProps) {
   const defaultRep: MolRepresentation =
     representation ?? (format === 'sdf' ? 'stick' : 'cartoon');
@@ -533,7 +535,7 @@ export function Mol3DViewer({
       {/* Top-Left Legend & Active Residue Readout */}
       <div className="pointer-events-none absolute top-3 left-3 right-3 z-20 flex flex-wrap items-start justify-between gap-2">
         {/* Color Legend Pill */}
-        {format !== 'sdf' && (activeColor === 'plddt' || activeColor === 'alphamissense') && (
+        {showLegend && format !== 'sdf' && (activeColor === 'plddt' || activeColor === 'alphamissense') && (
           <div className="pointer-events-auto liquid-glass-pill rounded-full px-3 py-1.5 flex items-center gap-2.5 text-[10.5px] font-mono">
             {activeColor === 'plddt' ? (
               <>
@@ -621,45 +623,66 @@ export function Mol3DViewer({
         </div>
       )}
 
-      {/* Top-Right Floating Camera & Spin Micro-Actions (Never Overflows Bottom Pill) */}
-      <div className="pointer-events-auto absolute top-3 right-3 z-20 flex items-center gap-1 liquid-glass-chrome rounded-full p-1">
-        <button
-          type="button"
-          onClick={() => {
-            soundEngine.playTick();
-            setIsSpinning((prev) => !prev);
-          }}
-          title={isSpinning ? 'Pause rotation' : 'Spin structure'}
-          aria-label={isSpinning ? 'Pause rotation' : 'Spin structure'}
+      {/* Top-Right Floating Camera & Spin Micro-Actions (Strictly Anchored Top-Right) */}
+      <div className="pointer-events-none absolute top-3 right-3 z-20">
+        <div
           className={clsx(
-            'w-6 h-6 rounded-full inline-flex items-center justify-center transition-colors cursor-pointer active:scale-[0.95]',
-            isSpinning
-              ? 'bg-[var(--accent-cobalt)] text-white'
-              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+            'pointer-events-auto rounded-full p-1 flex items-center gap-1 border backdrop-blur-2xl',
+            darkTheme
+              ? 'border-white/25 bg-[#12151e]/80 text-white shadow-[0_8px_24px_rgba(0,0,0,0.45)]'
+              : 'liquid-glass-chrome'
           )}
         >
-          {isSpinning ? <Pause size={12} weight="regular" /> : <Play size={12} weight="regular" />}
-        </button>
+          <button
+            type="button"
+            onClick={() => {
+              soundEngine.playTick();
+              setIsSpinning((prev) => !prev);
+            }}
+            title={isSpinning ? 'Pause rotation' : 'Spin structure'}
+            aria-label={isSpinning ? 'Pause rotation' : 'Spin structure'}
+            className={clsx(
+              'w-6 h-6 rounded-full inline-flex items-center justify-center transition-colors cursor-pointer active:scale-[0.95]',
+              isSpinning
+                ? 'bg-[var(--accent-cobalt)] text-white'
+                : darkTheme
+                ? 'text-white/75 hover:text-white'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+            )}
+          >
+            {isSpinning ? <Pause size={12} weight="regular" /> : <Play size={12} weight="regular" />}
+          </button>
 
-        <button
-          type="button"
-          onClick={handleResetZoom}
-          title="Reset camera zoom"
-          aria-label="Reset camera zoom"
-          className="w-6 h-6 rounded-full inline-flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer active:scale-[0.95]"
-        >
-          <ArrowCounterClockwise size={12} weight="regular" />
-        </button>
+          <button
+            type="button"
+            onClick={handleResetZoom}
+            title="Reset camera zoom"
+            aria-label="Reset camera zoom"
+            className={clsx(
+              'w-6 h-6 rounded-full inline-flex items-center justify-center transition-colors cursor-pointer active:scale-[0.95]',
+              darkTheme
+                ? 'text-white/75 hover:text-white'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+            )}
+          >
+            <ArrowCounterClockwise size={12} weight="regular" />
+          </button>
 
-        <button
-          type="button"
-          onClick={handleSnapshot}
-          title="Download PNG snapshot"
-          aria-label="Download PNG snapshot"
-          className="w-6 h-6 rounded-full inline-flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--accent-cobalt)] transition-colors cursor-pointer active:scale-[0.95]"
-        >
-          <Camera size={12} weight="regular" />
-        </button>
+          <button
+            type="button"
+            onClick={handleSnapshot}
+            title="Download PNG snapshot"
+            aria-label="Download PNG snapshot"
+            className={clsx(
+              'w-6 h-6 rounded-full inline-flex items-center justify-center transition-colors cursor-pointer active:scale-[0.95]',
+              darkTheme
+                ? 'text-white/75 hover:text-[#60a5fa]'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--accent-cobalt)]'
+            )}
+          >
+            <Camera size={12} weight="regular" />
+          </button>
+        </div>
       </div>
 
       {/* Bottom Floating Liquid Glass HUD Toolbar (Compact, Zero Horizontal Scrollbar) */}

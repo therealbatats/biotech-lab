@@ -4,20 +4,20 @@
 @import "@fontsource/hedvig-letters-serif";
 
 /*
- * Biotech Google Lab — Design System & Motion Tokens
+ * Biotech Lab — Baseline Agency Architectural Motion + Apple Liquid Glass Optics
  *
- * Apple Liquid Glass note (honest web approximation):
- * True Apple Liquid Glass is a native Apple platform material (macOS Tahoe / visionOS).
- * In our Electron macOS desktop build we pair native NSVisualEffectView vibrancy
- * (`vibrancy: 'under-window'`) with this calibrated multi-layer CSS specular glass
- * approximation (`backdrop-filter`, concentric double-bezel hairlines, chromatic rim light,
- * and solid-surface fallbacks for `prefers-reduced-transparency`).
+ * Honest web approximation note:
+ * Native Apple Liquid Glass belongs to Apple platform APIs (macOS Tahoe / visionOS).
+ * Inside our Electron macOS desktop build we combine native NSVisualEffectView translucency
+ * (`vibrancy: 'under-window'`) with multi-layer refractive CSS optics, specular rim light,
+ * pointer-tracked directional sheen, and solid high-contrast fallbacks under
+ * `prefers-reduced-transparency`.
  *
- * Motion language inspired directly by Baseline Agency (baseline.agency):
- * - easeOutExpo:    cubic-bezier(0.19, 1, 0.22, 1)  [split-curtain buttons, masked reveals]
- * - easeInOutQuart: cubic-bezier(0.77, 0, 0.175, 1) [architectural panel transitions]
- * - easeOutQuint:   cubic-bezier(0.23, 1, 0.32, 1)  [tactile micro-controls]
- * - easeOutCubic:   cubic-bezier(0.22, 1, 0.36, 1)  [drawers and directional entries]
+ * Baseline Agency (baseline.agency) exact extracted curves & tokens:
+ * - --ease-expo:  cubic-bezier(0.19, 1, 0.22, 1)  (split-curtain, masked rises, slide arrows)
+ * - --ease-quart: cubic-bezier(0.77, 0, 0.175, 1) (2x2 hero crosshair unfold & architectural settle)
+ * - --ease-quint: cubic-bezier(0.23, 1, 0.32, 1)  (micro-controls, hover scale)
+ * - --ease-cubic: cubic-bezier(0.22, 1, 0.36, 1)  (slide-over drawers, directional reveals)
  */
 
 :root {
@@ -31,50 +31,64 @@
   --ease-quint: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-cubic: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Surgical Single Accent (Baseline Cobalt) */
+  /* Baseline Single Surgical Accent */
   --accent-cobalt: #0055ff;
-  --accent-cobalt-soft: rgba(0, 85, 255, 0.16);
+  --accent-cobalt-soft: rgba(0, 85, 255, 0.14);
   --accent-cobalt-glow: rgba(0, 85, 255, 0.32);
 
-  /* Light Frost Liquid Glass Theme */
-  --surface-canvas: #eef1f5;
-  --surface-canvas-alt: #e4e8ef;
-  --surface-glass-outer: rgba(255, 255, 255, 0.44);
-  --surface-glass-core: rgba(255, 255, 255, 0.72);
-  --surface-glass-elevated: rgba(255, 255, 255, 0.84);
-  --surface-glass-pill: rgba(255, 255, 255, 0.62);
-  --surface-stage: #0a0d14;
-  --ink-primary: #0b0d12;
-  --ink-secondary: rgba(11, 13, 18, 0.54);
-  --ink-muted: rgba(11, 13, 18, 0.36);
-  --hairline: rgba(11, 13, 18, 0.11);
-  --hairline-strong: rgba(11, 13, 18, 0.22);
-  --glass-specular-top: rgba(255, 255, 255, 0.92);
-  --glass-specular-edge: rgba(255, 255, 255, 0.55);
-  --glass-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
-  --ambient-orb-1: rgba(0, 85, 255, 0.09);
-  --ambient-orb-2: rgba(148, 163, 184, 0.22);
+  /* Architectural Silver / Frosted Liquid Glass Theme (Baseline-faithful Light Default) */
+  --surface-canvas: #d4d6da;
+  --surface-canvas-alt: #eef0f3;
+  --surface-editorial-light: #f6f7f8;
+  --surface-editorial-dark: #111214;
+  --surface-glass-outer: rgba(255, 255, 255, 0.36);
+  --surface-glass-core: rgba(255, 255, 255, 0.56);
+  --surface-glass-elevated: rgba(246, 248, 252, 0.66);
+  --surface-glass-pill: rgba(255, 255, 255, 0.54);
+  --surface-stage: #0b0d12;
+
+  --ink-primary: #0d0e11;
+  --ink-secondary: rgba(13, 14, 17, 0.55);
+  --ink-muted: rgba(13, 14, 17, 0.38);
+
+  --hairline: rgba(13, 14, 17, 0.14);
+  --hairline-strong: rgba(13, 14, 17, 0.28);
+
+  --glass-specular-top: rgba(255, 255, 255, 0.96);
+  --glass-specular-edge: rgba(255, 255, 255, 0.72);
+  --glass-specular-bottom: rgba(15, 23, 42, 0.08);
+  --glass-caustic: rgba(0, 85, 255, 0.14);
+  --glass-shadow:
+    0 20px 52px rgba(15, 23, 42, 0.10),
+    0 2px 10px rgba(15, 23, 42, 0.05);
 }
 
 html.dark {
-  /* Obsidian Sapphire Liquid Glass Theme (Default) */
-  --surface-canvas: #07090e;
-  --surface-canvas-alt: #0c1018;
+  /* Obsidian Architectural Liquid Glass Theme */
+  --surface-canvas: #0f1013;
+  --surface-canvas-alt: #14161b;
+  --surface-editorial-light: #14161b;
+  --surface-editorial-dark: #0a0b0e;
   --surface-glass-outer: rgba(255, 255, 255, 0.045);
-  --surface-glass-core: rgba(16, 20, 30, 0.62);
-  --surface-glass-elevated: rgba(22, 27, 40, 0.78);
-  --surface-glass-pill: rgba(255, 255, 255, 0.07);
-  --surface-stage: #05070c;
-  --ink-primary: #f5f7fb;
-  --ink-secondary: rgba(245, 247, 251, 0.56);
-  --ink-muted: rgba(245, 247, 251, 0.34);
-  --hairline: rgba(255, 255, 255, 0.10);
-  --hairline-strong: rgba(255, 255, 255, 0.20);
-  --glass-specular-top: rgba(255, 255, 255, 0.26);
-  --glass-specular-edge: rgba(255, 255, 255, 0.12);
-  --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(255, 255, 255, 0.06);
-  --ambient-orb-1: rgba(0, 85, 255, 0.16);
-  --ambient-orb-2: rgba(186, 214, 255, 0.07);
+  --surface-glass-core: rgba(22, 25, 33, 0.56);
+  --surface-glass-elevated: rgba(20, 23, 30, 0.68);
+  --surface-glass-pill: rgba(255, 255, 255, 0.075);
+  --surface-stage: #07080b;
+
+  --ink-primary: #f4f5f7;
+  --ink-secondary: rgba(244, 245, 247, 0.56);
+  --ink-muted: rgba(244, 245, 247, 0.36);
+
+  --hairline: rgba(255, 255, 255, 0.11);
+  --hairline-strong: rgba(255, 255, 255, 0.24);
+
+  --glass-specular-top: rgba(255, 255, 255, 0.34);
+  --glass-specular-edge: rgba(255, 255, 255, 0.16);
+  --glass-specular-bottom: rgba(0, 0, 0, 0.36);
+  --glass-caustic: rgba(96, 165, 250, 0.18);
+  --glass-shadow:
+    0 28px 68px rgba(0, 0, 0, 0.56),
+    0 2px 12px rgba(0, 0, 0, 0.34);
 }
 
 @layer base {
@@ -105,7 +119,6 @@ html.dark {
   font-variant-numeric: tabular-nums;
 }
 
-/* Electron macOS native drag region for frameless Liquid Glass titlebar */
 .app-drag-region {
   -webkit-app-region: drag;
 }
@@ -114,91 +127,264 @@ html.dark {
   -webkit-app-region: no-drag;
 }
 
-/* Ambient refractive liquid backdrop behind the glass layers */
+/* Luminous atmospheric backdrop beneath the Liquid Glass planes */
 .liquid-canvas-backdrop {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(62% 52% at 14% 8%, var(--ambient-orb-1) 0%, transparent 65%),
-    radial-gradient(48% 44% at 88% 18%, var(--ambient-orb-2) 0%, transparent 62%),
-    radial-gradient(46% 42% at 72% 92%, var(--ambient-orb-1) 0%, transparent 68%),
+    radial-gradient(58% 48% at 12% 10%, var(--glass-caustic) 0%, transparent 66%),
+    radial-gradient(46% 42% at 88% 82%, var(--glass-caustic) 0%, transparent 68%),
     var(--surface-canvas);
 }
 
-/* Baseline-inspired ultra-subtle analog film grain (fixed, GPU-safe) */
-.liquid-grain-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+/* Baseline Agency pixel-shifted film grain (GPU-safe fixed overlay) */
+@keyframes baselineGrainShift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%) scaleX(-1); }
+  50% { transform: translate(1.5%, -1.5%) scaleY(-1); }
+  75% { transform: translate(-1%, -2%) scale(-1, -1); }
 }
 
-/*
- * Apple Liquid Glass (web approximation) — Double-Bezel Outer Shell & Specular Core
- */
+.liquid-grain-overlay {
+  position: fixed;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.036;
+  image-rendering: pixelated;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  animation: baselineGrainShift 1.4s steps(1, end) infinite;
+}
+
+@layer components {
+  /*
+   * TRUE APPLE LIQUID GLASS — Specular Water-Lens Refraction Surfaces
+   * Placed inside @layer components so Tailwind positioning utilities (`absolute`, `fixed`) always take precedence.
+   */
+  .apple-liquid-glass {
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(
+        148deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.06) 36%,
+        rgba(255, 255, 255, 0.02) 64%,
+        rgba(255, 255, 255, 0.16) 100%
+      ),
+      var(--surface-glass-elevated);
+    backdrop-filter: blur(32px) saturate(210%) contrast(1.06);
+    -webkit-backdrop-filter: blur(32px) saturate(210%) contrast(1.06);
+    border: 1px solid var(--glass-specular-edge);
+    box-shadow:
+      inset 0 1.5px 0 var(--glass-specular-top),
+      inset 0 -1px 0 var(--glass-specular-bottom),
+      inset 1px 0 0 rgba(255, 255, 255, 0.22),
+      inset -1px 0 0 rgba(255, 255, 255, 0.12),
+      var(--glass-shadow);
+  }
+}
+
+html.dark .apple-liquid-glass {
+  background:
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.03) 38%,
+      rgba(0, 85, 255, 0.04) 70%,
+      rgba(255, 255, 255, 0.09) 100%
+    ),
+    var(--surface-glass-elevated);
+}
+
+/* Pointer-tracked directional optical caustic highlight */
+.apple-liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 28%) var(--my, 0%),
+    rgba(255, 255, 255, 0.44),
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 70%
+  );
+  opacity: 0.72;
+  transition: opacity 260ms var(--ease-quint);
+}
+
+html.dark .apple-liquid-glass::before {
+  background: radial-gradient(
+    280px circle at var(--mx, 28%) var(--my, 0%),
+    rgba(255, 255, 255, 0.20),
+    rgba(96, 165, 250, 0.09) 42%,
+    transparent 70%
+  );
+}
+
+/* Double-Bezel Apple Liquid Glass Workbench Shell + Core */
 .liquid-glass-shell {
   position: relative;
-  border-radius: 26px;
+  border-radius: 22px;
   padding: 5px;
-  background: var(--surface-glass-outer);
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.05)),
+    var(--surface-glass-outer);
   border: 1px solid var(--hairline);
   box-shadow: var(--glass-shadow);
-  transition: border-color 280ms var(--ease-quint), transform 280ms var(--ease-quint);
+  transition: border-color 260ms var(--ease-quint), transform 260ms var(--ease-quint);
+}
+
+html.dark .liquid-glass-shell {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015)),
+    var(--surface-glass-outer);
 }
 
 .liquid-glass-core {
   position: relative;
   isolation: isolate;
-  border-radius: 21px;
+  border-radius: 17px;
   background:
-    linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.01) 42%, transparent 100%),
+    linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 45%,
+      transparent 100%
+    ),
     var(--surface-glass-core);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
   border: 1px solid var(--glass-specular-edge);
   box-shadow:
     inset 0 1px 0 var(--glass-specular-top),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    inset 0 -1px 0 var(--glass-specular-bottom);
 }
 
-/* Fixed/sticky Liquid Glass floating chrome (titlebar, dock, drawers) */
-.liquid-glass-chrome {
-  position: relative;
-  isolation: isolate;
+html.dark .liquid-glass-core {
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(255, 255, 255, 0.07) 100%),
+    linear-gradient(
+      152deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.015) 42%,
+      transparent 100%
+    ),
+    var(--surface-glass-core);
+}
+
+@layer components {
+  /* Floating macOS Liquid Glass Dock & Top Chrome */
+  .liquid-glass-chrome {
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(
+        140deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(255, 255, 255, 0.24) 48%,
+        rgba(255, 255, 255, 0.38) 100%
+      ),
+      var(--surface-glass-elevated);
+    backdrop-filter: blur(36px) saturate(220%) contrast(1.06);
+    -webkit-backdrop-filter: blur(36px) saturate(220%) contrast(1.06);
+    border: 1px solid var(--glass-specular-edge);
+    box-shadow:
+      inset 0 1.5px 0 var(--glass-specular-top),
+      inset 0 -1px 0 var(--glass-specular-bottom),
+      0 22px 54px rgba(15, 23, 42, 0.14);
+  }
+}
+
+html.dark .liquid-glass-chrome {
+  background:
+    linear-gradient(
+      140deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.04) 48%,
+      rgba(255, 255, 255, 0.10) 100%
+    ),
     var(--surface-glass-elevated);
-  backdrop-filter: blur(28px) saturate(190%) contrast(1.04);
-  -webkit-backdrop-filter: blur(28px) saturate(190%) contrast(1.04);
-  border: 1px solid var(--glass-specular-edge);
   box-shadow:
-    inset 0 1px 0 var(--glass-specular-top),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    var(--glass-shadow);
+    inset 0 1.5px 0 var(--glass-specular-top),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 24px 64px rgba(0, 0, 0, 0.62);
 }
 
 .liquid-glass-pill {
   position: relative;
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03)),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.08)),
     var(--surface-glass-pill);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(195%);
+  -webkit-backdrop-filter: blur(22px) saturate(195%);
   border: 1px solid var(--glass-specular-edge);
-  box-shadow: inset 0 1px 0 var(--glass-specular-top);
+  box-shadow:
+    inset 0 1px 0 var(--glass-specular-top),
+    inset 0 -0.5px 0 var(--glass-specular-bottom);
+}
+
+html.dark .liquid-glass-pill {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03)),
+    var(--surface-glass-pill);
+}
+
+@layer components {
+  /* Liquid Glass Optical Magnification Rim for Floating Dock */
+  .liquid-lens-dock {
+    position: relative;
+    isolation: isolate;
+    border-radius: 999px;
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.86) 0%,
+        rgba(244, 246, 250, 0.72) 52%,
+        rgba(255, 255, 255, 0.82) 100%
+      );
+    backdrop-filter: blur(36px) saturate(230%) contrast(1.08);
+    -webkit-backdrop-filter: blur(36px) saturate(230%) contrast(1.08);
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 1),
+      inset 0 -1.5px 0 rgba(15, 23, 42, 0.12),
+      0 20px 60px rgba(15, 23, 42, 0.24),
+      0 2px 10px rgba(15, 23, 42, 0.10);
+  }
+}
+
+html.dark .liquid-lens-dock {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0.11) 100%
+    ),
+    rgba(16, 18, 24, 0.68);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.50),
+    0 26px 72px rgba(0, 0, 0, 0.66),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08);
 }
 
 @media (prefers-reduced-transparency: reduce) {
+  .apple-liquid-glass,
   .liquid-glass-chrome,
-  .liquid-glass-pill {
+  .liquid-glass-pill,
+  .liquid-lens-dock,
+  .liquid-glass-core {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: var(--surface-canvas-alt);
-  }
-  .liquid-glass-core {
     background: var(--surface-canvas-alt);
   }
 }
@@ -210,9 +396,9 @@ html.dark {
   background-image: repeating-linear-gradient(
     90deg,
     var(--hairline-strong) 0px,
-    var(--hairline-strong) 3px,
-    transparent 3px,
-    transparent 8px
+    var(--hairline-strong) 2px,
+    transparent 2px,
+    transparent 7px
   );
 }
 
@@ -227,25 +413,29 @@ html.dark {
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink-secondary);
   white-space: nowrap;
 }
 
 /*
- * Baseline Agency Dual-Layer Split-Curtain Button
- * Grid-stacked base + inverted reveal layer opening vertically from horizontal center.
+ * Baseline Agency EXACT Dual-Layer Split-Curtain Button (.UwedmG_button)
+ * Supports sharp architectural rectangular style (default Baseline) AND pill variant.
  */
 .split-curtain-btn {
   display: inline-grid;
   grid-template-areas: "stack";
   position: relative;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: 2px;
   cursor: pointer;
   user-select: none;
   border: 1px solid var(--hairline-strong);
   transition: transform 160ms var(--ease-quint), border-color 280ms var(--ease-expo);
+}
+
+.split-curtain-btn.split-curtain-pill {
+  border-radius: 999px;
 }
 
 .split-curtain-btn:active {
@@ -258,10 +448,10 @@ html.dark {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 14px 10px 18px;
+  padding: 10px 16px;
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   transition: transform 450ms var(--ease-expo), clip-path 450ms var(--ease-expo);
 }
@@ -286,7 +476,7 @@ html.dark {
   background: var(--accent-cobalt);
   color: #ffffff;
   clip-path: polygon(-1px 50%, calc(100% + 1px) 50%, calc(100% + 1px) 50%, -1px 50%);
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .split-curtain-cobalt .split-curtain-reveal {
@@ -307,14 +497,63 @@ html.dark {
   }
 }
 
-/* Baseline-style Masked Line Rise */
+/* Baseline Footer / Menu Slide-Out Arrow Link (.S6Hkya_link) */
+.baseline-slide-link {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.62;
+  padding: 2px 0;
+  border-radius: 3px;
+  transition:
+    opacity 320ms var(--ease-expo),
+    background-color 320ms var(--ease-expo),
+    color 320ms var(--ease-expo),
+    padding 420ms var(--ease-expo);
+}
+
+.baseline-slide-link .slide-arrow {
+  display: inline-flex;
+  width: 0;
+  margin-right: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    width 420ms var(--ease-expo),
+    margin-right 420ms var(--ease-expo),
+    opacity 300ms var(--ease-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .baseline-slide-link:hover,
+  .baseline-slide-link:focus-visible {
+    opacity: 1;
+    background-color: var(--ink-primary);
+    color: var(--surface-canvas);
+    padding: 2px 8px;
+  }
+
+  .baseline-slide-link:hover .slide-arrow,
+  .baseline-slide-link:focus-visible .slide-arrow {
+    width: 14px;
+    margin-right: 5px;
+    opacity: 1;
+  }
+}
+
+/* Baseline Opening Architectural Unfold & Masked Line Rise */
 @keyframes maskedLineRise {
-  from {
-    transform: translateY(112%);
+  0% {
+    transform: translateY(115%);
+    filter: blur(4px);
     opacity: 0;
   }
-  to {
+  45% {
+    filter: blur(1px);
+    opacity: 1;
+  }
+  100% {
     transform: translateY(0%);
+    filter: blur(0px);
     opacity: 1;
   }
 }
@@ -326,13 +565,83 @@ html.dark {
 
 .masked-line-inner {
   display: block;
-  animation: maskedLineRise 780ms var(--ease-expo) backwards;
+  animation: maskedLineRise 920ms var(--ease-expo) backwards;
 }
 
-/* Custom sleek macOS scrollbars */
+@keyframes crosshairDrawX {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes crosshairDrawY {
+  from { transform: scaleY(0); opacity: 0; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+
+.hero-hairline-x {
+  transform-origin: center;
+  animation: crosshairDrawX 1100ms var(--ease-quart) both;
+}
+
+.hero-hairline-y {
+  transform-origin: center;
+  animation: crosshairDrawY 1100ms var(--ease-quart) both;
+}
+
+/* Baseline Edge-Masked Infinite Marquee */
+@keyframes baselineMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-33.3333%, 0, 0); }
+}
+
+.baseline-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.baseline-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: baselineMarquee 32s linear infinite;
+}
+
+.baseline-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Baseline Underline Wipe Hover */
+@keyframes underlineWipe {
+  0% { transform-origin: 100% 50%; transform: scaleX(1); }
+  49% { transform-origin: 100% 50%; transform: scaleX(0); }
+  50% { transform-origin: 0% 50%; transform: scaleX(0); }
+  100% { transform-origin: 0% 50%; transform: scaleX(1); }
+}
+
+.baseline-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.baseline-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: 0% 50%;
+}
+
+.baseline-underline:hover::after {
+  animation: underlineWipe 620ms var(--ease-expo);
+}
+
+/* Custom sleek scrollbars */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -355,5 +664,11 @@ html.dark {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .liquid-grain-overlay {
+    animation: none;
+  }
+  .baseline-marquee-track {
+    animation: none;
   }
 }

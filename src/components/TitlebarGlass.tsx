@@ -1,19 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Atom,
   MagnifyingGlass,
-  SpeakerHigh,
-  SpeakerSlash,
   Sun,
   Moon,
-  PlugsConnected,
-  Plugs,
+  Waveform,
+  ArrowUpRight,
+  SpeakerSlash,
 } from '@phosphor-icons/react';
 import { clsx } from 'clsx';
 import type { ProvidersResponse } from '../lib/apiClient';
 import { getAppEdition, isDesktopApp } from '../lib/edition';
 import { soundEngine } from '../lib/sound';
 import type { AppEdition, ModuleId } from '../lib/types';
+import { BiotechLabLogo } from './BiotechLabLogo';
 import { LAB_MODULES } from './NavigationDock';
 
 export interface TitlebarGlassProps {
@@ -48,9 +47,7 @@ export function TitlebarGlass({
   const [sfxEnabled, setSfxEnabled] = useState<boolean>(() => soundEngine.isEnabled());
 
   useEffect(() => {
-    const id = window.setInterval(() => {
-      setClock(formatLocalTime(new Date()));
-    }, 1000);
+    const id = window.setInterval(() => setClock(formatLocalTime(new Date())), 1000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -86,73 +83,72 @@ export function TitlebarGlass({
   return (
     <header
       className={clsx(
-        'sticky top-0 z-30 h-[56px] w-full liquid-glass-chrome app-drag-region border-x-0 border-t-0 border-b border-[var(--hairline)] flex items-center justify-between gap-3 pr-4 sm:pr-5',
-        isMacDesktop ? 'pl-[84px]' : 'pl-5'
+        'sticky top-0 z-30 h-[58px] w-full liquid-glass-chrome apple-liquid-glass app-drag-region border-x-0 border-t-0 border-b border-[var(--hairline)] flex items-center justify-between gap-3 pr-4 sm:pr-6',
+        isMacDesktop ? 'pl-[86px]' : 'pl-5 sm:pl-6'
       )}
     >
-      {/* Left: Brand mark + Active Module Breadcrumb + Edition Badge */}
-      <div className="flex items-center gap-2.5 min-w-0 app-no-drag">
+      {/* Left: Stacked Baseline-style Biotech Lab wordmark + Swiss index breadcrumb */}
+      <div className="flex items-center gap-4 min-w-0 app-no-drag">
         <button
           type="button"
           onClick={() => {
             soundEngine.playTick();
             onSelectModule?.('overview');
           }}
-          className="flex items-center gap-2 text-left group cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] rounded-lg py-1 pr-1"
+          className="text-[var(--ink-primary)] hover:opacity-80 active:scale-[0.98] transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] rounded-[4px]"
+          aria-label="Return to Biotech Lab Overview"
         >
-          <span className="relative w-7 h-7 rounded-[9px] liquid-glass-pill flex items-center justify-center text-[var(--ink-primary)] shrink-0">
-            <Atom size={16} weight="regular" className="text-[var(--accent-cobalt)]" />
-            <span
-              aria-hidden="true"
-              className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--accent-cobalt)]"
-            />
-          </span>
-          <span className="text-[13px] font-semibold tracking-[-0.02em] text-[var(--ink-primary)] whitespace-nowrap">
-            Biotech Google Lab
-          </span>
+          <BiotechLabLogo compact />
         </button>
 
-        {/* Swiss Breadcrumb Separator */}
-        <span
-          aria-hidden="true"
-          className="hidden sm:inline-block font-mono text-[12px] text-[var(--ink-muted)] select-none"
-        >
-          /
-        </span>
+        {activeModule !== 'overview' && (
+          <div className="hidden sm:flex items-center gap-2 min-w-0 pl-3 border-l border-[var(--hairline)]">
+            <span className="font-mono text-[11px] tabular-nums text-[var(--accent-cobalt)]">
+              ({currentModuleMeta.index})
+            </span>
+            <span className="text-[13px] font-medium tracking-[-0.02em] text-[var(--ink-primary)] truncate">
+              {currentModuleMeta.label}
+            </span>
+            <span className="hidden lg:inline text-[12px] text-[var(--ink-secondary)] truncate">
+              / {currentModuleMeta.subtitle}
+            </span>
+          </div>
+        )}
+      </div>
 
-        {/* Active Module Breadcrumb */}
-        <div className="hidden sm:flex items-center gap-1.5 min-w-0">
-          <span className="font-mono text-[11px] tabular-nums text-[var(--accent-cobalt)]">
-            {currentModuleMeta.index}
-          </span>
-          <span className="text-[12.5px] font-medium tracking-[-0.01em] text-[var(--ink-secondary)] truncate">
-            {currentModuleMeta.label}
-          </span>
-        </div>
-
-        {/* Edition Tag */}
-        <span
-          className={clsx(
-            'hidden lg:inline-flex baseline-chip ml-1',
-            isPersonal
-              ? 'border-[#3b82f6]/45 text-[#60a5fa] bg-[#0055ff]/15 dark:text-[#93c5fd] dark:bg-[#0055ff]/25'
-              : 'text-[var(--ink-secondary)]'
-          )}
+      {/* Center: Baseline-style live telemetry pulse + live clock */}
+      <div className="hidden xl:flex items-center gap-3 app-no-drag">
+        <button
+          type="button"
+          onClick={() => {
+            soundEngine.playTick();
+            onOpenConnections();
+          }}
+          className="inline-flex items-center gap-2 text-[12px] tracking-[-0.015em] text-[var(--ink-primary)] hover:text-[var(--accent-cobalt)] transition-colors cursor-pointer"
         >
           <span
             aria-hidden="true"
             className={clsx(
               'w-1.5 h-1.5 rounded-full',
-              isPersonal ? 'bg-[var(--accent-cobalt)]' : 'bg-[var(--ink-muted)]'
+              hasAnyLive ? 'bg-[var(--accent-cobalt)]' : 'bg-[var(--ink-muted)]'
             )}
           />
-          {isPersonal ? 'Personal Live' : 'Public Interface'}
+          <span className="font-medium">
+            {isPersonal
+              ? `${liveCount}/${totalCount} Scientific Engines Live`
+              : hasAnyLive
+              ? `${liveCount}/${totalCount} Connected`
+              : 'Interface Ready (Connect APIs)'}
+          </span>
+        </button>
+        <span className="text-[var(--ink-muted)] font-mono text-[11px]">/</span>
+        <span className="font-mono text-[11.5px] tabular-nums text-[var(--ink-secondary)]">
+          {clock}
         </span>
       </div>
 
-      {/* Center / Right: Cmd+K, Live Clock, Audio SFX Toggle, Theme Toggle, Connections */}
+      {/* Right: Cmd+K Glass Search, Connections Link, Theme Toggle, Baseline 36x36 Waveform Audio Toggle */}
       <div className="flex items-center gap-2 shrink-0 app-no-drag">
-        {/* Cmd+K Search Pill */}
         <button
           type="button"
           onClick={() => {
@@ -160,106 +156,66 @@ export function TitlebarGlass({
             onOpenCommandPalette();
           }}
           aria-label="Open command palette"
-          className="h-[32px] px-2.5 sm:px-3 rounded-full liquid-glass-pill flex items-center gap-2 text-[12px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--hairline-strong)] active:scale-[0.98] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
+          className="h-[34px] px-3 rounded-full liquid-glass-pill inline-flex items-center gap-2 text-[12px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] active:scale-[0.98] transition-colors cursor-pointer"
         >
           <MagnifyingGlass size={14} weight="light" className="shrink-0" />
-          <span className="hidden md:inline tracking-[-0.01em]">
-            Search proteins, tools, compounds...
-          </span>
-          <span className="hidden sm:inline md:hidden">Search</span>
-          <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded-[5px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] text-[var(--ink-muted)] leading-none">
+          <span className="hidden md:inline tracking-[-0.01em]">Search lab...</span>
+          <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded-[5px] border border-[var(--hairline)] text-[var(--ink-muted)] leading-none">
             Cmd+K
           </kbd>
         </button>
 
-        {/* Live Ticking Local Time */}
-        <div
-          className="hidden xl:flex items-center gap-1.5 h-[32px] px-2.5 rounded-full border border-[var(--hairline)] bg-[var(--surface-glass-outer)]"
-          title="Local workstation time"
-        >
-          <span
-            aria-hidden="true"
-            className="w-1.5 h-1.5 rounded-full bg-[var(--ink-muted)]"
-          />
-          <span className="font-mono text-[11px] tabular-nums tracking-[-0.01em] text-[var(--ink-secondary)]">
-            {clock}
-          </span>
-        </div>
-
-        {/* Audio SFX 40x32 Waveform Toggle Pill */}
-        <button
-          type="button"
-          onClick={handleToggleSfx}
-          title={sfxEnabled ? 'Mute tactile audio SFX' : 'Enable tactile audio SFX'}
-          aria-label={sfxEnabled ? 'Mute tactile audio SFX' : 'Enable tactile audio SFX'}
-          aria-pressed={sfxEnabled}
-          className={clsx(
-            'w-[40px] h-[32px] rounded-full liquid-glass-pill inline-flex items-center justify-center relative active:scale-[0.96] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]',
-            sfxEnabled
-              ? 'text-[var(--accent-cobalt)] border-[var(--accent-cobalt)]/45'
-              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-          )}
-        >
-          {sfxEnabled ? (
-            <SpeakerHigh size={15} weight="regular" />
-          ) : (
-            <SpeakerSlash size={15} weight="light" />
-          )}
-          {sfxEnabled && (
-            <span
-              aria-hidden="true"
-              className="absolute top-1.5 right-1.5 w-1 h-1 rounded-full bg-[var(--accent-cobalt)]"
-            />
-          )}
-        </button>
-
-        {/* Light/Dark Liquid Glass Theme Toggle */}
-        <button
-          type="button"
-          onClick={handleToggleTheme}
-          title={darkTheme ? 'Switch to Light Frost Liquid Glass' : 'Switch to Obsidian Dark Liquid Glass'}
-          aria-label={darkTheme ? 'Switch to Light Frost theme' : 'Switch to Obsidian Dark theme'}
-          className="w-[32px] h-[32px] rounded-full liquid-glass-pill inline-flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--hairline-strong)] active:scale-[0.96] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]"
-        >
-          {darkTheme ? (
-            <Sun size={15} weight="light" />
-          ) : (
-            <Moon size={15} weight="light" />
-          )}
-        </button>
-
-        {/* Connections Status Button */}
+        {/* Baseline-style Connections trigger */}
         <button
           type="button"
           onClick={() => {
             soundEngine.playTick();
             onOpenConnections();
           }}
-          className={clsx(
-            'h-[32px] px-3 rounded-full liquid-glass-pill inline-flex items-center gap-2 text-[12px] font-medium tracking-[-0.01em] active:scale-[0.98] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]',
-            hasAnyLive
-              ? 'text-[var(--ink-primary)] border-[var(--hairline-strong)]'
-              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-          )}
+          className="h-[34px] px-3 rounded-full liquid-glass-pill inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[-0.015em] text-[var(--ink-primary)] hover:border-[var(--hairline-strong)] active:scale-[0.98] transition-colors cursor-pointer"
         >
-          {hasAnyLive ? (
-            <PlugsConnected size={14} weight="regular" className="text-[var(--accent-cobalt)] shrink-0" />
-          ) : (
-            <Plugs size={14} weight="light" className="text-[var(--ink-muted)] shrink-0" />
-          )}
-          <span className="hidden sm:inline">Connections</span>
+          <span>Connect APIs</span>
           <span
             className={clsx(
-              'font-mono text-[10.5px] tabular-nums px-1.5 py-0.5 rounded-[5px] leading-none font-medium',
+              'font-mono text-[10px] tabular-nums px-1.5 py-0.5 rounded-[4px] leading-none',
               hasAnyLive
                 ? darkTheme
-                  ? 'bg-[#0055ff]/35 text-[#dbeafe] border border-[#60a5fa]/35'
-                  : 'bg-[#0055ff]/12 text-[#0044cc] border border-[#0055ff]/25'
-                : 'bg-[var(--surface-glass-outer)] text-[var(--ink-muted)]'
+                  ? 'bg-[#0055ff]/35 text-[#dbeafe]'
+                  : 'bg-[#0055ff]/14 text-[#0044cc]'
+                : 'bg-[var(--surface-glass-outer)] text-[var(--ink-secondary)]'
             )}
           >
-            {liveCount}/{totalCount} Live
+            {liveCount}/{totalCount}
           </span>
+          <ArrowUpRight size={13} weight="regular" className="opacity-70" />
+        </button>
+
+        {/* Light Silver Frost / Obsidian Dark Toggle */}
+        <button
+          type="button"
+          onClick={handleToggleTheme}
+          title={darkTheme ? 'Switch to Architectural Silver Liquid Glass' : 'Switch to Obsidian Liquid Glass'}
+          aria-label={darkTheme ? 'Switch to light theme' : 'Switch to dark theme'}
+          className="w-[34px] h-[34px] rounded-full liquid-glass-pill inline-flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] active:scale-[0.96] transition-colors cursor-pointer"
+        >
+          {darkTheme ? <Sun size={15} weight="regular" /> : <Moon size={15} weight="regular" />}
+        </button>
+
+        {/* Baseline Agency Iconic Square Waveform Audio Toggle */}
+        <button
+          type="button"
+          onClick={handleToggleSfx}
+          title={sfxEnabled ? 'Mute sound effects' : 'Enable subtle sound effects'}
+          aria-label={sfxEnabled ? 'Mute sound effects' : 'Enable subtle sound effects'}
+          aria-pressed={sfxEnabled}
+          className={clsx(
+            'w-[34px] h-[34px] rounded-[4px] border inline-flex items-center justify-center active:scale-[0.96] transition-colors cursor-pointer',
+            sfxEnabled
+              ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white'
+              : 'border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+          )}
+        >
+          {sfxEnabled ? <Waveform size={15} weight="regular" /> : <SpeakerSlash size={15} weight="light" />}
         </button>
       </div>
     </header>

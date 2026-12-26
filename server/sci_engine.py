@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Biotech Google Lab — Local Python Scientific Compute Engine
+Biotech Lab — Local Python Scientific Compute Engine
 Provides optional local integration with:
   - Google DeepMind `alphagenome` SDK v2 + Atlas AVI
   - `rdkit` physicochemical & ADMET descriptors
@@ -122,7 +122,7 @@ def run_alphagenome(variant_str: str, condition: str):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Biotech Google Lab Python Engine")
+    parser = argparse.ArgumentParser(description="Biotech Lab Python Engine")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--rdkit-smiles", type=str)
     parser.add_argument("--alphagenome-variant", type=str)

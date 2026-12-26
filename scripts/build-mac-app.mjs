@@ -7,8 +7,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const APP_NAME = 'Biotech Google Lab';
-const BUNDLE_ID = 'lab.biotechgoogle.desktop';
+const APP_NAME = 'Biotech Lab';
+const BUNDLE_ID = 'lab.biotech.desktop';
 const OUT_DIR = path.resolve(ROOT, 'dist-mac');
 const APP_BUNDLE = path.join(OUT_DIR, `${APP_NAME}.app`);
 const ELECTRON_TEMPLATE = path.join(ROOT, 'node_modules', 'electron', 'dist', 'Electron.app');

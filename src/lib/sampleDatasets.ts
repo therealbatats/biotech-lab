@@ -24,7 +24,7 @@ function generatePreviewHelixPdb(length = 64): string {
   ];
   const lines: string[] = [
     'HEADER    PREVIEW STRUCTURE                       26-DEC-26   BGL1',
-    'TITLE     BIOTECH GOOGLE LAB CURATED PREVIEW (CONNECT AFDB FOR LIVE)',
+    'TITLE     BIOTECH LAB CURATED PREVIEW (CONNECT AFDB FOR LIVE)',
   ];
   let atomIdx = 1;
   for (let i = 0; i < length; i++) {

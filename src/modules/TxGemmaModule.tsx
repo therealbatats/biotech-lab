@@ -57,7 +57,7 @@ const CURATED_GENES = ['EGFR', 'TP53', 'KRAS', 'BRAF', 'ABL1'] as const;
 
 // Clean geometrically valid V2000 3D conformer SDF (quinazoline-like kinase core) used ONLY when preview/offline compound lacks live PubChem SDF
 const FALLBACK_CONFORMER_SDF = `Preview_Kinase_Scaffold_3D
-  BiotechGoogleLab 3D Conformer Fallback
+  BiotechLab 3D Conformer Fallback
 
  18 20  0  0  0  0  0  0  0  0999 V2000
     0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0

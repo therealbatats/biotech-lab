@@ -13,7 +13,7 @@ const PORT = Number(process.env.BIOTECH_API_PORT || 8787);
 const EDITION = process.env.BIOTECH_EDITION || 'public';
 const VAULT_DIR =
   process.env.BIOTECH_VAULT_DIR ||
-  path.join(os.homedir(), 'Library', 'Application Support', 'Biotech Google Lab');
+  path.join(os.homedir(), 'Library', 'Application Support', 'Biotech Lab');
 const CREDENTIALS_PATH = path.join(VAULT_DIR, 'credentials.json');
 
 const PYTHON_BIN = (() => {
@@ -161,7 +161,7 @@ async function fetchJson(url, options = {}, timeoutMs = 20000) {
         ...options,
         signal: controller.signal,
         headers: {
-          'User-Agent': 'BiotechGoogleLab/1.0',
+          'User-Agent': 'BiotechLab/1.0',
           Accept: 'application/json',
           ...(options.headers || {}),
         },
@@ -191,7 +191,7 @@ async function fetchText(url, options = {}, timeoutMs = 25000) {
       ...options,
       signal: controller.signal,
       headers: {
-        'User-Agent': 'BiotechGoogleLab/1.0',
+        'User-Agent': 'BiotechLab/1.0',
         ...(options.headers || {}),
       },
     });
@@ -1044,7 +1044,7 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 200, hit);
         return;
       }
-      const url = `https://string-db.org/api/json/network?identifiers=${encodeURIComponent(gene)}&species=9606&limit=10&caller_identity=biotech_google_lab`;
+      const url = `https://string-db.org/api/json/network?identifiers=${encodeURIComponent(gene)}&species=9606&limit=10&caller_identity=biotech_lab`;
       const rows = await fetchJson(url);
       const interactions = (Array.isArray(rows) ? rows : []).map((r) => ({
         proteinA: r.preferredName_A,
@@ -1244,8 +1244,8 @@ const server = http.createServer(async (req, res) => {
 
       const systemText =
         mode === 'medgemma'
-          ? 'You are MedGemma Scientific Research Assistant inside Biotech Google Lab. Provide strict molecular, biochemical, and research-framed insights with zero clinical medical advice or diagnoses. Be concise, quantitative, and structured.'
-          : 'You are TxGemma Therapeutic Assistant inside Biotech Google Lab. Evaluate SMILES/compound ADMET properties, target tractability, toxicity flags, and SAR hypotheses concisely for preclinical research.';
+          ? 'You are MedGemma Scientific Research Assistant inside Biotech Lab. Provide strict molecular, biochemical, and research-framed insights with zero clinical medical advice or diagnoses. Be concise, quantitative, and structured.'
+          : 'You are TxGemma Therapeutic Assistant inside Biotech Lab. Evaluate SMILES/compound ADMET properties, target tractability, toxicity flags, and SAR hypotheses concisely for preclinical research.';
 
       if (geminiKey) {
         const gRes = await fetchJson(
@@ -1418,5 +1418,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`[Biotech Google Lab API] Listening on http://127.0.0.1:${PORT} (edition=${EDITION})`);
+  console.log(`[Biotech Lab API] Listening on http://127.0.0.1:${PORT} (edition=${EDITION})`);
 });

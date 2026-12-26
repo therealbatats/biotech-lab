@@ -1,8 +1,8 @@
-# Biotech Google Lab
+# Biotech Lab
 
 An Apple Liquid Glass inspired macOS desktop application and visual scientific workbench for Google DeepMind and open computational biology engines.
 
-> **Open-Source Interface Edition**: This public repository contains the complete desktop & web UI, interactive 3D/2D scientific visualizers, macOS `.app` packager, and plug-and-play API connector layer — ready to be connected to your own endpoints and API keys. No personal data, credentials, or private configurations are included.
+> **Open-Source Interface Edition**: This public repository contains the complete desktop & web UI, interactive 3D/2D scientific visualizers, macOS `.app` packager, and plug-and-play API connector layer - ready to be connected to your own endpoints and API keys. No personal data, credentials, or private configurations are included.
 
 ---
 
@@ -40,12 +40,12 @@ The public repository launches cleanly in **Public Interface Mode** with curated
 To go live:
 1. Click **Connections** in the top bar.
 2. Toggle **Open Scientific APIs** ON to immediately connect free public endpoints (AlphaFold DB EBI, AlphaMissense CSVs, UniProt, RCSB PDB, Foldseek, Ensembl REST/VEP, Open Targets, PubChem, ChEMBL, STRING, Europe PMC).
-3. Optionally enter your own keys in the drawer (saved locally in `~/Library/Application Support/Biotech Google Lab/vault/credentials.json` with `0600` permissions — never committed to Git) or copy `.env.example` to `.env`:
-   - `ALPHAGENOME_API_KEY` — [Google DeepMind AlphaGenome API](https://alphagenome.google/api)
-   - `GEMINI_API_KEY` — [Google AI Studio](https://ai.google.dev/)
-   - `HF_TOKEN` — Hugging Face Inference (`google/txgemma-9b-predict`, `google/medgemma-4b-it`)
-   - `GCP_PROJECT_ID` & `GCP_BUCKET` — AlphaFold 3 Cloud Batch / Cloud Run L4 bridge
-   - `OLLAMA_URL` — Optional local Ollama model server
+3. Optionally enter your own keys in the drawer (saved locally in `~/Library/Application Support/Biotech Lab/vault/credentials.json` with `0600` permissions - never committed to Git) or copy `.env.example` to `.env`:
+   - `ALPHAGENOME_API_KEY` - [Google DeepMind AlphaGenome API](https://alphagenome.google/api)
+   - `GEMINI_API_KEY` - [Google AI Studio](https://ai.google.dev/)
+   - `HF_TOKEN` - Hugging Face Inference (`google/txgemma-9b-predict`, `google/medgemma-4b-it`)
+   - `GCP_PROJECT_ID` & `GCP_BUCKET` - AlphaFold 3 Cloud Batch / Cloud Run L4 bridge
+   - `OLLAMA_URL` - Optional local Ollama model server
 
 ### 4. Optional Python Scientific SDK Engine
 For live AlphaGenome SDK v2 scoring and RDKit QED/ADMET descriptors:
@@ -60,7 +60,7 @@ npm run build:mac
 ```
 This packages a local ad-hoc signed macOS application bundle at:
 ```text
-dist-mac/Biotech Google Lab.app
+dist-mac/Biotech Lab.app
 ```
 
 ---
@@ -72,4 +72,4 @@ dist-mac/Biotech Google Lab.app
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).

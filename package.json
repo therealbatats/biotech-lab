@@ -1,7 +1,7 @@
 {
-  "name": "biotech-google-lab",
+  "name": "biotech-lab",
   "version": "1.0.0",
-  "description": "Biotech Google Lab: Apple Liquid Glass macOS workstation for Google DeepMind and open biotech scientific tools",
+  "description": "Biotech Lab: Apple Liquid Glass macOS workstation for Google DeepMind and open biotech scientific tools",
   "private": true,
   "main": "electron/main.cjs",
   "scripts": {

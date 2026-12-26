@@ -8,45 +8,33 @@ export interface SplitCurtainButtonProps {
   label: string;
   onClick?: () => void;
   variant?: 'default' | 'primary' | 'cobalt';
+  shape?: 'sharp' | 'pill';
   icon?: React.ReactNode;
   disabled?: boolean;
   className?: string;
   type?: 'button' | 'submit';
 }
 
+/**
+ * Authentic Baseline Agency dual-layer vertical split-curtain button (.UwedmG_button).
+ * Base layer compresses scale(1 -> 0.94) while inverted reveal layer snaps open
+ * vertically from horizontal center (0.45s cubic-bezier(0.19, 1, 0.22, 1)).
+ */
 export function SplitCurtainButton({
   label,
   onClick,
-  variant = 'default',
+  variant = 'primary',
+  shape = 'sharp',
   icon,
   disabled = false,
   className,
   type = 'button',
 }: SplitCurtainButtonProps) {
-  const trailingIcon = icon ?? <ArrowUpRight size={13} weight="regular" />;
-
-  const variantClass =
-    variant === 'primary'
-      ? 'split-curtain-primary'
-      : variant === 'cobalt'
-      ? 'split-curtain-cobalt'
-      : '';
-
-  const baseBadgeClass =
-    variant === 'cobalt'
-      ? 'bg-white/20 text-white border border-white/20'
-      : variant === 'primary'
-      ? 'bg-[var(--surface-canvas)]/15 text-[var(--surface-canvas)] border border-[var(--surface-canvas)]/20'
-      : 'bg-[var(--hairline)] text-[var(--ink-primary)] border border-[var(--hairline-strong)]';
-
-  const revealBadgeClass =
-    variant === 'cobalt'
-      ? 'bg-[var(--surface-canvas)]/15 text-[var(--surface-canvas)] border border-[var(--surface-canvas)]/20'
-      : 'bg-white/20 text-white border border-white/25';
+  const glyph = icon ?? <ArrowUpRight size={14} weight="regular" />;
 
   const handleClick = () => {
     if (disabled) return;
-    soundEngine.playTick();
+    soundEngine.playTick(620, 0.022);
     onClick?.();
   };
 
@@ -58,33 +46,27 @@ export function SplitCurtainButton({
       className={twMerge(
         clsx(
           'split-curtain-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-canvas)]',
-          variantClass,
-          disabled && 'opacity-45 pointer-events-none cursor-not-allowed',
+          variant === 'primary' && 'split-curtain-primary',
+          variant === 'cobalt' && 'split-curtain-cobalt',
+          shape === 'pill' && 'split-curtain-pill',
+          disabled && 'opacity-50 pointer-events-none',
           className
         )
       )}
     >
+      {/* Base resting layer */}
       <span className="split-curtain-layer split-curtain-base">
-        <span className="leading-none">{label}</span>
-        <span
-          className={clsx(
-            'w-6 h-6 rounded-full inline-flex items-center justify-center shrink-0 transition-transform duration-300',
-            baseBadgeClass
-          )}
-        >
-          {trailingIcon}
+        <span>{label}</span>
+        <span className="inline-flex items-center justify-center shrink-0 opacity-80">
+          {glyph}
         </span>
       </span>
 
-      <span className="split-curtain-layer split-curtain-reveal" aria-hidden="true">
-        <span className="leading-none">{label}</span>
-        <span
-          className={clsx(
-            'w-6 h-6 rounded-full inline-flex items-center justify-center shrink-0',
-            revealBadgeClass
-          )}
-        >
-          {trailingIcon}
+      {/* Inverted vertical-split curtain reveal layer */}
+      <span aria-hidden="true" className="split-curtain-layer split-curtain-reveal">
+        <span>{label}</span>
+        <span className="inline-flex items-center justify-center shrink-0">
+          {glyph}
         </span>
       </span>
     </button>
