@@ -20,8 +20,9 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { clsx } from 'clsx';
 import { LiquidGlassCard } from '../components/LiquidGlassCard';
 import { SplitCurtainButton } from '../components/SplitCurtainButton';
+import { WorkbenchHeader } from '../components/WorkbenchHeader';
 import { annotateVariants, searchLiterature } from '../lib/apiClient';
-import { PREVIEW_PAPERS, PREVIEW_VARIANTS } from '../lib/sampleDatasets';
+import { PREVIEW_PAPERS } from '../lib/sampleDatasets';
 import { soundEngine } from '../lib/sound';
 import type { LiteraturePaper, VariantRecord } from '../lib/types';
 
@@ -88,6 +89,20 @@ function clinvarColor(raw: string): string {
   if (tier === 'vus') return '#d97706';
   if (tier === 'benign') return '#10b981';
   return '#0055ff';
+}
+
+function clinvarBadgeClass(raw: string): string {
+  const tier = classifyClinvar(raw);
+  if (tier === 'pathogenic') {
+    return 'border-rose-600/40 bg-rose-500/12 text-rose-700 dark:text-rose-300';
+  }
+  if (tier === 'vus') {
+    return 'border-amber-600/40 bg-amber-500/12 text-amber-800 dark:text-amber-300';
+  }
+  if (tier === 'benign') {
+    return 'border-emerald-600/40 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300';
+  }
+  return 'border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300';
 }
 
 function formatClinvarLabel(raw: string): string {
@@ -557,109 +572,83 @@ export function DeepVariantModule({
 
   const spectrumEntries = Object.entries(qcMetrics.titv.spectrum);
   const maxSpectrumCount = Math.max(1, ...spectrumEntries.map(([, c]) => c));
+  const accentSvgColor = darkTheme ? '#60a5fa' : '#0055ff';
 
   return (
     <div className="space-y-6 pb-10">
-      {/* Module Header */}
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex items-start gap-4">
-          <span
-            className="font-mono text-5xl sm:text-6xl font-light tracking-[-0.05em] leading-none select-none text-[var(--ink-muted)]/45"
-            aria-hidden="true"
-          >
-            07
-          </span>
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="baseline-chip">
-                <Dna size={12} weight="regular" />
-                DeepVariant + VEP + Europe PMC
-              </span>
-              <span
-                className={clsx(
-                  'baseline-chip',
-                  openApisEnabled
-                    ? 'border-[var(--accent-cobalt)]/40 text-[var(--accent-cobalt)]'
-                    : 'text-[var(--ink-secondary)]'
-                )}
-              >
-                <span
-                  className={clsx(
-                    'w-1.5 h-1.5 rounded-full',
-                    openApisEnabled ? 'bg-[var(--accent-cobalt)]' : 'bg-[var(--ink-muted)]'
-                  )}
-                />
-                {openApisEnabled ? 'Live API Mode' : 'Preview Snapshot'}
-              </span>
-              {!openApisEnabled && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundEngine.playTick();
-                    onOpenConnections();
-                  }}
-                  className="baseline-chip cursor-pointer hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] transition-colors active:scale-[0.98]"
-                >
-                  <PlugsConnected size={12} weight="regular" />
-                  Connect Live APIs
-                </button>
-              )}
-            </div>
-
-            <h1 className="text-xl sm:text-2xl font-medium tracking-[-0.025em] leading-snug max-w-2xl">
-              <span className="text-[var(--ink-secondary)]">Genomic variant curation and biomedical literature: </span>
-              <span className="text-[var(--ink-primary)]">
-                inspect DeepVariant VCF quality, ClinVar impact, and citation-ranked papers.
-              </span>
-            </h1>
-          </div>
-        </div>
-
-        {/* Segmented Liquid Glass Pill Tabs */}
-        <div
-          role="tablist"
-          aria-label="DeepVariant and Literature workspaces"
-          className="liquid-glass-pill inline-flex p-1 rounded-full self-start lg:self-auto"
-        >
-          {(
-            [
-              { id: 'deepvariant', label: 'DeepVariant & VCF Inspector', icon: Dna },
-              { id: 'literature', label: 'Scientific Literature Explorer', icon: Books },
-            ] as const
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
+      {/* Unified Architectural Workbench Header */}
+      <WorkbenchHeader
+        index="07"
+        kicker="DeepVariant Genomics & Literature"
+        mutedTitle="VCF callset QC,"
+        primaryTitle="Ensembl VEP & Europe PMC."
+        subtitle="Inspect DeepVariant VCF quality distributions, Ti/Tv spectra, ClinVar pathogenicity annotations, and citation-ranked biomedical literature."
+        chips={[
+          openApisEnabled ? 'Live VEP & Europe PMC' : 'Preview Snapshot',
+          `${qcMetrics.total} Calls`,
+          `${qcMetrics.pathogenic} Pathogenic`,
+        ]}
+        rightSlot={
+          <>
+            {!openApisEnabled && (
               <button
-                key={tab.id}
-                role="tab"
                 type="button"
-                aria-selected={isActive}
                 onClick={() => {
                   soundEngine.playTick();
-                  setActiveTab(tab.id);
+                  onOpenConnections();
                 }}
-                className={clsx(
-                  'relative px-4 py-2 rounded-full text-xs font-medium tracking-[-0.01em] transition-colors flex items-center gap-2 cursor-pointer active:scale-[0.98]',
-                  isActive ? 'text-white' : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                )}
+                className="glass-btn px-3 py-2 text-xs font-mono text-[var(--accent-cobalt)] dark:text-sky-300 border-[var(--accent-cobalt)]/45"
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="dv-active-tab-pill"
-                    transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
-                    className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_6px_20px_rgba(0,85,255,0.35)]"
-                  />
-                )}
-                <Icon size={14} weight="regular" className="relative z-10" />
-                <span className="relative z-10">{tab.label}</span>
+                <PlugsConnected size={13} weight="regular" />
+                Connect Live APIs
               </button>
-            );
-          })}
-        </div>
-      </div>
+            )}
 
-      <div className="baseline-dashed-rule" />
+            {/* Machined Liquid Glass 2-Tab Switcher */}
+            <div
+              role="tablist"
+              aria-label="DeepVariant and Literature workspaces"
+              className="liquid-glass-pill inline-flex p-1 rounded-[10px]"
+            >
+              {(
+                [
+                  { id: 'deepvariant', label: 'DeepVariant & VCF', icon: Dna },
+                  { id: 'literature', label: 'Literature Explorer', icon: Books },
+                ] as const
+              ).map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      soundEngine.playTick();
+                      setActiveTab(tab.id);
+                    }}
+                    className={clsx(
+                      'relative px-3.5 py-2 rounded-[8px] text-xs font-medium tracking-[-0.01em] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer active:scale-[0.965]',
+                      isActive ? 'text-white' : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="dv-tab-pill"
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
+                        className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
+                      />
+                    )}
+                    <Icon size={14} weight="regular" className="relative z-10 shrink-0" />
+                    <span className="relative z-10 whitespace-nowrap">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        }
+      />
 
       <AnimatePresence mode="wait">
         {activeTab === 'deepvariant' ? (
@@ -674,7 +663,7 @@ export function DeepVariantModule({
             {/* VCF Intake + KPI Strip */}
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
               {/* VCF Dropzone & Paste Console */}
-              <LiquidGlassCard className="xl:col-span-7" padding="md">
+              <LiquidGlassCard className="xl:col-span-7" padding="md" crosshairs>
                 <div className="flex items-center justify-between gap-3 mb-3">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[10px] text-[var(--ink-muted)] select-none">+</span>
@@ -700,15 +689,15 @@ export function DeepVariantModule({
                   onDragLeave={() => setIsDraggingFile(false)}
                   onDrop={handleDrop}
                   className={clsx(
-                    'rounded-2xl border border-dashed transition-colors p-3 mb-3',
+                    'rounded-[10px] border border-dashed transition-colors p-3 mb-3',
                     isDraggingFile
                       ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]'
-                      : 'border-[var(--hairline-strong)] bg-[var(--surface-canvas)]/45'
+                      : 'border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)]'
                   )}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-[var(--hairline)]">
                     <div className="flex items-center gap-2 text-xs text-[var(--ink-secondary)]">
-                      <FileArrowUp size={15} weight="light" className="text-[var(--accent-cobalt)]" />
+                      <FileArrowUp size={15} weight="light" className="text-[var(--accent-cobalt)] dark:text-sky-300" />
                       <span>Drop a `.vcf` file here or paste DeepVariant / shorthand `chr:pos:ref&gt;alt` lines</span>
                     </div>
                     <input
@@ -727,7 +716,7 @@ export function DeepVariantModule({
                         soundEngine.playTick();
                         fileInputRef.current?.click();
                       }}
-                      className="baseline-chip cursor-pointer hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)] transition-colors active:scale-[0.98]"
+                      className="glass-btn px-2.5 py-1 font-mono text-[11px]"
                     >
                       Browse .vcf
                     </button>
@@ -745,15 +734,18 @@ export function DeepVariantModule({
                 </div>
 
                 {variantError && (
-                  <div className="mb-3 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-400">
+                  <div className="mb-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs text-rose-700 dark:text-rose-300">
                     <span className="flex items-center gap-2">
                       <WarningCircle size={15} weight="regular" />
                       {variantError}
                     </span>
                     <button
                       type="button"
-                      onClick={handleAnnotatePasted}
-                      className="font-mono underline underline-offset-2 cursor-pointer"
+                      onClick={() => {
+                        soundEngine.playTick();
+                        handleAnnotatePasted();
+                      }}
+                      className="glass-btn px-2.5 py-1 font-mono text-[11px]"
                     >
                       Retry
                     </button>
@@ -763,33 +755,42 @@ export function DeepVariantModule({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <SplitCurtainButton
-                      label={loadingVariants ? 'Annotating Panel...' : 'Annotate Sample Oncology Panel'}
+                      label={loadingVariants ? 'Annotating...' : 'Annotate Callset'}
                       variant="cobalt"
+                      shape="machined"
                       disabled={loadingVariants}
-                      icon={<Sparkle size={13} weight="regular" />}
-                      onClick={handleAnnotateSamplePanel}
-                    />
-                    <SplitCurtainButton
-                      label="Annotate Pasted VCF"
-                      variant="default"
-                      disabled={loadingVariants}
+                      icon={<Sparkle size={14} weight="regular" />}
                       onClick={handleAnnotatePasted}
                     />
+                    <button
+                      type="button"
+                      disabled={loadingVariants}
+                      onClick={() => {
+                        soundEngine.playTick();
+                        handleAnnotateSamplePanel();
+                      }}
+                      className="glass-btn px-3 py-2 text-xs font-medium disabled:opacity-45"
+                    >
+                      Load Sample Oncology Panel
+                    </button>
                   </div>
 
                   <button
                     type="button"
-                    onClick={handleExportAnnotated}
-                    className="baseline-chip cursor-pointer hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)] transition-colors active:scale-[0.98]"
+                    onClick={() => {
+                      soundEngine.playTick();
+                      void handleExportAnnotated();
+                    }}
+                    className="glass-btn px-3 py-2 font-mono text-[11px]"
                   >
-                    <DownloadSimple size={12} weight="regular" />
+                    <DownloadSimple size={13} weight="regular" />
                     {exportMessage || 'Export JSON'}
                   </button>
                 </div>
               </LiquidGlassCard>
 
               {/* Swiss 2x2 KPI Telemetry Matrix */}
-              <LiquidGlassCard className="xl:col-span-5" padding="md">
+              <LiquidGlassCard className="xl:col-span-5" padding="md" crosshairs>
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                     Callset Telemetry
@@ -797,11 +798,11 @@ export function DeepVariantModule({
                   <span className="font-mono text-[10px] text-[var(--ink-muted)] select-none">+</span>
                 </div>
 
-                <div className="relative grid grid-cols-2 border border-[var(--hairline)] rounded-2xl overflow-hidden">
+                <div className="relative grid grid-cols-2 border border-[var(--hairline)] rounded-[10px] bg-[var(--surface-glass-outer)] overflow-hidden">
                   {/* Center hairline crosshair */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-[11px] text-[var(--ink-muted)] bg-[var(--surface-canvas)]/70 px-1 rounded"
+                    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-mono text-[11px] text-[var(--ink-muted)] bg-[var(--surface-glass-core)] px-1 rounded-[4px]"
                   >
                     +
                   </span>
@@ -828,7 +829,7 @@ export function DeepVariantModule({
                       <span className="font-editorial text-3xl text-[var(--ink-primary)] tabular-nums">
                         {qcMetrics.meanQual.toFixed(1)}
                       </span>
-                      <span className="font-mono text-[11px] text-[var(--accent-cobalt)]">
+                      <span className="font-mono text-[11px] text-[var(--accent-cobalt)] dark:text-sky-300">
                         Q{Math.round(qcMetrics.meanQual)}
                       </span>
                     </div>
@@ -862,7 +863,7 @@ export function DeepVariantModule({
                 </div>
 
                 <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--ink-secondary)]">
-                  <span>Exome baseline expected Ti/Tv: 2.0 to 3.0</span>
+                  <span>Exome reference expected Ti/Tv: 2.0 to 3.0</span>
                   <span className="font-mono text-[var(--ink-muted)]">GRCh38 / Ensembl VEP</span>
                 </div>
               </LiquidGlassCard>
@@ -871,7 +872,7 @@ export function DeepVariantModule({
             {/* Two Side-by-Side Custom SVG Plots */}
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
               {/* Plot 1: QUAL vs VAF Scatter Plot */}
-              <LiquidGlassCard className="xl:col-span-7" padding="md">
+              <LiquidGlassCard className="xl:col-span-7" padding="md" crosshairs>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
                     <div className="flex items-center gap-2">
@@ -900,13 +901,13 @@ export function DeepVariantModule({
                 </div>
 
                 {loadingVariants ? (
-                  <div className="h-[290px] rounded-2xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/40 animate-pulse flex items-center justify-center">
+                  <div className="h-[290px] rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] animate-pulse flex items-center justify-center">
                     <span className="font-mono text-xs text-[var(--ink-muted)]">
                       Querying Ensembl VEP and computing callset distributions...
                     </span>
                   </div>
                 ) : (
-                  <div className="relative rounded-2xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 p-2">
+                  <div className="relative rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
                     <svg
                       viewBox={`0 0 ${scatterW} ${scatterH}`}
                       className="w-full h-auto block select-none"
@@ -952,7 +953,7 @@ export function DeepVariantModule({
                               x2={x}
                               y1={padT}
                               y2={padT + plotH}
-                              stroke={isHet ? 'var(--accent-cobalt)' : 'var(--hairline)'}
+                              stroke={isHet ? accentSvgColor : 'var(--hairline)'}
                               strokeOpacity={isHet ? 0.55 : 1}
                               strokeDasharray={isHet ? '3 4' : undefined}
                               strokeWidth="1"
@@ -961,7 +962,7 @@ export function DeepVariantModule({
                               x={x}
                               y={padT + plotH + 16}
                               textAnchor="middle"
-                              fill={isHet ? 'var(--accent-cobalt)' : 'var(--ink-muted)'}
+                              fill={isHet ? accentSvgColor : 'var(--ink-muted)'}
                               fontSize="10"
                               fontFamily="var(--font-mono)"
                             >
@@ -975,7 +976,7 @@ export function DeepVariantModule({
                       <text
                         x={padL + 0.5 * plotW + 5}
                         y={padT + 11}
-                        fill="var(--accent-cobalt)"
+                        fill={accentSvgColor}
                         fontSize="9"
                         fontFamily="var(--font-mono)"
                       >
@@ -1076,7 +1077,9 @@ export function DeepVariantModule({
                           <span className="font-mono text-[11px] text-[var(--ink-secondary)]">
                             {activeScatterVariant.chrom}:{activeScatterVariant.pos.toLocaleString()} {activeScatterVariant.ref}&gt;{activeScatterVariant.alt}
                           </span>
-                          <span className="baseline-chip">{formatClinvarLabel(activeScatterVariant.clinvar)}</span>
+                          <span className={clsx('baseline-chip', clinvarBadgeClass(activeScatterVariant.clinvar))}>
+                            {formatClinvarLabel(activeScatterVariant.clinvar)}
+                          </span>
                         </div>
                         <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--ink-secondary)] tabular-nums">
                           <span>QUAL {activeScatterVariant.qual.toFixed(1)}</span>
@@ -1091,7 +1094,7 @@ export function DeepVariantModule({
               </LiquidGlassCard>
 
               {/* Plot 2: Ti/Tv Spectrum & Consequence Breakdown */}
-              <LiquidGlassCard className="xl:col-span-5" padding="md">
+              <LiquidGlassCard className="xl:col-span-5" padding="md" crosshairs>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -1110,7 +1113,7 @@ export function DeepVariantModule({
                 </div>
 
                 {/* Ti/Tv Ring + 6-Channel Substitution Bar SVG */}
-                <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 p-3.5">
+                <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5">
                   <div className="flex items-center gap-4">
                     {/* Donut Gauge */}
                     <svg width="96" height="96" viewBox="0 0 96 96" className="shrink-0" role="img" aria-label="Transition versus transversion ring chart">
@@ -1135,7 +1138,7 @@ export function DeepVariantModule({
                               cy="48"
                               r={r}
                               fill="none"
-                              stroke="var(--accent-cobalt)"
+                              stroke={accentSvgColor}
                               strokeWidth="8"
                               strokeDasharray={`${tiLen} ${circ}`}
                               strokeLinecap="round"
@@ -1189,7 +1192,7 @@ export function DeepVariantModule({
                                 y={20}
                                 width={colW}
                                 height={barMaxH}
-                                rx="5"
+                                rx="4"
                                 fill="var(--hairline)"
                                 fillOpacity={0.35}
                               />
@@ -1198,8 +1201,8 @@ export function DeepVariantModule({
                                 y={y}
                                 width={colW}
                                 height={h}
-                                rx="5"
-                                fill={isTransition ? 'var(--accent-cobalt)' : 'var(--ink-secondary)'}
+                                rx="4"
+                                fill={isTransition ? accentSvgColor : 'var(--ink-secondary)'}
                                 fillOpacity={isTransition ? 0.9 : 0.65}
                               />
                               <text
@@ -1216,7 +1219,7 @@ export function DeepVariantModule({
                                 x={x + colW / 2}
                                 y={91}
                                 textAnchor="middle"
-                                fill={isTransition ? 'var(--accent-cobalt)' : 'var(--ink-muted)'}
+                                fill={isTransition ? accentSvgColor : 'var(--ink-muted)'}
                                 fontSize="9.5"
                                 fontFamily="var(--font-mono)"
                               >
@@ -1251,12 +1254,12 @@ export function DeepVariantModule({
                             {item.count} ({item.pct.toFixed(0)}%)
                           </span>
                         </div>
-                        <div className="h-2 w-full rounded-full bg-[var(--hairline)] overflow-hidden">
+                        <div className="h-2 w-full rounded-[3px] bg-[var(--hairline)] overflow-hidden">
                           <div
-                            className="h-full rounded-full transition-all duration-300"
+                            className="h-full rounded-[3px] transition-all duration-300"
                             style={{
                               width: `${Math.max(6, item.pct)}%`,
-                              backgroundColor: idx === 0 ? 'var(--accent-cobalt)' : 'var(--ink-secondary)',
+                              backgroundColor: idx === 0 ? accentSvgColor : 'var(--ink-secondary)',
                               opacity: idx === 0 ? 0.92 : 0.55,
                             }}
                           />
@@ -1269,7 +1272,7 @@ export function DeepVariantModule({
             </div>
 
             {/* Filterable Variant Table */}
-            <LiquidGlassCard padding="md">
+            <LiquidGlassCard padding="md" crosshairs>
               <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-[10px] text-[var(--ink-muted)]">+</span>
@@ -1294,12 +1297,12 @@ export function DeepVariantModule({
                       value={tableSearch}
                       onChange={(e) => setTableSearch(e.target.value)}
                       placeholder="Filter gene, locus, consequence..."
-                      className="pl-8 pr-3 py-1.5 rounded-full text-xs bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-56"
+                      className="pl-8 pr-3 py-1.5 rounded-[8px] text-xs bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-56"
                     />
                   </div>
 
-                  {/* ClinVar filter pills */}
-                  <div className="inline-flex items-center gap-1 p-0.5 rounded-full border border-[var(--hairline)] bg-[var(--surface-canvas)]/40">
+                  {/* ClinVar filter buttons */}
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {(
                       [
                         { id: 'all', label: 'All' },
@@ -1316,10 +1319,9 @@ export function DeepVariantModule({
                           setClinvarFilter(f.id);
                         }}
                         className={clsx(
-                          'px-2.5 py-1 rounded-full font-mono text-[10px] transition-colors cursor-pointer active:scale-[0.98]',
-                          clinvarFilter === f.id
-                            ? 'bg-[var(--accent-cobalt)] text-white'
-                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                          'glass-btn px-2.5 py-1.5 font-mono text-[10.5px]',
+                          clinvarFilter === f.id &&
+                            '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
                         )}
                       >
                         {f.label}
@@ -1334,8 +1336,9 @@ export function DeepVariantModule({
                       setPassOnly((prev) => !prev);
                     }}
                     className={clsx(
-                      'baseline-chip cursor-pointer transition-colors active:scale-[0.98]',
-                      passOnly && 'border-[var(--accent-cobalt)] text-[var(--accent-cobalt)]'
+                      'glass-btn px-2.5 py-1.5 font-mono text-[10.5px]',
+                      passOnly &&
+                        '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
                     )}
                   >
                     <Funnel size={11} weight="regular" />
@@ -1344,15 +1347,15 @@ export function DeepVariantModule({
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-2xl border border-[var(--hairline)]">
+              <div className="overflow-x-auto rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)]">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[var(--hairline)] bg-[var(--surface-canvas)]/45 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                    <tr className="border-b border-[var(--hairline)] bg-[var(--surface-glass-pill)]/55 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                       <th className="py-2.5 px-3.5">
                         <button
                           type="button"
                           onClick={() => toggleSort('pos')}
-                          className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer"
+                          className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer whitespace-nowrap"
                         >
                           Locus <ArrowsDownUp size={11} weight="light" />
                         </button>
@@ -1363,7 +1366,7 @@ export function DeepVariantModule({
                         <button
                           type="button"
                           onClick={() => toggleSort('vaf')}
-                          className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer"
+                          className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer whitespace-nowrap"
                         >
                           VAF <ArrowsDownUp size={11} weight="light" />
                         </button>
@@ -1372,7 +1375,7 @@ export function DeepVariantModule({
                         <button
                           type="button"
                           onClick={() => toggleSort('depth')}
-                          className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer"
+                          className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer whitespace-nowrap"
                         >
                           Depth <ArrowsDownUp size={11} weight="light" />
                         </button>
@@ -1381,7 +1384,7 @@ export function DeepVariantModule({
                         <button
                           type="button"
                           onClick={() => toggleSort('qual')}
-                          className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer"
+                          className="inline-flex items-center gap-1 hover:text-[var(--ink-primary)] cursor-pointer whitespace-nowrap"
                         >
                           QUAL <ArrowsDownUp size={11} weight="light" />
                         </button>
@@ -1428,15 +1431,15 @@ export function DeepVariantModule({
                                 )}
                               </div>
                             </td>
-                            <td className="py-2.5 px-3 font-mono text-[11px] text-[var(--accent-cobalt)]">
+                            <td className="py-2.5 px-3 font-mono text-[11px] text-[var(--accent-cobalt)] dark:text-sky-300">
                               {v.ref}&gt;{v.alt}
                             </td>
                             <td className="py-2.5 px-3 font-mono text-[11px] tabular-nums">
                               <div className="flex items-center gap-2">
                                 <span className="w-10 text-[var(--ink-primary)]">{(v.vaf * 100).toFixed(0)}%</span>
-                                <div className="w-14 h-1.5 rounded-full bg-[var(--hairline)] overflow-hidden">
+                                <div className="w-14 h-1.5 rounded-[3px] bg-[var(--hairline)] overflow-hidden">
                                   <div
-                                    className="h-full rounded-full bg-[var(--accent-cobalt)]"
+                                    className="h-full rounded-[3px] bg-[var(--accent-cobalt)]"
                                     style={{ width: `${Math.min(100, v.vaf * 100)}%` }}
                                   />
                                 </div>
@@ -1453,14 +1456,12 @@ export function DeepVariantModule({
                             </td>
                             <td className="py-2.5 px-3.5">
                               <span
-                                className="inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-0.5 font-mono text-[10px] whitespace-nowrap"
-                                style={{
-                                  borderColor: `${cColor}55`,
-                                  backgroundColor: `${cColor}16`,
-                                  color: cColor,
-                                }}
+                                className={clsx(
+                                  'inline-flex items-center gap-1.5 rounded-[5px] border px-2 py-0.5 font-mono text-[10px] whitespace-nowrap',
+                                  clinvarBadgeClass(v.clinvar)
+                                )}
                               >
-                                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: cColor }} />
+                                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: cColor }} />
                                 {formatClinvarLabel(v.clinvar)}
                               </span>
                             </td>
@@ -1483,7 +1484,7 @@ export function DeepVariantModule({
             className="space-y-6"
           >
             {/* Literature Search Bar & Quick Topic Pills */}
-            <LiquidGlassCard padding="md">
+            <LiquidGlassCard padding="md" crosshairs>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -1495,22 +1496,23 @@ export function DeepVariantModule({
                   <MagnifyingGlass
                     size={16}
                     weight="regular"
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--ink-muted)]"
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--ink-muted)]"
                   />
                   <input
                     type="text"
                     value={litQuery}
                     onChange={(e) => setLitQuery(e.target.value)}
                     placeholder="Search Europe PMC (e.g., AlphaFold 3, AlphaGenome splicing, TxGemma ADMET)..."
-                    className="w-full pl-11 pr-4 py-2.5 rounded-full text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-[8px] text-sm bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)]"
                   />
                 </div>
                 <SplitCurtainButton
                   type="submit"
                   variant="cobalt"
+                  shape="machined"
                   disabled={loadingLit}
-                  label={loadingLit ? 'Searching...' : 'Search Europe PMC'}
-                  icon={<BookOpenText size={13} weight="regular" />}
+                  label={loadingLit ? 'Searching...' : 'Search Literature'}
+                  icon={<BookOpenText size={14} weight="regular" />}
                 />
               </form>
 
@@ -1529,10 +1531,9 @@ export function DeepVariantModule({
                         void runLitSearch(topic);
                       }}
                       className={clsx(
-                        'baseline-chip cursor-pointer transition-colors active:scale-[0.98]',
-                        litQuery.toLowerCase() === topic.toLowerCase()
-                          ? 'border-[var(--accent-cobalt)] text-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]'
-                          : 'hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]'
+                        'glass-btn px-2.5 py-1.5 font-mono text-[11px]',
+                        litQuery.toLowerCase() === topic.toLowerCase() &&
+                          '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
                       )}
                     >
                       {topic}
@@ -1548,14 +1549,15 @@ export function DeepVariantModule({
                       setOpenAccessOnly((prev) => !prev);
                     }}
                     className={clsx(
-                      'baseline-chip cursor-pointer transition-colors active:scale-[0.98]',
-                      openAccessOnly && 'border-[var(--accent-cobalt)] text-[var(--accent-cobalt)]'
+                      'glass-btn px-2.5 py-1.5 font-mono text-[11px]',
+                      openAccessOnly &&
+                        '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
                     )}
                   >
                     Open Access Only
                   </button>
 
-                  <div className="inline-flex items-center p-0.5 rounded-full border border-[var(--hairline)] bg-[var(--surface-canvas)]/40">
+                  <div className="flex items-center gap-1.5">
                     {(
                       [
                         { id: 'cited', label: 'Most Cited' },
@@ -1570,10 +1572,9 @@ export function DeepVariantModule({
                           setLitSort(opt.id);
                         }}
                         className={clsx(
-                          'px-2.5 py-1 rounded-full font-mono text-[10px] cursor-pointer transition-colors active:scale-[0.98]',
-                          litSort === opt.id
-                            ? 'bg-[var(--accent-cobalt)] text-white'
-                            : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                          'glass-btn px-2.5 py-1.5 font-mono text-[10.5px]',
+                          litSort === opt.id &&
+                            '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
                         )}
                       >
                         {opt.label}
@@ -1588,15 +1589,18 @@ export function DeepVariantModule({
               </div>
 
               {litError && (
-                <div className="mt-3 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 flex items-center justify-between text-xs text-rose-400">
+                <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-rose-700 dark:text-rose-300">
                   <span className="flex items-center gap-2">
                     <WarningCircle size={15} weight="regular" />
                     {litError}
                   </span>
                   <button
                     type="button"
-                    onClick={() => void runLitSearch(litQuery)}
-                    className="font-mono underline cursor-pointer"
+                    onClick={() => {
+                      soundEngine.playTick();
+                      void runLitSearch(litQuery);
+                    }}
+                    className="glass-btn px-2.5 py-1 font-mono text-[11px]"
                   >
                     Retry
                   </button>
@@ -1608,7 +1612,7 @@ export function DeepVariantModule({
             {loadingLit ? (
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {[0, 1, 2, 3].map((i) => (
-                  <LiquidGlassCard key={i} padding="md">
+                  <LiquidGlassCard key={i} padding="md" crosshairs>
                     <div className="space-y-3 animate-pulse">
                       <div className="flex justify-between">
                         <div className="h-4 w-28 rounded bg-[var(--hairline-strong)]" />
@@ -1622,7 +1626,7 @@ export function DeepVariantModule({
                 ))}
               </div>
             ) : sortedPapers.length === 0 ? (
-              <LiquidGlassCard padding="lg">
+              <LiquidGlassCard padding="lg" crosshairs>
                 <div className="text-center py-6 space-y-2">
                   <p className="text-sm text-[var(--ink-primary)]">
                     No matching publications under the active filters.
@@ -1638,7 +1642,7 @@ export function DeepVariantModule({
                   const isExpanded = Boolean(expandedPaperIds[paper.id]);
                   const isCopied = copiedBibtexId === paper.id;
                   return (
-                    <LiquidGlassCard key={`${paper.id}-${idx}`} padding="md">
+                    <LiquidGlassCard key={`${paper.id}-${idx}`} padding="md" crosshairs>
                       <div className="flex flex-col h-full justify-between gap-4">
                         <div className="space-y-2.5">
                           {/* Top metadata row */}
@@ -1647,12 +1651,12 @@ export function DeepVariantModule({
                               <span className="font-mono text-[10px] text-[var(--ink-muted)] mr-1">
                                 {String(idx + 1).padStart(2, '0')}
                               </span>
-                              <span className="baseline-chip border-[var(--accent-cobalt)]/40 text-[var(--accent-cobalt)] tabular-nums">
+                              <span className="baseline-chip border-[var(--accent-cobalt)]/45 text-[var(--accent-cobalt)] dark:text-sky-300 tabular-nums">
                                 <Quotes size={11} weight="regular" />
                                 {paper.citedByCount.toLocaleString()} citations
                               </span>
                               {paper.isOpenAccess && (
-                                <span className="baseline-chip border-emerald-500/40 text-emerald-500">
+                                <span className="baseline-chip border-emerald-600/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                                   Open Access
                                 </span>
                               )}
@@ -1680,7 +1684,7 @@ export function DeepVariantModule({
                                 soundEngine.playTick();
                                 setExpandedPaperIds((prev) => ({ ...prev, [paper.id]: !prev[paper.id] }));
                               }}
-                              className="font-mono text-[11px] text-[var(--accent-cobalt)] hover:underline underline-offset-4 cursor-pointer active:scale-[0.98]"
+                              className="glass-btn px-2.5 py-1 font-mono text-[11px] text-[var(--accent-cobalt)] dark:text-sky-300"
                             >
                               {isExpanded ? 'Hide Abstract' : 'Read Abstract'}
                             </button>
@@ -1692,7 +1696,7 @@ export function DeepVariantModule({
                                   animate={{ opacity: 1, y: 0 }}
                                   exit={{ opacity: 0, y: prefersReducedMotion ? 0 : -4 }}
                                   transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: EASE_QUINT }}
-                                  className="mt-2.5 rounded-xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/50 p-3 text-xs leading-relaxed text-[var(--ink-secondary)]"
+                                  className="mt-2.5 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 text-xs leading-relaxed text-[var(--ink-secondary)]"
                                 >
                                   {paper.abstractText || 'Abstract unavailable for this record.'}
                                 </motion.div>
@@ -1711,10 +1715,8 @@ export function DeepVariantModule({
                               type="button"
                               onClick={() => handleCopyBibtex(paper)}
                               className={clsx(
-                                'baseline-chip cursor-pointer transition-colors active:scale-[0.98]',
-                                isCopied
-                                  ? 'border-emerald-500/50 text-emerald-500'
-                                  : 'hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]'
+                                'glass-btn px-2.5 py-1 font-mono text-[11px]',
+                                isCopied && '!border-emerald-600/50 text-emerald-700 dark:text-emerald-300'
                               )}
                             >
                               {isCopied ? <Check size={11} weight="regular" /> : <Copy size={11} weight="regular" />}
@@ -1723,7 +1725,7 @@ export function DeepVariantModule({
                             <button
                               type="button"
                               onClick={() => handleOpenExternal(paper.url)}
-                              className="baseline-chip cursor-pointer hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] transition-colors active:scale-[0.98]"
+                              className="glass-btn px-2.5 py-1 font-mono text-[11px]"
                             >
                               Open Paper
                               <ArrowSquareOut size={11} weight="regular" />

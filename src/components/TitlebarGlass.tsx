@@ -156,7 +156,7 @@ export function TitlebarGlass({
             onOpenCommandPalette();
           }}
           aria-label="Open command palette"
-          className="h-[34px] px-3 rounded-full liquid-glass-pill inline-flex items-center gap-2 text-[12px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] active:scale-[0.98] transition-colors cursor-pointer"
+          className="h-[34px] px-3 glass-btn text-[12px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
         >
           <MagnifyingGlass size={14} weight="light" className="shrink-0" />
           <span className="hidden md:inline tracking-[-0.01em]">Search lab...</span>
@@ -165,19 +165,19 @@ export function TitlebarGlass({
           </kbd>
         </button>
 
-        {/* Baseline-style Connections trigger */}
+        {/* Connections trigger */}
         <button
           type="button"
           onClick={() => {
             soundEngine.playTick();
             onOpenConnections();
           }}
-          className="h-[34px] px-3 rounded-full liquid-glass-pill inline-flex items-center gap-1.5 text-[12px] font-medium tracking-[-0.015em] text-[var(--ink-primary)] hover:border-[var(--hairline-strong)] active:scale-[0.98] transition-colors cursor-pointer"
+          className="h-[34px] px-3 glass-btn text-[12px] font-medium tracking-[-0.015em]"
         >
           <span>Connect APIs</span>
           <span
             className={clsx(
-              'font-mono text-[10px] tabular-nums px-1.5 py-0.5 rounded-[4px] leading-none',
+              'font-mono text-[10px] tabular-nums px-1.5 py-0.5 rounded-[5px] leading-none',
               hasAnyLive
                 ? darkTheme
                   ? 'bg-[#0055ff]/35 text-[#dbeafe]'
@@ -196,12 +196,12 @@ export function TitlebarGlass({
           onClick={handleToggleTheme}
           title={darkTheme ? 'Switch to Architectural Silver Liquid Glass' : 'Switch to Obsidian Liquid Glass'}
           aria-label={darkTheme ? 'Switch to light theme' : 'Switch to dark theme'}
-          className="w-[34px] h-[34px] rounded-full liquid-glass-pill inline-flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] active:scale-[0.96] transition-colors cursor-pointer"
+          className="w-[34px] h-[34px] glass-btn p-0 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
         >
           {darkTheme ? <Sun size={15} weight="regular" /> : <Moon size={15} weight="regular" />}
         </button>
 
-        {/* Baseline Agency Iconic Square Waveform Audio Toggle */}
+        {/* Tactile Square Waveform Audio Toggle */}
         <button
           type="button"
           onClick={handleToggleSfx}
@@ -209,10 +209,10 @@ export function TitlebarGlass({
           aria-label={sfxEnabled ? 'Mute sound effects' : 'Enable subtle sound effects'}
           aria-pressed={sfxEnabled}
           className={clsx(
-            'w-[34px] h-[34px] rounded-[4px] border inline-flex items-center justify-center active:scale-[0.96] transition-colors cursor-pointer',
+            'w-[34px] h-[34px] rounded-[8px] border inline-flex items-center justify-center transition-colors cursor-pointer',
             sfxEnabled
-              ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white'
-              : 'border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)] text-white shadow-[0_6px_18px_rgba(0,85,255,0.3)]'
+              : 'glass-btn p-0 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
           )}
         >
           {sfxEnabled ? <Waveform size={15} weight="regular" /> : <SpeakerSlash size={15} weight="light" />}

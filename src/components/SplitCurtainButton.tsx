@@ -8,7 +8,7 @@ export interface SplitCurtainButtonProps {
   label: string;
   onClick?: () => void;
   variant?: 'default' | 'primary' | 'cobalt';
-  shape?: 'sharp' | 'pill';
+  shape?: 'machined' | 'sharp' | 'pill';
   icon?: React.ReactNode;
   disabled?: boolean;
   className?: string;
@@ -16,15 +16,15 @@ export interface SplitCurtainButtonProps {
 }
 
 /**
- * Authentic Baseline Agency dual-layer vertical split-curtain button (.UwedmG_button).
- * Base layer compresses scale(1 -> 0.94) while inverted reveal layer snaps open
- * vertically from horizontal center (0.45s cubic-bezier(0.19, 1, 0.22, 1)).
+ * Biotech Lab Dual-Layer Vertical Split-Curtain Action Button.
+ * Combines machined Liquid Glass edges, tactile scale(0.96) push feedback,
+ * and vertical center-split clip-path reveal on hover.
  */
 export function SplitCurtainButton({
   label,
   onClick,
   variant = 'primary',
-  shape = 'sharp',
+  shape = 'machined',
   icon,
   disabled = false,
   className,
@@ -48,13 +48,13 @@ export function SplitCurtainButton({
           'split-curtain-btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-canvas)]',
           variant === 'primary' && 'split-curtain-primary',
           variant === 'cobalt' && 'split-curtain-cobalt',
+          shape === 'sharp' && 'split-curtain-sharp',
           shape === 'pill' && 'split-curtain-pill',
           disabled && 'opacity-50 pointer-events-none',
           className
         )
       )}
     >
-      {/* Base resting layer */}
       <span className="split-curtain-layer split-curtain-base">
         <span>{label}</span>
         <span className="inline-flex items-center justify-center shrink-0 opacity-80">
@@ -62,7 +62,6 @@ export function SplitCurtainButton({
         </span>
       </span>
 
-      {/* Inverted vertical-split curtain reveal layer */}
       <span aria-hidden="true" className="split-curtain-layer split-curtain-reveal">
         <span>{label}</span>
         <span className="inline-flex items-center justify-center shrink-0">

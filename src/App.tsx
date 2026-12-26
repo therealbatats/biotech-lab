@@ -224,6 +224,14 @@ export function App() {
             )}
           </motion.div>
         </AnimatePresence>
+
+        {/* Subtle Architectural Attribution Strip on All Scientific Workbenches */}
+        {!isOverview && (
+          <footer className="mt-10 pt-5 border-t border-[var(--hairline)] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-[var(--ink-muted)]">
+            <span>Biotech Lab · Computational Research Workbench</span>
+            <span>MIT License · All rights reserved to Ali Ahmed Fadil</span>
+          </footer>
+        )}
       </main>
 
       {/* Apple macOS Tahoe / visionOS Floating Refractive Liquid Glass Bottom Dock */}

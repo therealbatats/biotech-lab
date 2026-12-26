@@ -1,16 +1,16 @@
 import { type FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { clsx } from 'clsx';
 import {
   ArrowRight,
   ArrowsClockwise,
-  Atom,
   Check,
   Crosshair,
   Cube,
   DownloadSimple,
+  Eye,
+  EyeSlash,
   MagnifyingGlass,
-  Pause,
-  Play,
   PlugsConnected,
   ShieldCheck,
   Sparkle,
@@ -26,6 +26,7 @@ import { Mol3DViewer } from '../components/Mol3DViewer';
 import { PaeHeatmapCanvas } from '../components/PaeHeatmapCanvas';
 import { PlddtTrackChart } from '../components/PlddtTrackChart';
 import { SplitCurtainButton } from '../components/SplitCurtainButton';
+import { WorkbenchHeader } from '../components/WorkbenchHeader';
 
 const EASE_OUT_EXPO = [0.19, 1, 0.22, 1] as const;
 const EASE_OUT_QUINT = [0.23, 1, 0.32, 1] as const;
@@ -38,9 +39,6 @@ export interface AlphaFold2ModuleProps {
   onSendToFoldseek?: (pdbText: string, label: string) => void;
   onSendToAlphaMissense?: (acc: string) => void;
 }
-
-type ColorMode = 'plddt' | 'spectrum' | 'ss' | 'chain';
-type RepresentationMode = 'cartoon' | 'surface' | 'stick' | 'sphere';
 
 interface CuratedTarget {
   accession: string;
@@ -57,34 +55,36 @@ const CURATED_TARGETS: CuratedTarget[] = [
   { accession: 'P38398', gene: 'BRCA1', note: 'DNA repair / large IDR' },
 ];
 
-const COLOR_MODES: Array<{ id: ColorMode; label: string }> = [
-  { id: 'plddt', label: 'pLDDT' },
-  { id: 'spectrum', label: 'Spectrum' },
-  { id: 'ss', label: 'Secondary Structure' },
-  { id: 'chain', label: 'Chain' },
-];
-
-const REPRESENTATIONS: Array<{ id: RepresentationMode; label: string }> = [
-  { id: 'cartoon', label: 'Cartoon' },
-  { id: 'surface', label: 'Surface' },
-  { id: 'stick', label: 'Stick' },
-  { id: 'sphere', label: 'Sphere' },
-];
-
 const UNIPROT_ACCESSION_RE =
   /^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$/i;
 
-function classifyPlddt(score: number): { label: string; color: string; bg: string } {
+function classifyPlddt(score: number): { label: string; badgeClass: string } {
   if (score >= 90) {
-    return { label: 'Very High', color: '#0055ff', bg: 'rgba(0, 85, 255, 0.14)' };
+    return {
+      label: 'Very High',
+      badgeClass:
+        'border-[#0055ff]/30 bg-[#0055ff]/12 text-[#0044cc] [.dark_&]:border-sky-400/35 [.dark_&]:bg-sky-500/15 [.dark_&]:text-sky-300',
+    };
   }
   if (score >= 70) {
-    return { label: 'Confident', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.14)' };
+    return {
+      label: 'Confident',
+      badgeClass:
+        'border-sky-600/30 bg-sky-500/12 text-sky-800 [.dark_&]:border-sky-400/35 [.dark_&]:bg-sky-500/15 [.dark_&]:text-sky-300',
+    };
   }
   if (score >= 50) {
-    return { label: 'Low', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.16)' };
+    return {
+      label: 'Low',
+      badgeClass:
+        'border-amber-600/35 bg-amber-500/14 text-amber-800 [.dark_&]:border-amber-400/35 [.dark_&]:bg-amber-500/15 [.dark_&]:text-amber-300',
+    };
   }
-  return { label: 'Very Low (IDR)', color: '#f97316', bg: 'rgba(249, 115, 22, 0.16)' };
+  return {
+    label: 'Very Low (IDR)',
+    badgeClass:
+      'border-orange-600/35 bg-orange-500/14 text-orange-800 [.dark_&]:border-orange-400/35 [.dark_&]:bg-orange-500/15 [.dark_&]:text-orange-300',
+  };
 }
 
 export function AlphaFold2Module({
@@ -107,9 +107,7 @@ export function AlphaFold2Module({
   const [searchHits, setSearchHits] = useState<UniProtHit[]>([]);
   const [showDropdown, setShowDropdown] = useState<boolean>(false);
 
-  const [colorMode, setColorMode] = useState<ColorMode>('plddt');
-  const [representation, setRepresentation] = useState<RepresentationMode>('cartoon');
-  const [spinning, setSpinning] = useState<boolean>(false);
+  const [showLegend, setShowLegend] = useState<boolean>(true);
   const [selectedResidue, setSelectedResidue] = useState<number | null>(null);
   const [downloadedPdb, setDownloadedPdb] = useState<boolean>(false);
 
@@ -118,7 +116,7 @@ export function AlphaFold2Module({
       setAccession(initialAccession);
       setSearchInput(initialAccession);
     }
-  }, [initialAccession]);
+  }, [initialAccession, accession]);
 
   const loadAccession = useCallback(
     async (targetAcc: string, forcePreviewFlag = !openApisEnabled) => {
@@ -142,7 +140,7 @@ export function AlphaFold2Module({
   );
 
   useEffect(() => {
-    loadAccession(accession, !openApisEnabled);
+    void loadAccession(accession, !openApisEnabled);
   }, [accession, openApisEnabled, loadAccession]);
 
   const handleSearchSubmit = async (e: FormEvent) => {
@@ -233,193 +231,213 @@ export function AlphaFold2Module({
 
   const globalTier = classifyPlddt(result?.globalPlddt ?? 0);
 
+  const headerChips = result
+    ? [
+        `AFDB v${result.modelVersion}`,
+        `${result.sequenceLength} aa`,
+        result.source === 'live' ? 'Live EBI API' : 'Preview Snapshot',
+      ]
+    : ['PDB / mmCIF', 'PAE Matrix', 'UniProtKB Live'];
+
   return (
     <div className="space-y-5 pb-6">
-      {/* HEADER + UNIPROT SEARCH BAR + CURATED PILLS */}
-      <LiquidGlassCard padding="md">
-        <div className="space-y-4">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em]" style={{ color: 'var(--ink-muted)' }}>
-                <Atom size={14} weight="regular" style={{ color: 'var(--accent-cobalt)' }} />
-                01 / AlphaFold 2 & AFDB EBI
-              </div>
-              <h1 className="text-xl font-medium tracking-[-0.025em] sm:text-2xl">
-                <span style={{ color: 'var(--ink-secondary)' }}>Protein fold explorer: </span>
-                <span style={{ color: 'var(--ink-primary)' }}>
-                  {result ? `${result.gene} (${result.uniprotAccession})` : accession}
-                </span>
-              </h1>
-              {result && (
-                <p className="text-xs sm:text-[13px]" style={{ color: 'var(--ink-secondary)' }}>
-                  {result.proteinName} / <span className="font-editorial italic">{result.organism}</span>
-                </p>
-              )}
-            </div>
-
-            {/* Live UniProtKB Search Form */}
-            <div className="relative w-full lg:max-w-md">
-              <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
-                <div
-                  className="flex flex-1 items-center gap-2 rounded-full border px-3.5 py-2 transition-colors focus-within:border-[#0055ff]"
-                  style={{
-                    background: 'var(--surface-glass-pill)',
-                    borderColor: 'var(--hairline-strong)',
+      {/* UNIFIED ARCHITECTURAL WORKBENCH HEADER + LIVE UNIPROT SEARCH + CURATED TARGETS */}
+      <WorkbenchHeader
+        index="01"
+        kicker="AlphaFold 2 / AFDB EBI"
+        mutedTitle="Protein fold explorer:"
+        primaryTitle={result ? `${result.gene} (${result.uniprotAccession})` : accession}
+        subtitle={
+          result
+            ? `${result.proteinName} / ${result.organism}`
+            : 'Query UniProtKB live, render atomic 3D structures colored by pLDDT confidence, and segment rigid domains from PAE matrices.'
+        }
+        chips={headerChips}
+        rightSlot={
+          result?.source === 'live' ? (
+            <span className="baseline-chip border-emerald-600/35 bg-emerald-500/12 text-emerald-700 [.dark_&]:border-emerald-400/35 [.dark_&]:text-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-600 [.dark_&]:bg-emerald-400" />
+              Live EBI API
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                soundEngine.playTick();
+                onOpenConnections();
+              }}
+              className="glass-btn px-3 py-1.5 font-mono text-[11px] text-amber-800 [.dark_&]:text-amber-300"
+            >
+              <PlugsConnected size={13} weight="regular" />
+              Preview Mode (Connect)
+            </button>
+          )
+        }
+      >
+        <div className="space-y-3.5">
+          {/* Live UniProtKB Search Bar + Curated Target Chips */}
+          <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+            <form onSubmit={handleSearchSubmit} className="flex w-full items-center gap-2 xl:max-w-lg">
+              <div className="liquid-glass-pill flex flex-1 items-center gap-2 rounded-[8px] border border-[var(--hairline-strong)] px-3 py-2 transition-colors focus-within:border-[var(--accent-cobalt)]">
+                <MagnifyingGlass
+                  size={15}
+                  weight="regular"
+                  className="shrink-0 text-[var(--ink-secondary)]"
+                />
+                <input
+                  type="text"
+                  value={searchInput}
+                  onChange={(e) => setSearchInput(e.target.value)}
+                  onFocus={() => {
+                    if (searchHits.length > 0) setShowDropdown(true);
                   }}
-                >
-                  <MagnifyingGlass size={15} weight="regular" style={{ color: 'var(--ink-secondary)' }} />
-                  <input
-                    type="text"
-                    value={searchInput}
-                    onChange={(e) => setSearchInput(e.target.value)}
-                    onFocus={() => {
-                      if (searchHits.length > 0) setShowDropdown(true);
-                    }}
-                    placeholder="Gene, protein, or UniProt ID (e.g. TP53, P00533)"
-                    className="w-full bg-transparent text-xs outline-none placeholder:text-[var(--ink-muted)] sm:text-[13px]"
-                    style={{ color: 'var(--ink-primary)' }}
+                  placeholder="Gene, protein, or UniProt ID (e.g. TP53, P00533)"
+                  aria-label="Search UniProtKB or enter UniProt accession"
+                  className="w-full bg-transparent text-xs text-[var(--ink-primary)] outline-none placeholder:text-[var(--ink-muted)] sm:text-[13px]"
+                />
+                {searchLoading && (
+                  <ArrowsClockwise
+                    size={14}
+                    weight="regular"
+                    className="shrink-0 animate-spin text-[var(--accent-cobalt)]"
                   />
-                  {searchLoading && (
-                    <ArrowsClockwise
-                      size={14}
-                      weight="regular"
-                      className="animate-spin"
-                      style={{ color: 'var(--accent-cobalt)' }}
-                    />
-                  )}
+                )}
+              </div>
+
+              <SplitCurtainButton
+                type="submit"
+                label="Search"
+                variant="cobalt"
+                shape="machined"
+                icon={<ArrowRight size={14} weight="regular" />}
+              />
+            </form>
+
+            {/* Curated Quick-Select Target Chips */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="mr-1 font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                Targets:
+              </span>
+              {CURATED_TARGETS.map((target) => {
+                const active = (result?.uniprotAccession || accession) === target.accession;
+                return (
+                  <button
+                    key={target.accession}
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playTick(660, 0.02);
+                      setSearchInput(target.gene);
+                      setShowDropdown(false);
+                      setAccession(target.accession);
+                    }}
+                    title={target.note}
+                    className={clsx(
+                      'glass-btn px-2.5 py-1.5 font-mono text-[11px]',
+                      active &&
+                        'border-[var(--accent-cobalt)]! bg-none! bg-[var(--accent-cobalt)]! text-white! shadow-[0_6px_18px_var(--accent-cobalt-glow)]'
+                    )}
+                  >
+                    <span className={active ? 'opacity-85' : 'text-[var(--ink-muted)]'}>
+                      {target.accession}
+                    </span>
+                    <span className="font-semibold">{target.gene}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Inline Expandable UniProtKB Results Tray (avoids overflow-hidden clipping) */}
+          <AnimatePresence>
+            {showDropdown && (
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
+                className="rounded-[10px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-2.5"
+              >
+                <div className="mb-2 flex items-center justify-between px-1.5">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                    UniProtKB Reviewed Hits ({searchHits.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playTick();
+                      setShowDropdown(false);
+                    }}
+                    className="glass-btn px-2 py-0.5 font-mono text-[10px]"
+                  >
+                    Close
+                  </button>
                 </div>
 
-                <SplitCurtainButton
-                  type="submit"
-                  label="Search"
-                  variant="cobalt"
-                  icon={<ArrowRight size={14} weight="regular" />}
-                />
-              </form>
-
-              {/* UniProtKB Results Dropdown */}
-              <AnimatePresence>
-                {showDropdown && (
-                  <motion.div
-                    initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, y: 4 }}
-                    transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
-                    className="liquid-glass-chrome absolute right-0 top-full z-40 mt-2 max-h-72 w-full overflow-y-auto rounded-2xl p-2"
-                  >
-                    <div className="mb-1 flex items-center justify-between px-2.5 py-1">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
-                        UniProtKB Reviewed Hits ({searchHits.length})
-                      </span>
+                {searchHits.length === 0 && !searchLoading ? (
+                  <div className="px-3 py-3 text-center font-mono text-xs text-[var(--ink-secondary)]">
+                    No reviewed UniProtKB matches found. Try an exact accession like P04637.
+                  </div>
+                ) : (
+                  <div className="grid max-h-60 grid-cols-1 gap-1.5 overflow-y-auto sm:grid-cols-2">
+                    {searchHits.map((hit) => (
                       <button
+                        key={hit.accession}
                         type="button"
-                        onClick={() => setShowDropdown(false)}
-                        className="font-mono text-[10px] hover:underline"
-                        style={{ color: 'var(--ink-secondary)' }}
+                        onClick={() => handleSelectUniProtHit(hit)}
+                        className="flex w-full items-start justify-between gap-3 rounded-[8px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-3 py-2 text-left transition-colors hover:border-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)]"
                       >
-                        Close
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
+                              {hit.geneName || hit.id}
+                            </span>
+                            <span className="baseline-chip">{hit.accession}</span>
+                          </div>
+                          <p className="mt-0.5 truncate text-xs text-[var(--ink-secondary)]">
+                            {hit.proteinName}
+                          </p>
+                        </div>
+                        <div className="shrink-0 text-right font-mono text-[10px] text-[var(--ink-muted)]">
+                          <div className="tabular-nums">{hit.length} aa</div>
+                          <div className="max-w-[110px] truncate">{hit.organism}</div>
+                        </div>
                       </button>
-                    </div>
-                    {searchHits.length === 0 && !searchLoading ? (
-                      <div className="px-3 py-4 text-center font-mono text-xs" style={{ color: 'var(--ink-secondary)' }}>
-                        No reviewed UniProtKB matches found. Try an exact accession like P04637.
-                      </div>
-                    ) : (
-                      <div className="space-y-1">
-                        {searchHits.map((hit) => (
-                          <button
-                            key={hit.accession}
-                            type="button"
-                            onClick={() => handleSelectUniProtHit(hit)}
-                            className="flex w-full items-start justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-[var(--accent-cobalt-soft)] active:scale-[0.99]"
-                          >
-                            <div className="min-w-0">
-                              <div className="flex items-center gap-2">
-                                <span className="font-mono text-xs font-semibold" style={{ color: 'var(--ink-primary)' }}>
-                                  {hit.geneName || hit.id}
-                                </span>
-                                <span className="baseline-chip">{hit.accession}</span>
-                              </div>
-                              <p className="truncate text-xs" style={{ color: 'var(--ink-secondary)' }}>
-                                {hit.proteinName}
-                              </p>
-                            </div>
-                            <div className="shrink-0 text-right font-mono text-[10px]" style={{ color: 'var(--ink-muted)' }}>
-                              <div className="tabular-nums">{hit.length} aa</div>
-                              <div className="max-w-[110px] truncate">{hit.organism}</div>
-                            </div>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </motion.div>
+                    ))}
+                  </div>
                 )}
-              </AnimatePresence>
-            </div>
-          </div>
-
-          <div className="baseline-dashed-rule" />
-
-          {/* Curated Quick-Select Target Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 font-mono text-[11px] uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
-              Curated Targets:
-            </span>
-            {CURATED_TARGETS.map((target) => {
-              const active = (result?.uniprotAccession || accession) === target.accession;
-              return (
-                <button
-                  key={target.accession}
-                  type="button"
-                  onClick={() => {
-                    soundEngine.playTick(660, 0.02);
-                    setSearchInput(target.gene);
-                    setShowDropdown(false);
-                    setAccession(target.accession);
-                  }}
-                  title={target.note}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] transition-all active:scale-[0.98]"
-                  style={{
-                    background: active ? 'var(--accent-cobalt)' : 'var(--surface-glass-pill)',
-                    color: active ? '#ffffff' : 'var(--ink-primary)',
-                    border: active
-                      ? '1px solid var(--accent-cobalt)'
-                      : '1px solid var(--hairline-strong)',
-                    boxShadow: active ? '0 6px 18px var(--accent-cobalt-glow)' : 'none',
-                  }}
-                >
-                  <span style={{ opacity: active ? 0.85 : 0.6 }}>{target.accession}</span>
-                  <span className="font-semibold">{target.gene}</span>
-                </button>
-              );
-            })}
-          </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-      </LiquidGlassCard>
+      </WorkbenchHeader>
 
       {/* ERROR BANNER */}
       {error && (
-        <LiquidGlassCard padding="sm" coreClassName="border-rose-500/35">
+        <LiquidGlassCard padding="sm" coreClassName="border-rose-600/35 [.dark_&]:border-rose-400/35" crosshairs>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-sm text-rose-400">
-              <XCircle size={18} weight="regular" />
+            <div className="flex items-center gap-2.5 text-sm text-rose-700 [.dark_&]:text-rose-300">
+              <XCircle size={18} weight="regular" className="shrink-0" />
               <span>{error}</span>
             </div>
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => loadAccession(accession, !openApisEnabled)}
-                className="baseline-chip hover:border-[#0055ff] active:scale-[0.98]"
+                onClick={() => {
+                  soundEngine.playTick();
+                  void loadAccession(accession, !openApisEnabled);
+                }}
+                className="glass-btn px-3 py-1.5 font-mono text-[11px]"
               >
                 Retry Live
               </button>
               <button
                 type="button"
                 onClick={() => {
+                  soundEngine.playTick();
                   setError(null);
                   setResult(PREVIEW_ALPHAFOLD2);
                 }}
-                className="baseline-chip hover:border-[#0055ff] active:scale-[0.98]"
+                className="glass-btn px-3 py-1.5 font-mono text-[11px]"
               >
                 Load Preview Snapshot
               </button>
@@ -429,107 +447,111 @@ export function AlphaFold2Module({
       )}
 
       {/* TOP METRICS BAR (7 Precision Telemetry Readouts) */}
-      <LiquidGlassCard padding="none">
+      <LiquidGlassCard padding="none" crosshairs>
         {loading && !result ? (
           <div className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-4 lg:grid-cols-7">
             {Array.from({ length: 7 }).map((_, i) => (
-              <div key={i} className="space-y-2 animate-pulse">
-                <div className="h-3 w-16 rounded" style={{ background: 'var(--hairline)' }} />
-                <div className="h-6 w-20 rounded" style={{ background: 'var(--hairline-strong)' }} />
+              <div key={i} className="animate-pulse space-y-2">
+                <div className="h-3 w-16 rounded-[5px] bg-[var(--hairline)]" />
+                <div className="h-6 w-20 rounded-[6px] bg-[var(--hairline-strong)]" />
               </div>
             ))}
           </div>
         ) : result ? (
-          <div className="grid grid-cols-2 divide-y sm:grid-cols-4 lg:grid-cols-7 lg:divide-x lg:divide-y-0" style={{ borderColor: 'var(--hairline)' }}>
-            <div className="p-4" style={{ borderColor: 'var(--hairline)' }}>
-              <div className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
+          <div className="grid grid-cols-2 divide-y divide-[var(--hairline)] sm:grid-cols-4 lg:grid-cols-7 lg:divide-x lg:divide-y-0">
+            <div className="p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                 Global pLDDT
               </div>
-              <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-2xl font-semibold tabular-nums" style={{ color: 'var(--ink-primary)' }}>
+              <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                <span className="text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">
                   {result.globalPlddt.toFixed(1)}
                 </span>
-                <span
-                  className="rounded px-1.5 py-0.5 font-mono text-[10px]"
-                  style={{ background: globalTier.bg, color: globalTier.color }}
-                >
+                <span className={clsx('baseline-chip text-[10px]', globalTier.badgeClass)}>
                   {globalTier.label}
                 </span>
               </div>
             </div>
 
-            <div className="p-4" style={{ borderColor: 'var(--hairline)' }}>
-              <div className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
+            <div className="p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                 Very High (&gt;90)
               </div>
-              <div className="mt-1 text-xl font-semibold tabular-nums" style={{ color: '#0055ff' }}>
+              <div className="mt-1 text-xl font-semibold tabular-nums text-[var(--accent-cobalt)] [.dark_&]:text-sky-300">
                 {(result.fractionVeryHigh * 100).toFixed(1)}%
               </div>
             </div>
 
-            <div className="p-4" style={{ borderColor: 'var(--hairline)' }}>
-              <div className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
+            <div className="p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                 Confident (70-90)
               </div>
-              <div className="mt-1 text-xl font-semibold tabular-nums" style={{ color: 'var(--ink-primary)' }}>
+              <div className="mt-1 text-xl font-semibold tabular-nums text-[var(--ink-primary)]">
                 {(result.fractionConfident * 100).toFixed(1)}%
               </div>
             </div>
 
-            <div className="p-4" style={{ borderColor: 'var(--hairline)' }}>
-              <div className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
+            <div className="p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                 Disordered (&lt;50)
               </div>
               <div
-                className="mt-1 text-xl font-semibold tabular-nums"
-                style={{ color: result.fractionVeryLow > 0.35 ? '#f97316' : 'var(--ink-primary)' }}
+                className={clsx(
+                  'mt-1 text-xl font-semibold tabular-nums',
+                  result.fractionVeryLow > 0.35
+                    ? 'text-orange-700 [.dark_&]:text-orange-300'
+                    : 'text-[var(--ink-primary)]'
+                )}
               >
                 {(result.fractionVeryLow * 100).toFixed(1)}%
               </div>
             </div>
 
-            <div className="p-4" style={{ borderColor: 'var(--hairline)' }}>
-              <div className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
+            <div className="p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                 Model Version
               </div>
-              <div className="mt-1 flex items-baseline gap-1">
-                <span className="text-xl font-semibold tabular-nums" style={{ color: 'var(--ink-primary)' }}>
+              <div className="mt-1 flex items-baseline gap-1.5">
+                <span className="text-xl font-semibold tabular-nums text-[var(--ink-primary)]">
                   v{result.modelVersion}
                 </span>
-                <span className="font-editorial text-xs italic" style={{ color: 'var(--ink-secondary)' }}>
+                <span className="font-editorial text-xs italic text-[var(--ink-secondary)]">
                   AFDB
                 </span>
               </div>
             </div>
 
-            <div className="p-4" style={{ borderColor: 'var(--hairline)' }}>
-              <div className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
+            <div className="p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                 Sequence Length
               </div>
-              <div className="mt-1 text-xl font-semibold tabular-nums" style={{ color: 'var(--ink-primary)' }}>
+              <div className="mt-1 text-xl font-semibold tabular-nums text-[var(--ink-primary)]">
                 {result.sequenceLength}{' '}
-                <span className="font-mono text-xs font-normal" style={{ color: 'var(--ink-secondary)' }}>
+                <span className="font-mono text-xs font-normal text-[var(--ink-secondary)]">
                   aa
                 </span>
               </div>
             </div>
 
-            <div className="flex flex-col justify-center p-4" style={{ borderColor: 'var(--hairline)' }}>
-              <div className="font-mono text-[10px] uppercase tracking-[0.06em]" style={{ color: 'var(--ink-muted)' }}>
+            <div className="flex flex-col justify-center p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                 Data Source
               </div>
               {result.source === 'live' ? (
-                <div className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-xs text-emerald-400">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
+                <div className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-emerald-700 [.dark_&]:text-emerald-300">
+                  <span className="h-2 w-2 rounded-full bg-emerald-600 [.dark_&]:bg-emerald-400" />
                   Live EBI API
                 </div>
               ) : (
                 <button
                   type="button"
-                  onClick={onOpenConnections}
-                  className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-xs text-amber-400 hover:underline active:scale-[0.98]"
+                  onClick={() => {
+                    soundEngine.playTick();
+                    onOpenConnections();
+                  }}
+                  className="glass-btn mt-1.5 w-fit px-2.5 py-1 font-mono text-[11px] text-amber-800 [.dark_&]:text-amber-300"
                 >
-                  <PlugsConnected size={13} weight="regular" />
+                  <PlugsConnected size={12} weight="regular" />
                   Preview (Connect)
                 </button>
               )}
@@ -546,132 +568,105 @@ export function AlphaFold2Module({
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
             transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
-            className="liquid-glass-shell"
-            style={{ borderColor: 'rgba(249, 115, 22, 0.42)' }}
           >
-            <div
-              className="liquid-glass-core flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between"
-              style={{
-                background:
-                  'linear-gradient(125deg, rgba(249, 115, 22, 0.14) 0%, rgba(245, 158, 11, 0.05) 55%, var(--surface-glass-core) 100%)',
-              }}
+            <LiquidGlassCard
+              padding="sm"
+              crosshairs
+              className="border-orange-600/40 [.dark_&]:border-orange-400/40"
+              coreClassName="bg-gradient-to-br from-orange-500/12 via-amber-500/6 to-transparent"
             >
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
-                  <Warning size={20} weight="regular" />
-                </div>
-                <div className="space-y-0.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-semibold text-amber-400">
-                      Intrinsically Disordered Protein (IDR) Caution
-                    </span>
-                    <span className="baseline-chip border-amber-500/40 text-amber-400">
-                      {(result.fractionVeryLow * 100).toFixed(1)}% pLDDT &lt; 50
-                    </span>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-start gap-3">
+                  <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-amber-600/30 bg-amber-500/15 text-amber-800 [.dark_&]:border-amber-400/35 [.dark_&]:text-amber-300">
+                    <Warning size={19} weight="regular" />
                   </div>
-                  <p className="text-xs leading-relaxed" style={{ color: 'var(--ink-secondary)' }}>
-                    Low-pLDDT ribbon segments represent predicted intrinsic disorder rather than fixed atomic coordinates. Restrict docking, RMSD comparison, and mutagenesis focus to the high-confidence rigid domain blocks identified by the PAE matrix.
-                  </p>
+                  <div className="space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-sm font-semibold text-amber-800 [.dark_&]:text-amber-300">
+                        Intrinsically Disordered Protein (IDR) Caution
+                      </span>
+                      <span className="baseline-chip border-amber-600/40 bg-amber-500/12 text-amber-800 [.dark_&]:border-amber-400/40 [.dark_&]:text-amber-300">
+                        {(result.fractionVeryLow * 100).toFixed(1)}% pLDDT &lt; 50
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed text-[var(--ink-secondary)]">
+                      Low-pLDDT ribbon segments represent predicted intrinsic disorder rather than fixed atomic coordinates. Restrict docking, RMSD comparison, and mutagenesis focus to the high-confidence rigid domain blocks identified by the PAE matrix.
+                    </p>
+                  </div>
                 </div>
+                <span className="baseline-chip shrink-0">AFDB Best Practice</span>
               </div>
-              <span className="baseline-chip shrink-0">AFDB Best Practice</span>
-            </div>
+            </LiquidGlassCard>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* MAIN VISUAL STAGE: 7-col 3D WebGL Viewer + 5-col PAE & Rigid Domains */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* LEFT PRIMARY (7 cols): Interactive Mol3DViewer + Controls + Handoffs */}
+        {/* LEFT PRIMARY (7 cols): Interactive Mol3DViewer + Stage Bar + Handoffs */}
         <div className="lg:col-span-7">
-          <LiquidGlassCard padding="none" className="h-full" coreClassName="flex h-full flex-col">
-            {/* Viewer Control Toolbar */}
-            <div
-              className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-5"
-              style={{ borderColor: 'var(--hairline)' }}
-            >
-              <div className="flex flex-wrap items-center gap-1.5">
-                {COLOR_MODES.map((m) => {
-                  const active = colorMode === m.id;
-                  return (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => {
-                        soundEngine.playTick();
-                        setColorMode(m.id);
-                      }}
-                      className="rounded-full px-2.5 py-1 font-mono text-[11px] transition-all active:scale-[0.97]"
-                      style={{
-                        background: active ? 'var(--accent-cobalt)' : 'var(--surface-glass-pill)',
-                        color: active ? '#ffffff' : 'var(--ink-secondary)',
-                        border: active
-                          ? '1px solid var(--accent-cobalt)'
-                          : '1px solid var(--hairline)',
-                      }}
-                    >
-                      {m.label}
-                    </button>
-                  );
-                })}
+          <LiquidGlassCard padding="none" className="h-full" coreClassName="flex h-full flex-col" crosshairs>
+            {/* Sleek Architectural Stage Bar (Mol3DViewer owns Style/Color/Spin HUD cleanly with zero duplication) */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[var(--hairline)] px-4 py-3 sm:px-5">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <Cube size={15} weight="regular" className="shrink-0 text-[var(--accent-cobalt)]" />
+                <span className="text-xs font-medium tracking-[-0.015em] text-[var(--ink-primary)] sm:text-[13px]">
+                  3D Atomic Structure Stage
+                </span>
+                {result && (
+                  <span className="baseline-chip">
+                    {result.entryId || result.uniprotAccession}
+                  </span>
+                )}
+                <span className="baseline-chip">PDB</span>
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5">
-                {REPRESENTATIONS.map((rep) => {
-                  const active = representation === rep.id;
-                  return (
-                    <button
-                      key={rep.id}
-                      type="button"
-                      onClick={() => {
-                        soundEngine.playTick();
-                        setRepresentation(rep.id);
-                      }}
-                      className="rounded-md px-2 py-1 font-mono text-[11px] transition-all active:scale-[0.97]"
-                      style={{
-                        background: active ? 'var(--ink-primary)' : 'transparent',
-                        color: active ? 'var(--surface-canvas)' : 'var(--ink-secondary)',
-                        border: '1px solid var(--hairline)',
-                      }}
-                    >
-                      {rep.label}
-                    </button>
-                  );
-                })}
-
+              <div className="flex items-center gap-2">
+                {selectedResidue !== null && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playTick();
+                      setSelectedResidue(null);
+                    }}
+                    className="glass-btn px-2.5 py-1 font-mono text-[11px]"
+                  >
+                    Clear Selection
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
                     soundEngine.playTick();
-                    setSpinning((s) => !s);
+                    setShowLegend((v) => !v);
                   }}
-                  className="ml-1 flex h-7 w-7 items-center justify-center rounded-full border transition-transform active:scale-[0.95]"
-                  style={{
-                    borderColor: 'var(--hairline-strong)',
-                    background: 'var(--surface-glass-pill)',
-                    color: 'var(--ink-primary)',
-                  }}
-                  title={spinning ? 'Pause spin' : 'Spin structure'}
+                  className={clsx(
+                    'glass-btn px-2.5 py-1 font-mono text-[11px]',
+                    showLegend && 'border-[var(--accent-cobalt)]/50'
+                  )}
+                  aria-pressed={showLegend}
                 >
-                  {spinning ? <Pause size={13} weight="regular" /> : <Play size={13} weight="regular" />}
+                  {showLegend ? (
+                    <Eye size={13} weight="regular" className="text-[var(--accent-cobalt)]" />
+                  ) : (
+                    <EyeSlash size={13} weight="regular" className="text-[var(--ink-muted)]" />
+                  )}
+                  Legend
                 </button>
               </div>
             </div>
 
             {/* 3D WebGL Viewport */}
             <div className="relative flex-1 p-3 sm:p-4">
-              <div
-                className="relative overflow-hidden rounded-[16px] border"
-                style={{ borderColor: 'var(--hairline-strong)' }}
-              >
+              <div className="relative overflow-hidden rounded-[10px] border border-[var(--hairline-strong)]">
                 {result ? (
                   <Mol3DViewer
                     data={result.pdbText}
                     format="pdb"
-                    colorMode={colorMode}
-                    representation={representation}
+                    colorMode="plddt"
+                    representation="cartoon"
                     highlightResidue={selectedResidue ?? undefined}
-                    spinning={spinning}
+                    showLegend={showLegend}
                     height={480}
                     onResidueClick={(resi: number) => {
                       soundEngine.playTick(760, 0.02);
@@ -680,28 +675,26 @@ export function AlphaFold2Module({
                     darkTheme={darkTheme}
                   />
                 ) : (
-                  <div
-                    className="flex h-[480px] items-center justify-center font-mono text-xs"
-                    style={{ background: 'var(--surface-stage)', color: 'var(--ink-secondary)' }}
-                  >
+                  <div className="flex h-[480px] items-center justify-center bg-[var(--surface-stage)] font-mono text-xs text-slate-300">
                     Loading 3D atomic coordinates...
                   </div>
                 )}
 
                 {loading && result && (
-                  <div
-                    className="absolute inset-0 z-30 flex items-center justify-center backdrop-blur-sm"
-                    style={{ background: 'rgba(5, 7, 12, 0.45)' }}
-                  >
-                    <div className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs text-white">
-                      <ArrowsClockwise size={14} weight="regular" className="animate-spin text-[#0055ff]" />
+                  <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/45 backdrop-blur-sm">
+                    <div className="liquid-glass-pill inline-flex items-center gap-2 rounded-[8px] px-4 py-2 font-mono text-xs text-[var(--ink-primary)]">
+                      <ArrowsClockwise
+                        size={14}
+                        weight="regular"
+                        className="animate-spin text-[var(--accent-cobalt)]"
+                      />
                       Fetching {accession} from AlphaFold DB...
                     </div>
                   </div>
                 )}
               </div>
 
-              {/* Dedicated Selected Residue Inspector Strip (unobstructed below WebGL stage) */}
+              {/* Dedicated Selected Residue Inspector Strip */}
               <AnimatePresence>
                 {selectedResidueInfo && (
                   <motion.div
@@ -709,31 +702,30 @@ export function AlphaFold2Module({
                     animate={{ opacity: 1, y: 0 }}
                     exit={prefersReducedMotion ? undefined : { opacity: 0, y: 4 }}
                     transition={{ duration: 0.22, ease: EASE_OUT_QUINT }}
-                    className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border px-3.5 py-2"
-                    style={{
-                      background: 'var(--surface-glass-pill)',
-                      borderColor: 'var(--accent-cobalt)',
-                    }}
+                    className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--accent-cobalt)] bg-[var(--surface-glass-outer)] px-3.5 py-2"
                   >
                     <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                      <Crosshair size={14} weight="regular" style={{ color: 'var(--accent-cobalt)' }} />
-                      <span className="font-semibold tabular-nums" style={{ color: 'var(--ink-primary)' }}>
+                      <Crosshair
+                        size={14}
+                        weight="regular"
+                        className="shrink-0 text-[var(--accent-cobalt)]"
+                      />
+                      <span className="font-semibold tabular-nums text-[var(--ink-primary)]">
                         Residue {selectedResidueInfo.aa}
                         {selectedResidueInfo.position}
                       </span>
-                      <span style={{ color: 'var(--hairline-strong)' }}>|</span>
-                      <span style={{ color: 'var(--ink-secondary)' }}>
+                      <span className="text-[var(--hairline-strong)]">|</span>
+                      <span className="text-[var(--ink-secondary)]">
                         pLDDT{' '}
-                        <strong className="tabular-nums" style={{ color: 'var(--ink-primary)' }}>
+                        <strong className="tabular-nums text-[var(--ink-primary)]">
                           {selectedResidueInfo.plddt.toFixed(1)}
                         </strong>
                       </span>
                       <span
-                        className="rounded px-1.5 py-0.5 text-[10px]"
-                        style={{
-                          background: selectedResidueInfo.tier.bg,
-                          color: selectedResidueInfo.tier.color,
-                        }}
+                        className={clsx(
+                          'baseline-chip text-[10px]',
+                          selectedResidueInfo.tier.badgeClass
+                        )}
                       >
                         {selectedResidueInfo.tier.label}
                       </span>
@@ -745,9 +737,11 @@ export function AlphaFold2Module({
                     </div>
                     <button
                       type="button"
-                      onClick={() => setSelectedResidue(null)}
-                      className="font-mono text-[11px] hover:underline"
-                      style={{ color: 'var(--ink-secondary)' }}
+                      onClick={() => {
+                        soundEngine.playTick();
+                        setSelectedResidue(null);
+                      }}
+                      className="glass-btn px-2.5 py-1 font-mono text-[11px]"
                     >
                       Clear
                     </button>
@@ -757,45 +751,40 @@ export function AlphaFold2Module({
             </div>
 
             {/* Bottom Action & Cross-Module Handoff Bar */}
-            <div
-              className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 sm:px-5"
-              style={{ borderColor: 'var(--hairline)' }}
-            >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--hairline)] px-4 py-3 sm:px-5">
               <button
                 type="button"
                 disabled={!result?.pdbText}
                 onClick={handleDownloadPdb}
-                className="inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-xs transition-all hover:border-[#0055ff] active:scale-[0.98] disabled:opacity-45"
-                style={{
-                  background: 'var(--surface-glass-pill)',
-                  borderColor: 'var(--hairline-strong)',
-                  color: 'var(--ink-primary)',
-                }}
+                className="glass-btn px-3.5 py-2 font-mono text-xs disabled:pointer-events-none disabled:opacity-45"
               >
                 {downloadedPdb ? (
-                  <Check size={14} weight="regular" className="text-emerald-400" />
+                  <Check size={14} weight="regular" className="text-emerald-700 [.dark_&]:text-emerald-300" />
                 ) : (
                   <DownloadSimple size={14} weight="regular" />
                 )}
-                {downloadedPdb ? 'Saved .pdb' : 'Download .pdb'}
+                {downloadedPdb ? 'Saved .pdb' : 'Download PDB'}
               </button>
 
               <div className="flex flex-wrap items-center gap-2">
                 {onSendToAlphaMissense && result && (
-                  <SplitCurtainButton
-                    label="Inspect AlphaMissense"
-                    variant="default"
-                    icon={<ShieldCheck size={14} weight="regular" />}
+                  <button
+                    type="button"
                     onClick={() => {
                       soundEngine.playTick();
                       onSendToAlphaMissense(result.uniprotAccession);
                     }}
-                  />
+                    className="glass-btn px-3.5 py-2 font-mono text-xs"
+                  >
+                    <ShieldCheck size={14} weight="regular" className="text-[var(--accent-cobalt)]" />
+                    Inspect AlphaMissense
+                  </button>
                 )}
                 {onSendToFoldseek && result && (
                   <SplitCurtainButton
-                    label="Run Foldseek 3D Search"
+                    label="Run Foldseek 3D"
                     variant="cobalt"
+                    shape="machined"
                     icon={<Cube size={14} weight="regular" />}
                     onClick={() => {
                       soundEngine.playSuccess();
@@ -814,14 +803,14 @@ export function AlphaFold2Module({
         {/* RIGHT COLUMN (5 cols): Interactive PAE Heatmap + Rigid Domain Boundary Cards */}
         <div className="flex flex-col gap-5 lg:col-span-5">
           {/* PAE Heatmap Panel */}
-          <LiquidGlassCard padding="md">
+          <LiquidGlassCard padding="md" crosshairs>
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-medium tracking-[-0.015em]" style={{ color: 'var(--ink-primary)' }}>
+                  <h2 className="text-sm font-medium tracking-[-0.015em] text-[var(--ink-primary)]">
                     Predicted Aligned Error (PAE)
                   </h2>
-                  <p className="font-mono text-[11px]" style={{ color: 'var(--ink-secondary)' }}>
+                  <p className="font-mono text-[11px] text-[var(--ink-secondary)]">
                     Expected position error (Angstroms). Click matrix to focus residue.
                   </p>
                 </div>
@@ -831,25 +820,20 @@ export function AlphaFold2Module({
               </div>
 
               {result && result.paeMatrix.length > 0 ? (
-                <PaeHeatmapCanvas
-                  matrix={result.paeMatrix}
-                  step={result.paeStep}
-                  domains={result.domains}
-                  selectedResidue={selectedResidue}
-                  onSelectResidue={(res: number) => {
-                    soundEngine.playTick(720, 0.02);
-                    setSelectedResidue(res);
-                  }}
-                />
+                <div className="overflow-hidden rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
+                  <PaeHeatmapCanvas
+                    matrix={result.paeMatrix}
+                    step={result.paeStep}
+                    domains={result.domains}
+                    selectedResidue={selectedResidue}
+                    onSelectResidue={(res: number) => {
+                      soundEngine.playTick(720, 0.02);
+                      setSelectedResidue(res);
+                    }}
+                  />
+                </div>
               ) : (
-                <div
-                  className="flex h-64 items-center justify-center rounded-xl border font-mono text-xs"
-                  style={{
-                    borderColor: 'var(--hairline)',
-                    background: 'var(--surface-glass-pill)',
-                    color: 'var(--ink-secondary)',
-                  }}
-                >
+                <div className="flex h-64 items-center justify-center rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] font-mono text-xs text-[var(--ink-secondary)]">
                   {loading ? 'Decoding PAE matrix...' : 'PAE matrix unavailable for this entry.'}
                 </div>
               )}
@@ -857,17 +841,18 @@ export function AlphaFold2Module({
           </LiquidGlassCard>
 
           {/* Rigid Domain Boundaries Cards */}
-          <LiquidGlassCard padding="md" className="flex-1">
+          <LiquidGlassCard padding="md" className="flex-1" crosshairs>
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Sparkle size={14} weight="regular" style={{ color: 'var(--accent-cobalt)' }} />
-                  <h2 className="text-sm font-medium tracking-[-0.015em]" style={{ color: 'var(--ink-primary)' }}>
+                  <Sparkle size={14} weight="regular" className="text-[var(--accent-cobalt)]" />
+                  <h2 className="text-sm font-medium tracking-[-0.015em] text-[var(--ink-primary)]">
                     Detected Rigid Domain Boundaries
                   </h2>
                 </div>
                 <span className="baseline-chip tabular-nums">
-                  {result?.domains.length ?? 0} {result?.domains.length === 1 ? 'Domain' : 'Domains'}
+                  {result?.domains.length ?? 0}{' '}
+                  {result?.domains.length === 1 ? 'Domain' : 'Domains'}
                 </span>
               </div>
 
@@ -883,43 +868,37 @@ export function AlphaFold2Module({
                         key={dom.domain}
                         type="button"
                         onClick={() => handleFocusDomain(dom)}
-                        className="w-full rounded-xl border p-3 text-left transition-all hover:border-[#0055ff] active:scale-[0.98]"
-                        style={{
-                          background: isFocused
-                            ? 'var(--accent-cobalt-soft)'
-                            : 'var(--surface-glass-pill)',
-                          borderColor: isFocused
-                            ? 'var(--accent-cobalt)'
-                            : 'var(--hairline-strong)',
-                        }}
+                        className={clsx(
+                          'w-full rounded-[10px] border p-3 text-left transition-all hover:border-[var(--accent-cobalt)] active:scale-[0.985]',
+                          isFocused
+                            ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]'
+                            : 'border-[var(--hairline)] bg-[var(--surface-glass-outer)]'
+                        )}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span
-                              className="font-mono text-xs font-semibold"
-                              style={{ color: 'var(--ink-primary)' }}
-                            >
+                            <span className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
                               Domain {dom.domain}
                             </span>
                             <span className="baseline-chip tabular-nums">
                               aa {dom.start}-{dom.end}
                             </span>
                           </div>
-                          <span className="font-mono text-[11px] tabular-nums" style={{ color: 'var(--ink-secondary)' }}>
+                          <span className="font-mono text-[11px] tabular-nums text-[var(--ink-secondary)]">
                             {dom.length} res
                           </span>
                         </div>
 
                         <div className="mt-2 grid grid-cols-2 gap-2 font-mono text-[11px]">
-                          <div style={{ color: 'var(--ink-secondary)' }}>
+                          <div className="text-[var(--ink-secondary)]">
                             Mean pLDDT:{' '}
-                            <span className="font-semibold tabular-nums" style={{ color: 'var(--ink-primary)' }}>
+                            <span className="font-semibold tabular-nums text-[var(--ink-primary)]">
                               {dom.meanPlddt.toFixed(1)}
                             </span>
                           </div>
-                          <div style={{ color: 'var(--ink-secondary)' }}>
+                          <div className="text-[var(--ink-secondary)]">
                             Intra-PAE:{' '}
-                            <span className="font-semibold tabular-nums" style={{ color: 'var(--accent-cobalt)' }}>
+                            <span className="font-semibold tabular-nums text-[var(--accent-cobalt)] [.dark_&]:text-sky-300">
                               {dom.meanIntraPae.toFixed(1)} A
                             </span>
                           </div>
@@ -929,14 +908,7 @@ export function AlphaFold2Module({
                   })}
                 </div>
               ) : (
-                <div
-                  className="rounded-xl border p-4 font-mono text-xs leading-relaxed"
-                  style={{
-                    borderColor: 'var(--hairline)',
-                    background: 'var(--surface-glass-pill)',
-                    color: 'var(--ink-secondary)',
-                  }}
-                >
+                <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-4 font-mono text-xs leading-relaxed text-[var(--ink-secondary)]">
                   {loading
                     ? 'Segmenting low-PAE rigid blocks...'
                     : 'No rigid domain exceeded the minimum 22-residue low-PAE threshold. This occurs in predominantly disordered chains or short flexible peptides.'}
@@ -948,29 +920,29 @@ export function AlphaFold2Module({
       </div>
 
       {/* BOTTOM FULL-WIDTH PANEL: Interactive Per-Residue pLDDT Track Chart */}
-      <LiquidGlassCard padding="md">
+      <LiquidGlassCard padding="md" crosshairs>
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-medium tracking-[-0.015em]" style={{ color: 'var(--ink-primary)' }}>
+              <h2 className="text-sm font-medium tracking-[-0.015em] text-[var(--ink-primary)]">
                 Per-Residue pLDDT Confidence Track
               </h2>
-              <p className="font-mono text-[11px]" style={{ color: 'var(--ink-secondary)' }}>
+              <p className="font-mono text-[11px] text-[var(--ink-secondary)]">
                 Click any residue position along the sequence to highlight its exact 3D coordinates above.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[10px]" style={{ color: 'var(--ink-secondary)' }}>
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] text-[var(--ink-secondary)]">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-[#0055ff]" />
                 &gt;90 Very High
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-sky-400" />
+                <span className="h-2 w-2 rounded-full bg-sky-500" />
                 70-90 Confident
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-400" />
+                <span className="h-2 w-2 rounded-full bg-amber-500" />
                 50-70 Low
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -981,24 +953,19 @@ export function AlphaFold2Module({
           </div>
 
           {result && result.perResiduePlddt.length > 0 ? (
-            <PlddtTrackChart
-              values={result.perResiduePlddt}
-              domains={result.domains}
-              selectedResidue={selectedResidue ?? undefined}
-              onSelectResidue={(res: number) => {
-                soundEngine.playTick(740, 0.02);
-                setSelectedResidue(res);
-              }}
-            />
+            <div className="overflow-hidden rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2.5">
+              <PlddtTrackChart
+                values={result.perResiduePlddt}
+                domains={result.domains}
+                selectedResidue={selectedResidue ?? undefined}
+                onSelectResidue={(res: number) => {
+                  soundEngine.playTick(740, 0.02);
+                  setSelectedResidue(res);
+                }}
+              />
+            </div>
           ) : (
-            <div
-              className="flex h-32 items-center justify-center rounded-xl border font-mono text-xs"
-              style={{
-                borderColor: 'var(--hairline)',
-                background: 'var(--surface-glass-pill)',
-                color: 'var(--ink-secondary)',
-              }}
-            >
+            <div className="flex h-32 items-center justify-center rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] font-mono text-xs text-[var(--ink-secondary)]">
               {loading ? 'Extracting per-residue pLDDT profile...' : 'No pLDDT track available.'}
             </div>
           )}

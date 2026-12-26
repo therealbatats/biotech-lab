@@ -348,13 +348,13 @@ export function OverviewModule({
                 <SplitCurtainButton
                   label="Launch AlphaFold 3D"
                   variant="primary"
-                  shape="sharp"
+                  shape="machined"
                   onClick={() => onNavigate('alphafold2')}
                 />
                 <SplitCurtainButton
                   label="Connect APIs"
                   variant="default"
-                  shape="sharp"
+                  shape="machined"
                   onClick={onOpenConnections}
                 />
               </div>
@@ -476,8 +476,8 @@ export function OverviewModule({
 
             {/* Bottom-Right Quadrant: Refractive Apple Liquid Glass 3D Molecular Showreel Stage */}
             <div className="p-5 sm:p-6 lg:min-h-[44%] flex flex-col justify-between gap-3 border-t border-[var(--hairline)] lg:border-t-0">
-              <div className="relative flex-1 min-h-[285px] rounded-[18px] p-[4px] apple-liquid-glass overflow-hidden">
-                <div className="relative h-full w-full rounded-[14px] overflow-hidden bg-[#07080c]">
+              <div className="relative flex-1 min-h-[285px] rounded-[14px] p-[4px] apple-liquid-glass overflow-hidden">
+                <div className="relative h-full w-full rounded-[10px] overflow-hidden bg-[#07080c]">
                   <Mol3DViewer
                     data={stageData.pdbText}
                     format="pdb"
@@ -575,24 +575,19 @@ export function OverviewModule({
 
             <div className="space-y-6">
               <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundEngine.playTick();
-                    onNavigate(activeEngine.id);
-                  }}
-                  className="px-4 py-2 bg-white text-[#0d0e11] text-[12.5px] font-medium tracking-[-0.015em] inline-flex items-center gap-2 hover:bg-[#0055ff] hover:text-white transition-colors cursor-pointer active:scale-[0.97]"
-                >
-                  <span>Open {activeEngine.name}</span>
-                  <ArrowUpRight size={13} weight="regular" />
-                </button>
+                <SplitCurtainButton
+                  label={`Open ${activeEngine.name}`}
+                  variant="cobalt"
+                  shape="machined"
+                  onClick={() => onNavigate(activeEngine.id)}
+                />
                 <button
                   type="button"
                   onClick={() => {
                     soundEngine.playTick();
                     onOpenConnections();
                   }}
-                  className="px-4 py-2 bg-white/12 text-white text-[12.5px] font-medium tracking-[-0.015em] inline-flex items-center gap-2 hover:bg-white/22 transition-colors cursor-pointer active:scale-[0.97]"
+                  className="px-4 py-[9px] rounded-[8px] bg-white/12 text-white text-[12.5px] font-medium tracking-[-0.015em] border border-white/18 inline-flex items-center gap-2 hover:bg-white/22 transition-colors cursor-pointer"
                 >
                   <span>API Status</span>
                   <PlugsConnected size={13} weight="light" />
@@ -932,7 +927,7 @@ export function OverviewModule({
             <SplitCurtainButton
               label="Open AlphaFold 2"
               variant="cobalt"
-              shape="sharp"
+              shape="machined"
               onClick={() => onNavigate('alphafold2')}
             />
             <button
@@ -941,7 +936,7 @@ export function OverviewModule({
                 soundEngine.playTick();
                 onOpenConnections();
               }}
-              className="px-5 py-[11px] bg-white/12 text-white text-[13px] font-medium tracking-[-0.015em] border border-white/20 hover:bg-white hover:text-[#0d0e11] transition-colors cursor-pointer"
+              className="px-5 py-[9px] rounded-[8px] bg-white/12 text-white text-[13px] font-medium tracking-[-0.015em] border border-white/22 hover:bg-white hover:text-[#0d0e11] transition-colors cursor-pointer"
             >
               Configure API Connectors
             </button>
@@ -955,13 +950,13 @@ export function OverviewModule({
               Computational outputs from AlphaFold, AlphaMissense, AlphaGenome, and TxGemma are for non-commercial molecular research only.
             </p>
           </div>
-          <div className="font-mono text-[11px] text-white/45">
-            MACOS LIQUID GLASS / BASELINE ARCHITECTURE
+          <div className="font-mono text-[11px] text-white/55">
+            MIT License · All rights reserved to Ali Ahmed Fadil
           </div>
         </div>
       </section>
 
-      {/* Baseline Compact Editorial Footer with Self-Drawing Molecular Signature */}
+      {/* Biotech Lab Editorial Footer with Self-Drawing Molecular Signature */}
       <footer className="relative w-full bg-[#090a0d] text-white px-6 sm:px-10 pt-14 pb-28">
         <div className="max-w-[1380px] mx-auto grid grid-cols-2 md:grid-cols-4 gap-10 pb-14 border-b border-white/10">
           <div className="space-y-3">
@@ -1111,7 +1106,12 @@ export function OverviewModule({
             </svg>
           </div>
 
-          <BiotechLabLogo className="text-white scale-110 origin-bottom-right" />
+          <div className="space-y-2 text-left sm:text-right">
+            <BiotechLabLogo className="text-white scale-110 origin-bottom-left sm:origin-bottom-right" />
+            <div className="font-mono text-[10.5px] text-white/48">
+              © 2026 Ali Ahmed Fadil · MIT License · All rights reserved to Ali Ahmed Fadil
+            </div>
+          </div>
         </div>
       </footer>
     </div>

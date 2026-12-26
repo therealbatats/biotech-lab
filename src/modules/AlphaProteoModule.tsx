@@ -7,7 +7,6 @@ import {
   Cube,
   DownloadSimple,
   Graph,
-  IntersectThree,
   MagnifyingGlass,
   PlugsConnected,
   Aperture,
@@ -23,6 +22,7 @@ import { clsx } from 'clsx';
 import { LiquidGlassCard } from '../components/LiquidGlassCard';
 import { Mol3DViewer } from '../components/Mol3DViewer';
 import { SplitCurtainButton } from '../components/SplitCurtainButton';
+import { WorkbenchHeader } from '../components/WorkbenchHeader';
 import { fetchAlphaFold2, fetchStringNetwork, runFoldseekSearch } from '../lib/apiClient';
 import {
   PREVIEW_ALPHAFOLD2,
@@ -71,7 +71,6 @@ interface TargetPreset {
 }
 
 const EASE_EXPO = [0.19, 1, 0.22, 1] as const;
-const EASE_QUINT = [0.23, 1, 0.32, 1] as const;
 
 const TARGET_PRESETS: TargetPreset[] = [
   {
@@ -434,7 +433,7 @@ export function AlphaProteoModule({
 
     return JSON.stringify(
       {
-        schema: 'biotech-google-lab.binder-design.v1',
+        schema: 'biotech-lab.binder-design.v1',
         framework: targetPipeline,
         framework_label: frameworkLabelMap[targetPipeline],
         target: {
@@ -710,109 +709,84 @@ export function AlphaProteoModule({
   const fsPlotW = fsW - fsPadL - fsPadR;
   const fsPlotH = fsH - fsPadT - fsPadB;
 
+  const accentSvgColor = darkTheme ? '#60a5fa' : '#0055ff';
+
   return (
     <div className="space-y-6 pb-10">
-      {/* Module Header */}
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex items-start gap-4">
-          <span
-            className="font-mono text-5xl sm:text-6xl font-light tracking-[-0.05em] leading-none select-none text-[var(--ink-muted)]/45"
-            aria-hidden="true"
-          >
-            05
-          </span>
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="baseline-chip">
-                <IntersectThree size={12} weight="regular" />
-                AlphaProteo + Foldseek + STRING
-              </span>
-              <span
-                className={clsx(
-                  'baseline-chip',
-                  openApisEnabled
-                    ? 'border-[var(--accent-cobalt)]/40 text-[var(--accent-cobalt)]'
-                    : 'text-[var(--ink-secondary)]'
-                )}
-              >
-                <span
-                  className={clsx(
-                    'w-1.5 h-1.5 rounded-full',
-                    openApisEnabled ? 'bg-[var(--accent-cobalt)]' : 'bg-[var(--ink-muted)]'
-                  )}
-                />
-                {openApisEnabled ? 'Live EBI / Foldseek / STRING' : 'Preview Snapshot'}
-              </span>
-              {!openApisEnabled && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundEngine.playTick();
-                    onOpenConnections();
-                  }}
-                  className="baseline-chip cursor-pointer hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] transition-colors active:scale-[0.98]"
-                >
-                  <PlugsConnected size={12} weight="regular" />
-                  Connect Live APIs
-                </button>
-              )}
-            </div>
-
-            <h1 className="text-xl sm:text-2xl font-medium tracking-[-0.025em] leading-snug max-w-2xl">
-              <span className="text-[var(--ink-secondary)]">De novo binder design and 3D structural search: </span>
-              <span className="text-[var(--ink-primary)]">
-                pick surface hotspots directly in 3D, search Foldseek homologs, and map STRING PPIs.
-              </span>
-            </h1>
-          </div>
-        </div>
-
-        {/* Segmented Liquid Glass Pill Tabs */}
-        <div
-          role="tablist"
-          aria-label="AlphaProteo module workspaces"
-          className="liquid-glass-pill inline-flex flex-wrap lg:flex-nowrap p-1 rounded-full self-start lg:self-auto"
-        >
-          {(
-            [
-              { id: 'binder', label: 'Binder Studio', icon: Target },
-              { id: 'foldseek', label: 'Foldseek 3D', icon: Aperture },
-              { id: 'string', label: 'STRING PPI', icon: Graph },
-            ] as const
-          ).map((tab) => {
-            const Icon = tab.icon;
-            const isActive = activeTab === tab.id;
-            return (
+      {/* Unified Architectural Workbench Header */}
+      <WorkbenchHeader
+        index="05"
+        kicker="AlphaProteo, Foldseek & STRING"
+        mutedTitle="De novo binder design,"
+        primaryTitle="3Di search & interactomes."
+        subtitle="Pick surface hotspots directly in 3D, search Foldseek structural homologs across 3Di space, and map STRING protein interaction networks."
+        chips={[
+          openApisEnabled ? 'Live EBI / Foldseek / STRING' : 'Preview Snapshot',
+          `${caAtoms.length} AA Target`,
+          `${hotspots.length} Hotspots`,
+        ]}
+        rightSlot={
+          <>
+            {!openApisEnabled && (
               <button
-                key={tab.id}
-                role="tab"
                 type="button"
-                aria-selected={isActive}
                 onClick={() => {
                   soundEngine.playTick();
-                  setActiveTab(tab.id);
+                  onOpenConnections();
                 }}
-                className={clsx(
-                  'relative px-3.5 py-2 rounded-full text-xs font-medium tracking-[-0.01em] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer active:scale-[0.98]',
-                  isActive ? 'text-white' : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                )}
+                className="glass-btn px-3 py-2 text-xs font-mono text-[var(--accent-cobalt)] dark:text-sky-300 border-[var(--accent-cobalt)]/45"
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="ap-active-tab-pill"
-                    transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
-                    className="absolute inset-0 rounded-full bg-[var(--accent-cobalt)] shadow-[0_6px_20px_rgba(0,85,255,0.35)]"
-                  />
-                )}
-                <Icon size={14} weight="regular" className="relative z-10" />
-                <span className="relative z-10">{tab.label}</span>
+                <PlugsConnected size={13} weight="regular" />
+                Connect Live APIs
               </button>
-            );
-          })}
-        </div>
-      </div>
+            )}
 
-      <div className="baseline-dashed-rule" />
+            {/* Machined Liquid Glass 3-Tab Switcher */}
+            <div
+              role="tablist"
+              aria-label="AlphaProteo module workspaces"
+              className="liquid-glass-pill inline-flex flex-wrap lg:flex-nowrap p-1 rounded-[10px]"
+            >
+              {(
+                [
+                  { id: 'binder', label: 'Binder Studio', icon: Target },
+                  { id: 'foldseek', label: 'Foldseek 3D', icon: Aperture },
+                  { id: 'string', label: 'STRING PPI', icon: Graph },
+                ] as const
+              ).map((tab) => {
+                const Icon = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    role="tab"
+                    type="button"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      soundEngine.playTick();
+                      setActiveTab(tab.id);
+                    }}
+                    className={clsx(
+                      'relative px-3.5 py-2 rounded-[8px] text-xs font-medium tracking-[-0.01em] whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer active:scale-[0.965]',
+                      isActive ? 'text-white' : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="ap-active-tab-pill"
+                        transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_EXPO }}
+                        className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_6px_18px_rgba(0,85,255,0.34)]"
+                      />
+                    )}
+                    <Icon size={14} weight="regular" className="relative z-10 shrink-0" />
+                    <span className="relative z-10 whitespace-nowrap">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        }
+      />
 
       <AnimatePresence mode="wait">
         {/* WORKSPACE 1: ALPHAPROTEO BINDER STUDIO */}
@@ -826,7 +800,7 @@ export function AlphaProteoModule({
             className="space-y-5"
           >
             {/* Target Selection Bar */}
-            <LiquidGlassCard padding="md">
+            <LiquidGlassCard padding="md" crosshairs>
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)] mr-1">
@@ -843,10 +817,9 @@ export function AlphaProteoModule({
                           void loadAfdbTarget(preset.accession, preset);
                         }}
                         className={clsx(
-                          'baseline-chip cursor-pointer transition-colors active:scale-[0.98]',
-                          isCurrent
-                            ? 'border-[var(--accent-cobalt)] text-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]'
-                            : 'hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]'
+                          'glass-btn px-2.5 py-1.5 font-mono text-[11px]',
+                          isCurrent &&
+                            '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
                         )}
                       >
                         {preset.label}
@@ -858,6 +831,7 @@ export function AlphaProteoModule({
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
+                    soundEngine.playTick();
                     if (customAccInput.trim()) void loadAfdbTarget(customAccInput);
                   }}
                   className="flex items-center gap-2"
@@ -873,13 +847,13 @@ export function AlphaProteoModule({
                       value={customAccInput}
                       onChange={(e) => setCustomAccInput(e.target.value)}
                       placeholder="UniProt ID (e.g. P01375)"
-                      className="pl-8 pr-3 py-1.5 rounded-full text-xs font-mono bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-44"
+                      className="pl-8 pr-3 py-1.5 rounded-[8px] text-xs font-mono bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-44"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={loadingTarget || !customAccInput.trim()}
-                    className="baseline-chip cursor-pointer hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] disabled:opacity-40 active:scale-[0.98]"
+                    className="glass-btn px-3 py-1.5 font-mono text-[11px] disabled:opacity-40"
                   >
                     Load AFDB
                   </button>
@@ -887,7 +861,7 @@ export function AlphaProteoModule({
               </div>
 
               {targetError && (
-                <div className="mt-3 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-400 flex items-center gap-2">
+                <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
                   <WarningCircle size={15} weight="regular" />
                   {targetError}
                 </div>
@@ -898,7 +872,7 @@ export function AlphaProteoModule({
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
               {/* Left: 3D Mol3DViewer + Hotspot Chips + Geometric Summary */}
               <div className="xl:col-span-7 space-y-5">
-                <LiquidGlassCard padding="md">
+                <LiquidGlassCard padding="md" crosshairs>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
@@ -924,16 +898,16 @@ export function AlphaProteoModule({
                           soundEngine.playTick();
                           setViewerRep((r) => (r === 'surface' ? 'cartoon' : 'surface'));
                         }}
-                        className="baseline-chip cursor-pointer hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] active:scale-[0.98]"
+                        className="glass-btn px-2.5 py-1 font-mono text-[11px]"
                       >
-                        <Cube size={11} weight="regular" />
+                        <Cube size={12} weight="regular" />
                         {viewerRep === 'surface' ? 'Surface' : 'Cartoon'}
                       </button>
                     </div>
                   </div>
 
                   {loadingTarget ? (
-                    <div className="h-[440px] rounded-2xl border border-[var(--hairline)] bg-[var(--surface-stage)] animate-pulse flex items-center justify-center">
+                    <div className="h-[440px] rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-stage)] animate-pulse flex items-center justify-center">
                       <span className="font-mono text-xs text-[var(--ink-muted)]">
                         Fetching AlphaFold DB structure coordinates for {targetAccession}...
                       </span>
@@ -955,7 +929,7 @@ export function AlphaProteoModule({
                   <div className="mt-4 pt-3.5 border-t border-[var(--hairline)]">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                       <div className="flex items-center gap-2">
-                        <Crosshair size={14} weight="regular" className="text-[var(--accent-cobalt)]" />
+                        <Crosshair size={14} weight="regular" className="text-[var(--accent-cobalt)] dark:text-sky-300" />
                         <span className="text-xs font-medium text-[var(--ink-primary)]">
                           Selected Surface Hotspots ({hotspots.length})
                         </span>
@@ -964,7 +938,7 @@ export function AlphaProteoModule({
                         <button
                           type="button"
                           onClick={handleSuggestPatch}
-                          className="baseline-chip cursor-pointer hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] active:scale-[0.98]"
+                          className="glass-btn px-2.5 py-1 font-mono text-[11px]"
                         >
                           <Sparkle size={11} weight="regular" />
                           Suggest Patch
@@ -977,7 +951,7 @@ export function AlphaProteoModule({
                               setHotspots([]);
                               setFocusedResidue(null);
                             }}
-                            className="baseline-chip cursor-pointer hover:border-rose-500/60 hover:text-rose-400 active:scale-[0.98]"
+                            className="glass-btn px-2.5 py-1 font-mono text-[11px] hover:border-rose-500/60 hover:text-rose-700 dark:hover:text-rose-300"
                           >
                             <Trash size={11} weight="regular" />
                             Clear
@@ -987,7 +961,7 @@ export function AlphaProteoModule({
                     </div>
 
                     {hotspots.length === 0 ? (
-                      <div className="rounded-xl border border-dashed border-[var(--hairline-strong)] px-3.5 py-3 text-xs text-[var(--ink-muted)] font-mono">
+                      <div className="rounded-[10px] border border-dashed border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] px-3.5 py-3 text-xs text-[var(--ink-muted)] font-mono">
                         No hotspot residues selected. Click residues on the 3D surface above or use Suggest Patch.
                       </div>
                     ) : (
@@ -998,10 +972,9 @@ export function AlphaProteoModule({
                             <span
                               key={`${h.chain}:${h.resi}`}
                               className={clsx(
-                                'inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1 font-mono text-[11px] transition-colors',
-                                isFocused
-                                  ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] text-[var(--ink-primary)]'
-                                  : 'border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] text-[var(--ink-secondary)]'
+                                'glass-btn px-2.5 py-1 font-mono text-[11px]',
+                                isFocused &&
+                                  '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
                               )}
                             >
                               <button
@@ -1023,7 +996,7 @@ export function AlphaProteoModule({
                                     prev.filter((x) => !(x.chain === h.chain && x.resi === h.resi))
                                   );
                                 }}
-                                className="text-[var(--ink-muted)] hover:text-rose-400 cursor-pointer"
+                                className="text-[var(--ink-muted)] hover:text-rose-700 dark:hover:text-rose-300 cursor-pointer"
                               >
                                 <X size={11} weight="regular" />
                               </button>
@@ -1036,7 +1009,7 @@ export function AlphaProteoModule({
                 </LiquidGlassCard>
 
                 {/* Hotspot Geometric Summary */}
-                <LiquidGlassCard padding="md">
+                <LiquidGlassCard padding="md" crosshairs>
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-[10px] text-[var(--ink-muted)]">+</span>
@@ -1044,33 +1017,33 @@ export function AlphaProteoModule({
                         Hotspot Patch Geometric Summary (CA Coordinates)
                       </h3>
                     </div>
-                    <span className="baseline-chip border-[var(--accent-cobalt)]/40 text-[var(--accent-cobalt)]">
+                    <span className="baseline-chip border-[var(--accent-cobalt)]/45 text-[var(--accent-cobalt)] dark:text-sky-300">
                       {hotspotGeometry.verdict}
                     </span>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 p-3">
+                    <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
                       <div className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">Max Patch Span</div>
                       <div className="mt-1 font-editorial text-2xl text-[var(--ink-primary)] tabular-nums">
                         {hotspotGeometry.maxSpanA.toFixed(1)} A
                       </div>
                     </div>
-                    <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 p-3">
+                    <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
                       <div className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">Mean Pairwise</div>
                       <div className="mt-1 font-editorial text-2xl text-[var(--ink-primary)] tabular-nums">
                         {hotspotGeometry.meanPairwiseA.toFixed(1)} A
                       </div>
                     </div>
-                    <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 p-3">
+                    <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
                       <div className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">Est. Area</div>
                       <div className="mt-1 font-editorial text-2xl text-[var(--ink-primary)] tabular-nums">
                         {hotspotGeometry.approxAreaA2} A^2
                       </div>
                     </div>
-                    <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 p-3">
+                    <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
                       <div className="font-mono text-[10px] uppercase text-[var(--ink-muted)]">Patch pLDDT</div>
-                      <div className="mt-1 font-editorial text-2xl text-[var(--accent-cobalt)] tabular-nums">
+                      <div className="mt-1 font-editorial text-2xl text-[var(--accent-cobalt)] dark:text-sky-300 tabular-nums">
                         {hotspotGeometry.meanPlddt.toFixed(1)}
                       </div>
                     </div>
@@ -1091,10 +1064,10 @@ export function AlphaProteoModule({
 
               {/* Right: Binder Design Controls & Exportable Pipeline Spec */}
               <div className="xl:col-span-5 space-y-5">
-                <LiquidGlassCard padding="md">
+                <LiquidGlassCard padding="md" crosshairs>
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
-                      <SlidersHorizontal size={15} weight="regular" className="text-[var(--accent-cobalt)]" />
+                      <SlidersHorizontal size={15} weight="regular" className="text-[var(--accent-cobalt)] dark:text-sky-300" />
                       <h2 className="text-sm font-medium text-[var(--ink-primary)]">
                         De Novo Binder Parameters
                       </h2>
@@ -1208,10 +1181,10 @@ export function AlphaProteoModule({
                               setScaffoldTopology(opt.id);
                             }}
                             className={clsx(
-                              'px-3 py-2 rounded-xl border text-left text-xs font-medium transition-colors cursor-pointer active:scale-[0.98]',
+                              'glass-btn !justify-start px-3 py-2 text-left text-xs font-medium',
                               scaffoldTopology === opt.id
-                                ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] text-[var(--ink-primary)]'
-                                : 'border-[var(--hairline)] bg-[var(--surface-canvas)]/35 text-[var(--ink-secondary)] hover:border-[var(--hairline-strong)]'
+                                ? '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300'
+                                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                             )}
                           >
                             {opt.label}
@@ -1242,10 +1215,9 @@ export function AlphaProteoModule({
                               setTargetPipeline(fw.id);
                             }}
                             className={clsx(
-                              'baseline-chip cursor-pointer transition-colors active:scale-[0.98]',
-                              targetPipeline === fw.id
-                                ? 'border-[var(--accent-cobalt)] text-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]'
-                                : 'hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]'
+                              'glass-btn px-2.5 py-1.5 font-mono text-[11px]',
+                              targetPipeline === fw.id &&
+                                '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
                             )}
                           >
                             {fw.label}
@@ -1257,7 +1229,7 @@ export function AlphaProteoModule({
                 </LiquidGlassCard>
 
                 {/* Live JSON Spec Preview + Export */}
-                <LiquidGlassCard padding="md">
+                <LiquidGlassCard padding="md" crosshairs>
                   <div className="flex items-center justify-between gap-2 mb-2.5">
                     <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                       Pipeline Specification JSON
@@ -1266,10 +1238,8 @@ export function AlphaProteoModule({
                       type="button"
                       onClick={handleCopySpec}
                       className={clsx(
-                        'baseline-chip cursor-pointer transition-colors active:scale-[0.98]',
-                        copiedSpec
-                          ? 'border-emerald-500/50 text-emerald-500'
-                          : 'hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]'
+                        'glass-btn px-2.5 py-1 font-mono text-[11px]',
+                        copiedSpec && '!border-emerald-600/50 text-emerald-700 dark:text-emerald-300'
                       )}
                     >
                       {copiedSpec ? <Check size={11} weight="regular" /> : <Copy size={11} weight="regular" />}
@@ -1277,15 +1247,16 @@ export function AlphaProteoModule({
                     </button>
                   </div>
 
-                  <pre className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/55 p-3 font-mono text-[10.5px] leading-relaxed text-[var(--ink-secondary)] max-h-56 overflow-auto">
+                  <pre className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 font-mono text-[10.5px] leading-relaxed text-[var(--ink-secondary)] max-h-56 overflow-auto">
                     {pipelineSpecJson}
                   </pre>
 
                   <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2">
                     <SplitCurtainButton
-                      label={exportedMsg || 'Export Pipeline JSON'}
+                      label={exportedMsg || 'Export Spec'}
                       variant="cobalt"
-                      icon={<DownloadSimple size={13} weight="regular" />}
+                      shape="machined"
+                      icon={<DownloadSimple size={14} weight="regular" />}
                       onClick={handleExportSpec}
                     />
                     <span className="font-mono text-[10px] text-[var(--ink-muted)]">
@@ -1309,7 +1280,7 @@ export function AlphaProteoModule({
             className="space-y-5"
           >
             {/* Database Selector & Query Submission */}
-            <LiquidGlassCard padding="md">
+            <LiquidGlassCard padding="md" crosshairs>
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -1338,13 +1309,13 @@ export function AlphaProteoModule({
                             );
                           }}
                           className={clsx(
-                            'inline-flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer active:scale-[0.98]',
+                            'glass-btn px-2.5 py-1.5 font-mono text-[11px]',
                             active
-                              ? 'border-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)] text-[var(--ink-primary)]'
-                              : 'border-[var(--hairline-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                              ? '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
+                              : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                           )}
                         >
-                          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: db.color }} />
+                          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: db.color }} />
                           {db.label}
                         </button>
                       );
@@ -1353,10 +1324,11 @@ export function AlphaProteoModule({
                 </div>
 
                 <SplitCurtainButton
-                  label={loadingFoldseek ? 'Searching 3Di Space...' : 'Run Foldseek 3D Search'}
+                  label={loadingFoldseek ? 'Searching 3Di Space...' : 'Run Foldseek 3Di Search'}
                   variant="cobalt"
+                  shape="machined"
                   disabled={loadingFoldseek || selectedDbs.length === 0}
-                  icon={<Aperture size={13} weight="regular" />}
+                  icon={<Aperture size={14} weight="regular" />}
                   onClick={handleRunFoldseek}
                 />
               </div>
@@ -1371,11 +1343,11 @@ export function AlphaProteoModule({
                         ? 'Computing 3Di structural alphabet alignments...'
                         : 'Ranking homologous folds and computing E-values...'}
                     </span>
-                    <span className="tabular-nums text-[var(--accent-cobalt)]">{foldseekProgress}%</span>
+                    <span className="tabular-nums text-[var(--accent-cobalt)] dark:text-sky-300">{foldseekProgress}%</span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-[var(--hairline)] overflow-hidden">
+                  <div className="h-1.5 w-full rounded-[3px] bg-[var(--hairline)] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[var(--accent-cobalt)] transition-all duration-300"
+                      className="h-full rounded-[3px] bg-[var(--accent-cobalt)] transition-all duration-300"
                       style={{ width: `${foldseekProgress}%` }}
                     />
                   </div>
@@ -1383,15 +1355,18 @@ export function AlphaProteoModule({
               )}
 
               {foldseekError && (
-                <div className="mt-3 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-400 flex items-center justify-between">
+                <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
                   <span className="flex items-center gap-2">
                     <WarningCircle size={15} weight="regular" />
                     {foldseekError}
                   </span>
                   <button
                     type="button"
-                    onClick={handleRunFoldseek}
-                    className="font-mono underline cursor-pointer"
+                    onClick={() => {
+                      soundEngine.playTick();
+                      void handleRunFoldseek();
+                    }}
+                    className="glass-btn px-2.5 py-1 font-mono text-[11px]"
                   >
                     Retry
                   </button>
@@ -1400,7 +1375,7 @@ export function AlphaProteoModule({
             </LiquidGlassCard>
 
             {/* Probability vs Query Coverage SVG Scatter Plot */}
-            <LiquidGlassCard padding="md">
+            <LiquidGlassCard padding="md" crosshairs>
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -1426,7 +1401,7 @@ export function AlphaProteoModule({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 p-2.5">
+              <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2.5">
                 <svg
                   viewBox={`0 0 ${fsW} ${fsH}`}
                   className="w-full h-auto block select-none"
@@ -1444,15 +1419,15 @@ export function AlphaProteoModule({
                           x2={fsPadL + fsPlotW}
                           y1={y}
                           y2={y}
-                          stroke={isThresh ? 'var(--accent-cobalt)' : 'var(--hairline)'}
-                          strokeOpacity={isThresh ? 0.5 : 1}
+                          stroke={isThresh ? accentSvgColor : 'var(--hairline)'}
+                          strokeOpacity={isThresh ? 0.55 : 1}
                           strokeDasharray={isThresh ? '4 4' : undefined}
                         />
                         <text
                           x={fsPadL - 8}
                           y={y + 3.5}
                           textAnchor="end"
-                          fill={isThresh ? 'var(--accent-cobalt)' : 'var(--ink-muted)'}
+                          fill={isThresh ? accentSvgColor : 'var(--ink-muted)'}
                           fontSize="10"
                           fontFamily="var(--font-mono)"
                         >
@@ -1581,7 +1556,7 @@ export function AlphaProteoModule({
             </LiquidGlassCard>
 
             {/* Sortable Foldseek Results Table */}
-            <LiquidGlassCard padding="md">
+            <LiquidGlassCard padding="md" crosshairs>
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-[10px] text-[var(--ink-muted)]">+</span>
@@ -1592,10 +1567,10 @@ export function AlphaProteoModule({
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-2xl border border-[var(--hairline)]">
+              <div className="overflow-x-auto rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)]">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[var(--hairline)] bg-[var(--surface-canvas)]/45 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
+                    <tr className="border-b border-[var(--hairline)] bg-[var(--surface-glass-pill)]/55 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                       {(
                         [
                           { key: 'target', label: 'Target ID' },
@@ -1654,7 +1629,7 @@ export function AlphaProteoModule({
                               {hit.database}
                             </span>
                           </td>
-                          <td className="py-2.5 px-3 font-mono text-[11px] text-[var(--accent-cobalt)] font-medium tabular-nums">
+                          <td className="py-2.5 px-3 font-mono text-[11px] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium tabular-nums">
                             {hit.prob.toFixed(3)}
                           </td>
                           <td className="py-2.5 px-3 font-mono text-[11px] text-[var(--ink-primary)] tabular-nums">
@@ -1679,7 +1654,7 @@ export function AlphaProteoModule({
                                   setActiveTab('binder');
                                   void loadAfdbTarget(afMatch[1]);
                                 }}
-                                className="baseline-chip cursor-pointer hover:border-[var(--accent-cobalt)] hover:text-[var(--accent-cobalt)] active:scale-[0.98]"
+                                className="glass-btn px-2.5 py-1 font-mono text-[10.5px]"
                               >
                                 Load 3D
                               </button>
@@ -1708,7 +1683,7 @@ export function AlphaProteoModule({
             className="space-y-5"
           >
             {/* Gene Search & Confidence Threshold Bar */}
-            <LiquidGlassCard padding="md">
+            <LiquidGlassCard padding="md" crosshairs>
               <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <form
                   onSubmit={(e) => {
@@ -1728,15 +1703,16 @@ export function AlphaProteoModule({
                       value={stringGeneInput}
                       onChange={(e) => setStringGeneInput(e.target.value)}
                       placeholder="Human gene symbol (e.g. TP53)"
-                      className="pl-9 pr-3.5 py-2 rounded-full text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-52"
+                      className="pl-9 pr-3.5 py-2 rounded-[8px] text-xs font-mono uppercase bg-[var(--surface-glass-pill)] border border-[var(--hairline-strong)] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] w-52"
                     />
                   </div>
                   <SplitCurtainButton
                     type="submit"
                     variant="cobalt"
+                    shape="machined"
                     disabled={loadingString}
-                    label={loadingString ? 'Fetching STRING...' : 'Map Interactome'}
-                    icon={<Graph size={13} weight="regular" />}
+                    label={loadingString ? 'Querying STRING...' : 'Query Interactome'}
+                    icon={<Graph size={14} weight="regular" />}
                   />
                   <div className="flex flex-wrap items-center gap-1.5">
                     {STRING_PRESETS.map((g) => (
@@ -1748,10 +1724,9 @@ export function AlphaProteoModule({
                           void handleRunString(g);
                         }}
                         className={clsx(
-                          'baseline-chip cursor-pointer transition-colors active:scale-[0.98]',
-                          stringFocalGene.toUpperCase() === g
-                            ? 'border-[var(--accent-cobalt)] text-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]'
-                            : 'hover:border-[var(--ink-primary)] hover:text-[var(--ink-primary)]'
+                          'glass-btn px-2.5 py-1.5 font-mono text-[11px]',
+                          stringFocalGene.toUpperCase() === g &&
+                            '!border-[var(--accent-cobalt)] !bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] dark:text-sky-300 font-medium'
                         )}
                       >
                         {g}
@@ -1781,7 +1756,7 @@ export function AlphaProteoModule({
               </div>
 
               {stringError && (
-                <div className="mt-3 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-400 flex items-center gap-2">
+                <div className="mt-3 rounded-[10px] border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-700 dark:text-rose-300 flex items-center gap-2">
                   <WarningCircle size={15} weight="regular" />
                   {stringError}
                 </div>
@@ -1791,7 +1766,7 @@ export function AlphaProteoModule({
             {/* Radial Interactive SVG Graph + Evidence Inspector */}
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
               {/* Interactive Network SVG */}
-              <LiquidGlassCard className="xl:col-span-8" padding="md">
+              <LiquidGlassCard className="xl:col-span-8" padding="md" crosshairs>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <div>
                     <div className="flex items-center gap-2">
@@ -1810,13 +1785,13 @@ export function AlphaProteoModule({
                 </div>
 
                 {loadingString ? (
-                  <div className="h-[410px] rounded-2xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 animate-pulse flex items-center justify-center">
+                  <div className="h-[410px] rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] animate-pulse flex items-center justify-center">
                     <span className="font-mono text-xs text-[var(--ink-muted)]">
                       Querying STRING DB v12 interaction network for {stringFocalGene}...
                     </span>
                   </div>
                 ) : (
-                  <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 p-2">
+                  <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2">
                     <svg
                       viewBox="0 0 620 410"
                       className="w-full h-auto block select-none"
@@ -1881,7 +1856,7 @@ export function AlphaProteoModule({
                               y1={a.y}
                               x2={b.x}
                               y2={b.y}
-                              stroke={isActive || isNodeLinked ? 'var(--accent-cobalt)' : 'var(--ink-secondary)'}
+                              stroke={isActive || isNodeLinked ? accentSvgColor : 'var(--ink-secondary)'}
                               strokeWidth={isActive ? strokeW + 1.4 : strokeW}
                               strokeOpacity={isActive ? 0.96 : isNodeLinked ? 0.72 : 0.28 + norm * 0.35}
                               strokeLinecap="round"
@@ -1909,7 +1884,7 @@ export function AlphaProteoModule({
                                 cy={node.y}
                                 r={radius + 6}
                                 fill="none"
-                                stroke="var(--accent-cobalt)"
+                                stroke={accentSvgColor}
                                 strokeOpacity={0.45}
                                 strokeWidth={1.5}
                               />
@@ -1931,7 +1906,7 @@ export function AlphaProteoModule({
                               }
                               stroke={
                                 node.isFocal || isSelected
-                                  ? 'var(--accent-cobalt)'
+                                  ? accentSvgColor
                                   : 'var(--hairline-strong)'
                               }
                               strokeWidth={node.isFocal ? 2 : 1.4}
@@ -1957,7 +1932,7 @@ export function AlphaProteoModule({
 
               {/* Right: Edge Evidence Breakdown & Clickable Neighbor Panel */}
               <div className="xl:col-span-4 space-y-5">
-                <LiquidGlassCard padding="md">
+                <LiquidGlassCard padding="md" crosshairs>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                       Edge Evidence Channels
@@ -1971,7 +1946,7 @@ export function AlphaProteoModule({
                         <div className="font-mono text-sm font-medium text-[var(--ink-primary)]">
                           {activeEdge.proteinA} / {activeEdge.proteinB}
                         </div>
-                        <span className="baseline-chip border-[var(--accent-cobalt)]/50 text-[var(--accent-cobalt)] tabular-nums">
+                        <span className="baseline-chip border-[var(--accent-cobalt)]/50 text-[var(--accent-cobalt)] dark:text-sky-300 tabular-nums">
                           Score {activeEdge.score.toFixed(3)}
                         </span>
                       </div>
@@ -1989,9 +1964,9 @@ export function AlphaProteoModule({
                                 {ch.value.toFixed(3)}
                               </span>
                             </div>
-                            <div className="h-2 w-full rounded-full bg-[var(--hairline)] overflow-hidden">
+                            <div className="h-2 w-full rounded-[3px] bg-[var(--hairline)] overflow-hidden">
                               <div
-                                className="h-full rounded-full transition-all duration-300"
+                                className="h-full rounded-[3px] transition-all duration-300"
                                 style={{
                                   width: `${Math.max(4, Math.min(100, ch.value * 100))}%`,
                                   backgroundColor: ch.color,
@@ -2010,7 +1985,7 @@ export function AlphaProteoModule({
                 </LiquidGlassCard>
 
                 {/* Selected Neighbor Inspector */}
-                <LiquidGlassCard padding="md">
+                <LiquidGlassCard padding="md" crosshairs>
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                       Selected Interactor
@@ -2022,7 +1997,7 @@ export function AlphaProteoModule({
                           soundEngine.playTick();
                           void handleRunString(selectedNode);
                         }}
-                        className="baseline-chip cursor-pointer border-[var(--accent-cobalt)]/50 text-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-soft)] active:scale-[0.98]"
+                        className="glass-btn px-2.5 py-1 font-mono text-[11px] !border-[var(--accent-cobalt)]/50 text-[var(--accent-cobalt)] dark:text-sky-300"
                       >
                         Recenter on {selectedNode}
                       </button>
@@ -2049,10 +2024,10 @@ export function AlphaProteoModule({
                                 soundEngine.playTick();
                                 setSelectedNode(partner);
                               }}
-                              className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg border border-[var(--hairline)] bg-[var(--surface-canvas)]/40 hover:border-[var(--accent-cobalt)] text-xs transition-colors cursor-pointer active:scale-[0.98]"
+                              className="glass-btn w-full !justify-between px-2.5 py-1.5 text-xs"
                             >
                               <span className="font-mono text-[11px] text-[var(--ink-primary)]">{partner}</span>
-                              <span className="font-mono text-[11px] text-[var(--accent-cobalt)] tabular-nums">
+                              <span className="font-mono text-[11px] text-[var(--accent-cobalt)] dark:text-sky-300 tabular-nums">
                                 {e.score.toFixed(3)}
                               </span>
                             </button>

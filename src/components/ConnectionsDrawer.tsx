@@ -102,27 +102,30 @@ function getStatePresentation(state: ConnectionState): {
     case 'connected':
       return {
         label: 'Live',
-        dotClass: 'bg-emerald-500',
-        chipClass: 'border-emerald-500/40 text-emerald-500 bg-emerald-500/12',
+        dotClass: 'bg-emerald-600 [.dark_&]:bg-emerald-400',
+        chipClass:
+          'border-emerald-600/35 bg-emerald-500/12 text-emerald-700 [.dark_&]:border-emerald-400/35 [.dark_&]:text-emerald-300',
       };
     case 'ready':
       return {
         label: 'Ready',
         dotClass: 'bg-[var(--accent-cobalt)]',
         chipClass:
-          'border-[var(--accent-cobalt)]/40 text-[var(--accent-cobalt)] bg-[var(--accent-cobalt-soft)]',
+          'border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] [.dark_&]:text-sky-300',
       };
     case 'needs_key':
       return {
         label: 'Needs Key',
-        dotClass: 'bg-amber-500',
-        chipClass: 'border-amber-500/40 text-amber-500 bg-amber-500/12',
+        dotClass: 'bg-amber-600 [.dark_&]:bg-amber-400',
+        chipClass:
+          'border-amber-600/35 bg-amber-500/12 text-amber-800 [.dark_&]:border-amber-400/35 [.dark_&]:text-amber-300',
       };
     case 'error':
       return {
         label: 'Error',
-        dotClass: 'bg-red-500',
-        chipClass: 'border-red-500/40 text-red-500 bg-red-500/12',
+        dotClass: 'bg-rose-600 [.dark_&]:bg-rose-400',
+        chipClass:
+          'border-rose-600/35 bg-rose-500/12 text-rose-700 [.dark_&]:border-rose-400/35 [.dark_&]:text-rose-300',
       };
     default:
       return {
@@ -297,7 +300,7 @@ export function ConnectionsDrawer({
           className="fixed inset-0 z-50 flex justify-end"
           role="dialog"
           aria-modal="true"
-          aria-label="Connections and Credentials Hub"
+          aria-label="Biotech Lab Connections and Credentials Hub"
         >
           {/* Backdrop Scrim */}
           <motion.div
@@ -309,20 +312,33 @@ export function ConnectionsDrawer({
             className="absolute inset-0 bg-black/45 backdrop-blur-[4px]"
           />
 
-          {/* Slide-Over Liquid Glass Drawer */}
+          {/* Slide-Over Machined Liquid Glass Drawer */}
           <motion.div
             initial={reducedMotion ? { opacity: 0 } : { x: '100%', opacity: 0.85 }}
             animate={{ x: 0, opacity: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { x: '100%', opacity: 0.85 }}
             transition={reducedMotion ? { duration: 0.01 } : { duration: 0.38, ease: EASE_CUBIC }}
-            className="relative z-10 w-full max-w-[540px] h-full liquid-glass-chrome border-y-0 border-r-0 border-l border-[var(--hairline-strong)] flex flex-col overflow-hidden"
+            className="liquid-glass-chrome relative z-10 flex h-full w-full max-w-[540px] flex-col overflow-hidden border-y-0 border-r-0 border-l border-[var(--hairline-strong)]"
           >
-            {/* Header */}
-            <div className="px-6 pt-5 pb-4 shrink-0">
+            {/* Header with Architectural '+' Registration Crosshairs */}
+            <div className="relative shrink-0 px-6 pt-5 pb-4">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-1.5 left-2 z-20 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
+              >
+                +
+              </span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute top-1.5 right-2 z-20 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
+              >
+                +
+              </span>
+
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="baseline-chip text-[var(--accent-cobalt)] border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt-soft)]">
+                    <span className="baseline-chip border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)] [.dark_&]:text-sky-300">
                       <PlugsConnected size={12} weight="regular" />
                       CONNECTORS
                     </span>
@@ -331,8 +347,8 @@ export function ConnectionsDrawer({
                     </span>
                   </div>
                   <h2 className="mt-2.5 text-[20px] font-semibold tracking-[-0.025em] text-[var(--ink-primary)]">
-                    <span className="text-[var(--ink-secondary)] font-normal">
-                      Scientific APIs /{' '}
+                    <span className="font-normal text-[var(--ink-secondary)]">
+                      Biotech Lab /{' '}
                     </span>
                     Connections Hub
                   </h2>
@@ -345,22 +361,26 @@ export function ConnectionsDrawer({
                     onClose();
                   }}
                   aria-label="Close connections drawer"
-                  className="w-8 h-8 rounded-full liquid-glass-pill inline-flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] active:scale-[0.96] cursor-pointer"
+                  className="glass-btn h-7 w-7 rounded-full! p-0! text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                 >
-                  <X size={16} weight="regular" />
+                  <X size={15} weight="regular" />
                 </button>
               </div>
               <div className="baseline-dashed-rule mt-4" />
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-6">
+            <div className="flex-1 space-y-6 overflow-y-auto px-6 pb-6">
               {/* One-Click Toggle for Open Scientific APIs */}
-              <div className="rounded-[18px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] p-4">
-                <div className="flex items-center justify-between gap-4">
+              <div className="apple-liquid-glass rounded-[10px] border border-[var(--hairline-strong)] p-4">
+                <div className="relative z-10 flex items-center justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <Globe size={16} weight="regular" className="text-[var(--accent-cobalt)] shrink-0" />
+                      <Globe
+                        size={16}
+                        weight="regular"
+                        className="shrink-0 text-[var(--accent-cobalt)]"
+                      />
                       <span className="text-[13.5px] font-medium tracking-[-0.01em] text-[var(--ink-primary)]">
                         Open Scientific APIs (No Key Required)
                       </span>
@@ -377,23 +397,24 @@ export function ConnectionsDrawer({
                     disabled={togglingOpen}
                     onClick={handleToggleOpenApis}
                     className={clsx(
-                      'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors cursor-pointer active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]',
+                      'glass-btn shrink-0 px-3 py-1.5 font-mono text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cobalt)]',
                       openApisEnabled
-                        ? 'bg-[var(--accent-cobalt)] border-[var(--accent-cobalt)]'
-                        : 'bg-[var(--surface-glass-pill)] border-[var(--hairline-strong)]',
+                        ? 'border-[var(--accent-cobalt)]! bg-none! bg-[var(--accent-cobalt)]! text-white! shadow-[0_4px_14px_var(--accent-cobalt-glow)]'
+                        : 'text-[var(--ink-secondary)]',
                       togglingOpen && 'opacity-65'
                     )}
                   >
-                    <span
-                      className={clsx(
-                        'inline-flex h-5 w-5 items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-200',
-                        openApisEnabled ? 'translate-x-6' : 'translate-x-1'
-                      )}
-                    >
-                      {togglingOpen && (
-                        <CircleNotch size={11} weight="regular" className="animate-spin text-[#0055ff]" />
-                      )}
-                    </span>
+                    {togglingOpen ? (
+                      <CircleNotch size={12} weight="regular" className="animate-spin" />
+                    ) : (
+                      <span
+                        className={clsx(
+                          'h-2 w-2 rounded-full',
+                          openApisEnabled ? 'bg-white' : 'bg-[var(--ink-muted)]'
+                        )}
+                      />
+                    )}
+                    <span>{openApisEnabled ? 'Live On' : 'Preview'}</span>
                   </button>
                 </div>
               </div>
@@ -402,16 +423,24 @@ export function ConnectionsDrawer({
               {feedback && (
                 <div
                   className={clsx(
-                    'rounded-[14px] px-3.5 py-2.5 border text-[12px] flex items-center gap-2 text-[var(--ink-primary)]',
+                    'flex items-center gap-2 rounded-[10px] border px-3.5 py-2.5 text-[12px]',
                     feedback.kind === 'success'
-                      ? 'border-emerald-500/40 bg-emerald-500/12'
-                      : 'border-red-500/40 bg-red-500/12'
+                      ? 'border-emerald-600/35 bg-emerald-500/12 text-emerald-800 [.dark_&]:border-emerald-400/35 [.dark_&]:text-emerald-200'
+                      : 'border-rose-600/35 bg-rose-500/12 text-rose-800 [.dark_&]:border-rose-400/35 [.dark_&]:text-rose-200'
                   )}
                 >
                   {feedback.kind === 'success' ? (
-                    <CheckCircle size={15} weight="regular" className="shrink-0 text-emerald-500" />
+                    <CheckCircle
+                      size={15}
+                      weight="regular"
+                      className="shrink-0 text-emerald-700 [.dark_&]:text-emerald-300"
+                    />
                   ) : (
-                    <WarningCircle size={15} weight="regular" className="shrink-0 text-red-500" />
+                    <WarningCircle
+                      size={15}
+                      weight="regular"
+                      className="shrink-0 text-rose-700 [.dark_&]:text-rose-300"
+                    />
                   )}
                   <span>{feedback.message}</span>
                 </div>
@@ -419,7 +448,7 @@ export function ConnectionsDrawer({
 
               {/* Provider Status Directory */}
               <section aria-label="Provider Status List">
-                <div className="flex items-center justify-between mb-3">
+                <div className="mb-3 flex items-center justify-between">
                   <h3 className="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">
                     01 / Provider Endpoints
                   </h3>
@@ -434,15 +463,15 @@ export function ConnectionsDrawer({
                     return (
                       <div
                         key={provider.id}
-                        className="rounded-[16px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5 transition-colors hover:border-[var(--hairline-strong)]"
+                        className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5 transition-colors hover:border-[var(--hairline-strong)]"
                       >
                         <div className="flex items-start justify-between gap-2.5">
                           <div className="min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
+                            <div className="flex flex-wrap items-center gap-2">
                               <span className="text-[13px] font-medium tracking-[-0.015em] text-[var(--ink-primary)]">
                                 {provider.name}
                               </span>
-                              <span className="baseline-chip text-[10px] py-[2px] px-[6px]">
+                              <span className="baseline-chip px-[6px] py-[2px] text-[10px]">
                                 {provider.category}
                               </span>
                             </div>
@@ -453,23 +482,23 @@ export function ConnectionsDrawer({
 
                           <span
                             className={clsx(
-                              'baseline-chip shrink-0 text-[10.5px] py-[3px] px-[7px]',
+                              'baseline-chip shrink-0 px-[7px] py-[3px] text-[10.5px]',
                               badge.chipClass
                             )}
                           >
-                            <span className={clsx('w-1.5 h-1.5 rounded-full', badge.dotClass)} />
+                            <span className={clsx('h-1.5 w-1.5 rounded-full', badge.dotClass)} />
                             {badge.label}
                           </span>
                         </div>
 
-                        <div className="mt-2.5 pt-2 border-t border-[var(--hairline)] flex items-center justify-between gap-2">
-                          <span className="font-mono text-[10.5px] text-[var(--ink-muted)] truncate">
+                        <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-[var(--hairline)] pt-2">
+                          <span className="truncate font-mono text-[10.5px] text-[var(--ink-muted)]">
                             {provider.detail}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleOpenExternal(provider.docsUrl)}
-                            className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[var(--ink-secondary)] hover:text-[var(--accent-cobalt)] shrink-0 cursor-pointer transition-colors"
+                            className="glass-btn shrink-0 px-2 py-1 font-mono text-[10.5px]"
                           >
                             Docs
                             <ArrowUpRight size={11} weight="regular" />
@@ -484,9 +513,9 @@ export function ConnectionsDrawer({
               <div className="baseline-dashed-rule" />
 
               {/* Credentials Form */}
-              <form id="bgl-credentials-form" onSubmit={handleSave} className="space-y-4">
+              <form id="biotech-lab-credentials-form" onSubmit={handleSave} className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)] flex items-center gap-1.5">
+                  <h3 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">
                     <Key size={13} weight="light" />
                     02 / API Keys & Cloud Bridge
                   </h3>
@@ -505,9 +534,9 @@ export function ConnectionsDrawer({
                     return (
                       <div
                         key={field.key}
-                        className="rounded-[15px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3"
+                        className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3"
                       >
-                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <div className="mb-1.5 flex items-center justify-between gap-2">
                           <label
                             htmlFor={`cred-${field.key}`}
                             className="font-mono text-[11px] font-medium text-[var(--ink-primary)]"
@@ -515,10 +544,10 @@ export function ConnectionsDrawer({
                             {field.label}
                           </label>
 
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1.5">
                             {isConfigured && (
-                              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-500">
-                                <Check size={11} weight="regular" />
+                              <span className="baseline-chip border-emerald-600/35 bg-emerald-500/12 text-[10px] text-emerald-700 [.dark_&]:border-emerald-400/35 [.dark_&]:text-emerald-300">
+                                <Check size={10} weight="regular" />
                                 Saved
                               </span>
                             )}
@@ -528,16 +557,16 @@ export function ConnectionsDrawer({
                                 disabled={isClearing}
                                 onClick={() => handleClearSingleKey(field.key)}
                                 title={`Remove saved ${field.key}`}
-                                className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--ink-muted)] hover:text-red-500 transition-colors cursor-pointer"
+                                className="glass-btn px-2 py-0.5 font-mono text-[10px] text-rose-700 hover:border-rose-500/60 [.dark_&]:text-rose-300"
                               >
-                                <Trash size={11} weight="light" />
+                                <Trash size={10} weight="light" />
                                 Clear
                               </button>
                             )}
                             <button
                               type="button"
                               onClick={() => handleOpenExternal(field.docsUrl)}
-                              className="inline-flex items-center gap-0.5 font-mono text-[10px] text-[var(--ink-muted)] hover:text-[var(--accent-cobalt)] cursor-pointer"
+                              className="glass-btn px-2 py-0.5 font-mono text-[10px]"
                             >
                               Get Key
                               <ArrowUpRight size={10} weight="regular" />
@@ -563,7 +592,7 @@ export function ConnectionsDrawer({
                                 ? 'Configured locally (enter new value to replace)'
                                 : field.placeholder
                             }
-                            className="w-full h-9 rounded-[10px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] pl-3 pr-9 font-mono text-[12px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[var(--accent-cobalt)] transition-colors"
+                            className="h-9 w-full rounded-[8px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-core)] pr-10 pl-3 font-mono text-[12px] text-[var(--ink-primary)] transition-colors placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                           />
                           <button
                             type="button"
@@ -575,17 +604,17 @@ export function ConnectionsDrawer({
                               }));
                             }}
                             aria-label={isShown ? `Hide ${field.label}` : `Reveal ${field.label}`}
-                            className="absolute right-2 w-6 h-6 rounded-md inline-flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
+                            className="glass-btn absolute right-1.5 h-6 w-6 p-0! text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                           >
                             {isShown ? (
-                              <EyeSlash size={14} weight="light" />
+                              <EyeSlash size={13} weight="light" />
                             ) : (
-                              <Eye size={14} weight="light" />
+                              <Eye size={13} weight="light" />
                             )}
                           </button>
                         </div>
 
-                        <p className="mt-1.5 text-[11px] text-[var(--ink-muted)] leading-snug">
+                        <p className="mt-1.5 text-[11px] leading-snug text-[var(--ink-muted)]">
                           {field.hint}
                         </p>
                       </div>
@@ -597,8 +626,8 @@ export function ConnectionsDrawer({
               {/* Python SDK Diagnostics */}
               <section aria-label="Python SDK Diagnostics">
                 <div className="baseline-dashed-rule mb-5" />
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)] flex items-center gap-1.5">
+                <div className="mb-3 flex items-center justify-between">
+                  <h3 className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[var(--ink-muted)]">
                     <Cpu size={13} weight="light" />
                     03 / Local Python Scientific Runtime
                   </h3>
@@ -606,7 +635,7 @@ export function ConnectionsDrawer({
                     className={clsx(
                       'baseline-chip text-[10px]',
                       pythonInfo?.ok
-                        ? 'border-emerald-500/40 text-emerald-500 bg-emerald-500/12'
+                        ? 'border-emerald-600/35 bg-emerald-500/12 text-emerald-700 [.dark_&]:border-emerald-400/35 [.dark_&]:text-emerald-300'
                         : 'text-[var(--ink-muted)]'
                     )}
                   >
@@ -614,9 +643,9 @@ export function ConnectionsDrawer({
                   </span>
                 </div>
 
-                <div className="rounded-[15px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5">
+                <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3.5">
                   {pythonInfo?.python && (
-                    <div className="font-mono text-[10.5px] text-[var(--ink-muted)] truncate mb-2.5">
+                    <div className="mb-2.5 truncate font-mono text-[10.5px] text-[var(--ink-muted)]">
                       Runtime: {pythonInfo.python}
                     </div>
                   )}
@@ -626,15 +655,23 @@ export function ConnectionsDrawer({
                       {pythonPackages.map(([pkgName, installed]) => (
                         <div
                           key={pkgName}
-                          className="flex items-center justify-between gap-2 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-2.5 py-1.5"
+                          className="flex items-center justify-between gap-2 rounded-[8px] border border-[var(--hairline)] bg-[var(--surface-glass-core)] px-2.5 py-1.5"
                         >
-                          <span className="font-mono text-[11px] text-[var(--ink-primary)] truncate">
+                          <span className="truncate font-mono text-[11px] text-[var(--ink-primary)]">
                             {pkgName}
                           </span>
                           {installed ? (
-                            <CheckCircle size={14} weight="regular" className="text-emerald-500 shrink-0" />
+                            <CheckCircle
+                              size={14}
+                              weight="regular"
+                              className="shrink-0 text-emerald-700 [.dark_&]:text-emerald-300"
+                            />
                           ) : (
-                            <WarningCircle size={14} weight="light" className="text-[var(--ink-muted)] shrink-0" />
+                            <WarningCircle
+                              size={14}
+                              weight="light"
+                              className="shrink-0 text-[var(--ink-muted)]"
+                            />
                           )}
                         </div>
                       ))}
@@ -648,28 +685,28 @@ export function ConnectionsDrawer({
               </section>
 
               {/* Local Privacy Notice */}
-              <div className="relative rounded-[16px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-4">
+              <div className="relative rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-4">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1.5 left-2 font-mono text-[9px] leading-none text-[var(--ink-muted)]"
+                  className="pointer-events-none select-none absolute top-1.5 left-2 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
                 >
                   +
                 </span>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1.5 right-2 font-mono text-[9px] leading-none text-[var(--ink-muted)]"
+                  className="pointer-events-none select-none absolute top-1.5 right-2 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
                 >
                   +
                 </span>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-1.5 left-2 font-mono text-[9px] leading-none text-[var(--ink-muted)]"
+                  className="pointer-events-none select-none absolute bottom-1.5 left-2 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
                 >
                   +
                 </span>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute bottom-1.5 right-2 font-mono text-[9px] leading-none text-[var(--ink-muted)]"
+                  className="pointer-events-none select-none absolute bottom-1.5 right-2 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
                 >
                   +
                 </span>
@@ -678,7 +715,7 @@ export function ConnectionsDrawer({
                   <ShieldCheck
                     size={18}
                     weight="regular"
-                    className="text-[var(--accent-cobalt)] shrink-0 mt-0.5"
+                    className="mt-0.5 shrink-0 text-[var(--accent-cobalt)]"
                   />
                   <div className="text-[11.5px] leading-relaxed text-[var(--ink-secondary)]">
                     <span className="font-medium text-[var(--ink-primary)]">
@@ -691,14 +728,14 @@ export function ConnectionsDrawer({
             </div>
 
             {/* Sticky Footer Action Bar */}
-            <div className="px-6 py-4 border-t border-[var(--hairline)] bg-[var(--surface-glass-core)] shrink-0 flex items-center justify-between gap-3">
+            <div className="flex shrink-0 items-center justify-between gap-3 border-t border-[var(--hairline)] bg-[var(--surface-glass-core)] px-6 py-4">
               <button
                 type="button"
                 onClick={() => {
                   soundEngine.playTick();
                   onClose();
                 }}
-                className="px-3.5 py-2 rounded-full border border-[var(--hairline-strong)] text-[12.5px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] active:scale-[0.98] cursor-pointer"
+                className="glass-btn px-4 py-2 text-[12.5px] font-medium"
               >
                 Close
               </button>
@@ -706,10 +743,13 @@ export function ConnectionsDrawer({
               <SplitCurtainButton
                 type="button"
                 variant="cobalt"
+                shape="machined"
                 disabled={saving}
                 label={saving ? 'Reconnecting...' : 'Save & Reconnect'}
                 onClick={() => {
-                  const form = document.getElementById('bgl-credentials-form') as HTMLFormElement | null;
+                  const form = document.getElementById(
+                    'biotech-lab-credentials-form'
+                  ) as HTMLFormElement | null;
                   form?.requestSubmit();
                 }}
                 icon={

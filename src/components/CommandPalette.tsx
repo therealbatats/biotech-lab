@@ -148,7 +148,7 @@ export function CommandPalette({
         id: 'action-theme',
         category: 'Workspace Actions',
         title: darkTheme ? 'Switch to Light Frost Theme' : 'Switch to Obsidian Dark Theme',
-        subtitle: 'Toggle Apple Liquid Glass surface polarity',
+        subtitle: 'Toggle Liquid Glass surface polarity',
         badge: darkTheme ? 'Light' : 'Dark',
         searchText: 'theme dark light frost obsidian appearance mode toggle'.toLowerCase(),
         icon: darkTheme ? <Sun size={16} weight="light" /> : <Moon size={16} weight="light" />,
@@ -266,7 +266,7 @@ export function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4"
+      className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[10vh]"
       role="dialog"
       aria-modal="true"
       aria-label="Command Palette"
@@ -278,15 +278,29 @@ export function CommandPalette({
         className="fixed inset-0 bg-black/50 backdrop-blur-[4px]"
       />
 
-      {/* Instant Liquid Glass Palette Shell */}
-      <div className="relative z-10 w-full max-w-[620px] liquid-glass-shell">
-        <div className="liquid-glass-chrome rounded-[21px] overflow-hidden flex flex-col max-h-[72vh]">
+      {/* Instant Machined Liquid Glass Shell (14px outer -> 10px refractive inner core) */}
+      <div className="liquid-glass-shell relative z-10 w-full max-w-[620px]">
+        <div className="liquid-glass-core apple-liquid-glass flex max-h-[72vh] flex-col overflow-hidden">
+          {/* Architectural '+' Registration Crosshairs */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute top-1.5 left-2 z-20 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
+          >
+            +
+          </span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute top-1.5 right-2 z-20 font-mono text-[9px] leading-none text-[var(--ink-muted)]/70"
+          >
+            +
+          </span>
+
           {/* Search Input Bar */}
-          <div className="flex items-center gap-3 px-4 h-[54px] border-b border-[var(--hairline)]">
+          <div className="relative z-10 flex h-[54px] shrink-0 items-center gap-3 border-b border-[var(--hairline)] px-4">
             <MagnifyingGlass
               size={18}
               weight="light"
-              className="text-[var(--accent-cobalt)] shrink-0"
+              className="shrink-0 text-[var(--accent-cobalt)]"
             />
             <input
               ref={inputRef}
@@ -301,22 +315,23 @@ export function CommandPalette({
               <button
                 type="button"
                 onClick={() => {
+                  soundEngine.playTick();
                   setQuery('');
                   inputRef.current?.focus();
                 }}
                 aria-label="Clear search query"
-                className="w-6 h-6 rounded-md inline-flex items-center justify-center text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
+                className="glass-btn h-6 w-6 p-0! text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               >
-                <X size={14} weight="regular" />
+                <X size={13} weight="regular" />
               </button>
             )}
-            <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded-[5px] border border-[var(--hairline-strong)] text-[var(--ink-muted)]">
+            <kbd className="baseline-chip px-1.5 py-0.5 text-[10px]">
               ESC
             </kbd>
           </div>
 
           {/* Results List */}
-          <div className="overflow-y-auto p-2.5 space-y-3">
+          <div className="relative z-10 space-y-3 overflow-y-auto p-2.5">
             {groupedSections.length === 0 ? (
               <div className="py-10 text-center">
                 <p className="text-[13px] text-[var(--ink-secondary)]">
@@ -326,7 +341,7 @@ export function CommandPalette({
             ) : (
               groupedSections.map((section) => (
                 <div key={section.category}>
-                  <div className="px-2.5 pb-1.5 flex items-center justify-between">
+                  <div className="flex items-center justify-between px-2.5 pb-1.5">
                     <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--ink-muted)]">
                       {section.category}
                     </span>
@@ -335,7 +350,7 @@ export function CommandPalette({
                     </span>
                   </div>
 
-                  <div className="space-y-0.5">
+                  <div className="space-y-1">
                     {section.entries.map(({ item, flatIndex }) => {
                       const isSelected = flatIndex === selectedIndex;
                       return (
@@ -348,18 +363,18 @@ export function CommandPalette({
                           onMouseEnter={() => setSelectedIndex(flatIndex)}
                           onClick={() => executeItem(item)}
                           className={clsx(
-                            'w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-[12px] text-left cursor-pointer border',
+                            'flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] border px-2.5 py-2 text-left transition-colors',
                             isSelected
-                              ? 'bg-[var(--accent-cobalt-soft)] border-[var(--accent-cobalt)]/40 text-[var(--ink-primary)]'
-                              : 'bg-transparent border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                              ? 'border-[var(--accent-cobalt)]/45 bg-[var(--accent-cobalt-soft)] text-[var(--ink-primary)]'
+                              : 'border-transparent bg-transparent text-[var(--ink-secondary)] hover:border-[var(--hairline)] hover:bg-[var(--surface-glass-outer)] hover:text-[var(--ink-primary)]'
                           )}
                         >
-                          <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="flex min-w-0 items-center gap-2.5">
                             <span
                               className={clsx(
-                                'w-7 h-7 rounded-[8px] flex items-center justify-center shrink-0 border',
+                                'flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] border',
                                 isSelected
-                                  ? 'border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt)] text-white'
+                                  ? 'border-[var(--accent-cobalt)]/50 bg-[var(--accent-cobalt)] text-white'
                                   : 'border-[var(--hairline)] bg-[var(--surface-glass-outer)] text-[var(--ink-secondary)]'
                               )}
                             >
@@ -368,24 +383,24 @@ export function CommandPalette({
 
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className="text-[13px] font-medium tracking-[-0.015em] text-[var(--ink-primary)] truncate">
+                                <span className="truncate text-[13px] font-medium tracking-[-0.015em] text-[var(--ink-primary)]">
                                   {item.title}
                                 </span>
                                 {item.active && (
-                                  <span className="font-mono text-[9.5px] px-1.5 py-0.5 rounded-[4px] bg-[var(--accent-cobalt-soft)] text-[var(--accent-cobalt)]">
+                                  <span className="baseline-chip border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt-soft)] px-1.5 py-0.5 text-[9.5px] text-[var(--accent-cobalt)] [.dark_&]:text-sky-300">
                                     CURRENT
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11.5px] text-[var(--ink-muted)] truncate">
+                              <div className="truncate text-[11.5px] text-[var(--ink-muted)]">
                                 {item.subtitle}
                               </div>
                             </div>
                           </div>
 
-                          <div className="flex items-center gap-2 shrink-0">
+                          <div className="flex shrink-0 items-center gap-2">
                             {item.badge && (
-                              <span className="baseline-chip text-[10px] py-[2px] px-[6px]">
+                              <span className="baseline-chip px-[6px] py-[2px] text-[10px]">
                                 {item.badge}
                               </span>
                             )}
@@ -393,7 +408,7 @@ export function CommandPalette({
                               <ArrowRight
                                 size={13}
                                 weight="regular"
-                                className="text-[var(--accent-cobalt)]"
+                                className="text-[var(--accent-cobalt)] [.dark_&]:text-sky-300"
                               />
                             )}
                           </div>
@@ -407,7 +422,7 @@ export function CommandPalette({
           </div>
 
           {/* Bottom Keyboard Hint Footer */}
-          <div className="px-4 py-2.5 border-t border-[var(--hairline)] bg-[var(--surface-glass-outer)] flex items-center justify-between text-[11px] font-mono text-[var(--ink-muted)]">
+          <div className="relative z-10 flex shrink-0 items-center justify-between border-t border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-4 py-2.5 font-mono text-[11px] text-[var(--ink-muted)]">
             <div className="flex items-center gap-3">
               <span>UP/DOWN Navigate</span>
               <span>ENTER Select</span>

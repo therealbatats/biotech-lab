@@ -511,7 +511,7 @@ export function Mol3DViewer({
       style={{ height: stageHeightStyle }}
       className={twMerge(
         clsx(
-          'relative w-full rounded-[20px] overflow-hidden border border-[var(--hairline)] select-none',
+          'relative w-full rounded-[10px] overflow-hidden border border-[var(--hairline)] select-none',
           darkTheme ? 'bg-[#05070c]' : 'bg-[#edf1f7]',
           className
         )

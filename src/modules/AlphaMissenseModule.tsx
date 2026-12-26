@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { clsx } from 'clsx';
 import {
   CaretLeft,
   CaretRight,
   Check,
   Crosshair,
   Cube,
-  Dna,
   DownloadSimple,
   FunnelSimple,
   MagnifyingGlass,
@@ -21,6 +21,7 @@ import {
 import { LiquidGlassCard } from '../components/LiquidGlassCard';
 import { Mol3DViewer } from '../components/Mol3DViewer';
 import { SplitCurtainButton } from '../components/SplitCurtainButton';
+import { WorkbenchHeader } from '../components/WorkbenchHeader';
 import { fetchAlphaFold2, fetchAlphaMissense, searchUniProt } from '../lib/apiClient';
 import { PREVIEW_ALPHAFOLD2, PREVIEW_ALPHAMISSENSE } from '../lib/sampleDatasets';
 import { soundEngine } from '../lib/sound';
@@ -112,14 +113,23 @@ function classifyScore(score: number): 'likely_pathogenic' | 'ambiguous' | 'like
   return 'likely_benign';
 }
 
-function classBadgeTone(cls: string): string {
+function classBadgeTone(cls: string, darkTheme: boolean): string {
   if (cls === 'likely_pathogenic') {
-    return 'border-[#ef4444]/40 bg-[#ef4444]/14 text-[#f87171]';
+    return darkTheme
+      ? 'border-red-500/40 bg-red-500/15 text-red-300'
+      : 'border-red-600/35 bg-red-500/12 text-red-700';
   }
   if (cls === 'ambiguous') {
-    return 'border-slate-400/35 bg-slate-500/15 text-[var(--ink-secondary)]';
+    return darkTheme
+      ? 'border-slate-400/35 bg-slate-500/15 text-slate-300'
+      : 'border-slate-500/35 bg-slate-500/12 text-slate-700';
   }
-  return 'border-[#2563eb]/40 bg-[#2563eb]/14 text-[#60a5fa]';
+  if (cls === 'wild_type') {
+    return 'border-[var(--hairline-strong)] bg-[var(--surface-glass-outer)] text-[var(--ink-secondary)]';
+  }
+  return darkTheme
+    ? 'border-blue-500/40 bg-blue-500/15 text-blue-300'
+    : 'border-blue-600/35 bg-blue-500/12 text-blue-700';
 }
 
 interface HoveredCell {
@@ -144,37 +154,6 @@ interface VariantRow {
   score: number;
   classification: string;
   meanScore: number;
-}
-
-function CornerCrosshairs() {
-  return (
-    <>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute top-1.5 left-2 font-mono text-[10px] leading-none text-[var(--ink-muted)]"
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute top-1.5 right-2 font-mono text-[10px] leading-none text-[var(--ink-muted)]"
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute bottom-1.5 left-2 font-mono text-[10px] leading-none text-[var(--ink-muted)]"
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute bottom-1.5 right-2 font-mono text-[10px] leading-none text-[var(--ink-muted)]"
-      >
-        +
-      </span>
-    </>
-  );
 }
 
 export function AlphaMissenseModule({
@@ -482,6 +461,7 @@ export function AlphaMissenseModule({
     const inkPrimary = darkTheme ? '#f5f7fb' : '#0b0d12';
     const inkSecondary = darkTheme ? 'rgba(245,247,251,0.58)' : 'rgba(11,13,18,0.56)';
     const inkMuted = darkTheme ? 'rgba(245,247,251,0.34)' : 'rgba(11,13,18,0.38)';
+    const cobaltAccent = darkTheme ? '#60a5fa' : '#0055ff';
     const wtBg = darkTheme ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.06)';
     const wtDot = darkTheme ? 'rgba(245,247,251,0.75)' : 'rgba(11,13,18,0.68)';
     const cellGap = CELL_W >= 9 ? 1 : 0.4;
@@ -509,7 +489,7 @@ export function AlphaMissenseModule({
 
       // Residue position tick
       if (col === 0 || res.position % tickInterval === 0 || col === visibleResidues.length - 1) {
-        ctx.fillStyle = res.position === selectedResidue ? '#0055ff' : inkMuted;
+        ctx.fillStyle = res.position === selectedResidue ? cobaltAccent : inkMuted;
         ctx.font = '500 9px "Geist Mono Variable", ui-monospace, monospace';
         ctx.textAlign = 'center';
         ctx.fillText(String(res.position), centerX, 27);
@@ -517,7 +497,7 @@ export function AlphaMissenseModule({
 
       // Wild-type 1-letter sequence when cell width allows crisp text
       if (CELL_W >= 8.2) {
-        ctx.fillStyle = res.position === selectedResidue ? '#0055ff' : inkSecondary;
+        ctx.fillStyle = res.position === selectedResidue ? cobaltAccent : inkSecondary;
         ctx.font = '600 8.5px "Geist Mono Variable", ui-monospace, monospace';
         ctx.textAlign = 'center';
         ctx.fillText(res.wt, centerX, 37);
@@ -532,7 +512,7 @@ export function AlphaMissenseModule({
       const aa = AMINO_ACIDS[row];
       const yCenter = TOP_AXIS_H + row * ROW_H + ROW_H / 2;
       const isHoveredRow = hoveredCell?.mut === aa;
-      ctx.fillStyle = isHoveredRow ? '#0055ff' : inkSecondary;
+      ctx.fillStyle = isHoveredRow ? cobaltAccent : inkSecondary;
       ctx.fillText(aa, LEFT_AXIS_W - 8, yCenter);
     }
 
@@ -727,6 +707,8 @@ export function AlphaMissenseModule({
       jumpToResidue(parsedVariantFilter.foundResidue.position, parsedVariantFilter.mut);
     } else if (tableRows[0]) {
       jumpToResidue(tableRows[0].position, tableRows[0].mut);
+    } else {
+      soundEngine.playTick(560, 0.02);
     }
   };
 
@@ -799,6 +781,11 @@ export function AlphaMissenseModule({
     return null;
   }, [hoveredCell, selectedResidueData, selectedMut]);
 
+  const cobaltText = darkTheme ? 'text-[#60a5fa]' : 'text-[var(--accent-cobalt)]';
+  const pathogenicText = darkTheme ? 'text-red-300' : 'text-red-700';
+  const benignText = darkTheme ? 'text-blue-300' : 'text-blue-700';
+  const amberText = darkTheme ? 'text-amber-300' : 'text-amber-700';
+
   return (
     <motion.section
       initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
@@ -807,73 +794,66 @@ export function AlphaMissenseModule({
       className="space-y-6 pb-10"
       aria-label="AlphaMissense Proteome Pathogenicity Workbench"
     >
-      {/* Header Section */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex items-start gap-5">
-          <span
-            aria-hidden="true"
-            className="font-mono text-5xl sm:text-6xl font-light tracking-tighter leading-none select-none text-[var(--ink-muted)] opacity-55"
-          >
-            03
-          </span>
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="baseline-chip">
-                <Dna size={12} weight="regular" className="text-[#0055ff]" />
-                ALPHAMISSENSE 19xL SATURATION
-              </span>
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-[6px] border px-2 py-1 font-mono text-[11px] leading-none ${
-                  amData.source === 'live'
-                    ? 'border-emerald-500/35 bg-emerald-500/12 text-emerald-400'
-                    : 'border-amber-500/35 bg-amber-500/12 text-amber-400'
-                }`}
-              >
-                <span
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    amData.source === 'live' ? 'bg-emerald-400' : 'bg-amber-400'
-                  }`}
-                />
-                {amData.source === 'live' ? 'AFDB Live CSV + 3D' : 'Preview Snapshot'}
-              </span>
-              <span className="baseline-chip">
-                {amData.uniprotAccession} / {amData.gene}
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-medium tracking-[-0.03em] leading-[1.15]">
-              <span className="text-[var(--ink-secondary)]">Proteome-wide missense saturation, </span>
-              <span className="text-[var(--ink-primary)]">3D structural pathogenicity mapping.</span>
-            </h1>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          {!openApisEnabled && (
-            <button
-              type="button"
-              onClick={() => {
-                soundEngine.playTick(580, 0.025);
-                onOpenConnections();
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3.5 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[#0055ff]/50 transition-transform active:scale-[0.98]"
+      {/* Unified Architectural Workbench Header + Search & Saturation Controls */}
+      <WorkbenchHeader
+        index="03"
+        kicker="AlphaMissense 19xL Saturation"
+        mutedTitle="Proteome-wide missense saturation,"
+        primaryTitle="3D pathogenicity mapping."
+        subtitle="Stream 19xL human proteome amino-acid saturation matrices, inspect residue-level hotspots, and map pathogenicity scores directly onto synchronized AlphaFold 2 3D coordinates."
+        chips={[`${amData.uniprotAccession} / ${amData.gene}`, `${amData.length} AA`, '20xL Canvas + 3D']}
+        rightSlot={
+          <>
+            <span
+              className={clsx(
+                'baseline-chip font-mono text-[10.5px]',
+                amData.source === 'live'
+                  ? darkTheme
+                    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                    : 'border-emerald-600/35 bg-emerald-500/12 text-emerald-700'
+                  : darkTheme
+                  ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                  : 'border-amber-600/35 bg-amber-500/12 text-amber-700'
+              )}
             >
-              <PlugsConnected size={14} weight="regular" className="text-[#0055ff]" />
-              Connect Live AFDB
-            </button>
-          )}
-          <SplitCurtainButton
-            label={csvExported ? 'CSV Exported' : 'Export CSV'}
-            variant="cobalt"
-            icon={csvExported ? <Check size={13} weight="regular" /> : <DownloadSimple size={13} weight="regular" />}
-            onClick={handleExportCsv}
-            disabled={loading || amData.residues.length === 0}
-          />
-        </div>
-      </div>
-
-      {/* Search Bar: UniProt Accession + Presets + Specific Variant Filter */}
-      <LiquidGlassCard padding="md" coreClassName="relative">
-        <CornerCrosshairs />
+              <span
+                className={clsx(
+                  'h-1.5 w-1.5 rounded-full shrink-0',
+                  amData.source === 'live'
+                    ? darkTheme
+                      ? 'bg-emerald-400'
+                      : 'bg-emerald-600'
+                    : darkTheme
+                    ? 'bg-amber-400'
+                    : 'bg-amber-600'
+                )}
+              />
+              {amData.source === 'live' ? 'AFDB Live CSV + 3D' : 'Preview Snapshot'}
+            </span>
+            {!openApisEnabled && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playTick(580, 0.025);
+                  onOpenConnections();
+                }}
+                className="glass-btn rounded-[8px] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] whitespace-nowrap"
+              >
+                <PlugsConnected size={14} weight="regular" className={cobaltText} />
+                Connect Live AFDB
+              </button>
+            )}
+            <SplitCurtainButton
+              label={csvExported ? 'CSV Exported' : 'Export CSV'}
+              variant="cobalt"
+              shape="machined"
+              icon={csvExported ? <Check size={13} weight="regular" /> : <DownloadSimple size={13} weight="regular" />}
+              onClick={handleExportCsv}
+              disabled={loading || amData.residues.length === 0}
+            />
+          </>
+        }
+      >
         <div className="space-y-4">
           <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
             {/* UniProt Accession Search */}
@@ -897,7 +877,7 @@ export function AlphaMissenseModule({
                     value={accessionInput}
                     onChange={(e) => setAccessionInput(e.target.value)}
                     placeholder="P04637 or TP53, EGFR, BRAF..."
-                    className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#0055ff] focus:outline-none transition-colors"
+                    className="w-full rounded-[8px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-3 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
                   />
                 </div>
               </div>
@@ -906,6 +886,7 @@ export function AlphaMissenseModule({
                   type="submit"
                   label={loading ? 'Loading...' : 'Load Matrix'}
                   variant="primary"
+                  shape="machined"
                   icon={<Sparkle size={13} weight="regular" />}
                   disabled={loading}
                   className="w-full sm:w-auto justify-center"
@@ -921,7 +902,7 @@ export function AlphaMissenseModule({
               >
                 <span>Specific Variant Filter (e.g. R175H, V600E, G12D)</span>
                 {parsedVariantFilter?.foundResidue && (
-                  <span className="text-[#4d8dff]">
+                  <span className={clsx('font-medium', cobaltText)}>
                     Pos {parsedVariantFilter.foundResidue.position} matched
                   </span>
                 )}
@@ -945,14 +926,17 @@ export function AlphaMissenseModule({
                       }
                     }}
                     placeholder="Filter variant or residue position (R175H, 175, V600E)..."
-                    className="w-full rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-8 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[#0055ff] focus:outline-none transition-colors"
+                    className="w-full rounded-[8px] border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] py-2.5 pl-9 pr-8 font-mono text-xs uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--accent-cobalt)] focus:outline-none transition-colors"
                   />
                   {variantQuery && (
                     <button
                       type="button"
-                      onClick={() => setVariantQuery('')}
+                      onClick={() => {
+                        soundEngine.playTick(520, 0.018);
+                        setVariantQuery('');
+                      }}
                       aria-label="Clear variant filter"
-                      className="absolute right-2.5 text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                      className="absolute right-2.5 text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
                     >
                       <X size={13} weight="regular" />
                     </button>
@@ -962,9 +946,9 @@ export function AlphaMissenseModule({
                   type="button"
                   onClick={handleVariantLocate}
                   disabled={!variantQuery.trim()}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-3 py-2.5 font-mono text-xs text-[var(--ink-primary)] hover:border-[#0055ff] disabled:opacity-65 disabled:cursor-not-allowed whitespace-nowrap transition-transform active:scale-[0.98]"
+                  className="glass-btn rounded-[8px] px-3 py-2.5 font-mono text-xs text-[var(--ink-primary)] disabled:opacity-55 disabled:cursor-not-allowed whitespace-nowrap"
                 >
-                  <Target size={14} weight="regular" className="text-[#0055ff]" />
+                  <Target size={14} weight="regular" className={cobaltText} />
                   Focus
                 </button>
               </div>
@@ -986,14 +970,15 @@ export function AlphaMissenseModule({
                     setVariantQuery('');
                     loadAccession(preset.accession);
                   }}
-                  className={`inline-flex items-center gap-2 rounded-[8px] border px-2.5 py-1.5 font-mono text-[11px] transition-transform active:scale-[0.98] ${
+                  className={clsx(
+                    'glass-btn rounded-[8px] px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap',
                     isActive
-                      ? 'border-[#0055ff] bg-[#0055ff]/14 text-[var(--ink-primary)]'
-                      : 'border-[var(--hairline)] bg-[var(--surface-glass-pill)] text-[var(--ink-secondary)] hover:border-[var(--hairline-strong)] hover:text-[var(--ink-primary)]'
-                  }`}
+                      ? 'border-[var(--accent-cobalt)] ring-1 ring-[var(--accent-cobalt)]/25 text-[var(--ink-primary)]'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  )}
                 >
                   <span className="font-semibold text-[var(--ink-primary)]">{preset.accession}</span>
-                  <span className="text-[#4d8dff]">{preset.gene}</span>
+                  <span className={clsx('font-medium', cobaltText)}>{preset.gene}</span>
                 </button>
               );
             })}
@@ -1010,7 +995,7 @@ export function AlphaMissenseModule({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.22, ease: EASE_OUT_QUINT }}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#0055ff]/40 bg-[#0055ff]/10 px-3.5 py-2.5"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--accent-cobalt)]/40 bg-[var(--accent-cobalt-soft)] px-3.5 py-2.5"
               >
                 <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
                   <span className="font-semibold text-[var(--ink-primary)]">
@@ -1025,14 +1010,15 @@ export function AlphaMissenseModule({
                     </strong>
                   </span>
                   <span
-                    className={`rounded-[6px] border px-2 py-0.5 text-[10.5px] ${classBadgeTone(
-                      parsedVariantFilter.substitution.classification
-                    )}`}
+                    className={clsx(
+                      'baseline-chip text-[10.5px]',
+                      classBadgeTone(parsedVariantFilter.substitution.classification, darkTheme)
+                    )}
                   >
                     {parsedVariantFilter.substitution.classification}
                   </span>
                   {!parsedVariantFilter.wtMatches && (
-                    <span className="text-[11px] text-amber-400">
+                    <span className={clsx('text-[11px] font-medium', amberText)}>
                       Note: Sequence WT at pos {parsedVariantFilter.pos} is {parsedVariantFilter.foundResidue.wt}
                     </span>
                   )}
@@ -1042,9 +1028,9 @@ export function AlphaMissenseModule({
                   onClick={() =>
                     jumpToResidue(parsedVariantFilter.foundResidue!.position, parsedVariantFilter.mut)
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#0055ff] px-2.5 py-1 font-mono text-[11px] text-white active:scale-[0.98]"
+                  className="glass-btn rounded-[8px] border-[var(--accent-cobalt)] px-2.5 py-1.5 font-mono text-[11px] text-[var(--ink-primary)] whitespace-nowrap"
                 >
-                  <Crosshair size={13} weight="regular" />
+                  <Crosshair size={13} weight="regular" className={cobaltText} />
                   Jump Heatmap &amp; 3D
                 </button>
               </motion.div>
@@ -1053,24 +1039,30 @@ export function AlphaMissenseModule({
 
           {/* Error Notice */}
           {errorMsg && (
-            <div className="flex items-center gap-2 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-400">
+            <div
+              className={clsx(
+                'flex items-center gap-2 rounded-[10px] border px-3 py-2 text-xs',
+                darkTheme
+                  ? 'border-amber-500/35 bg-amber-500/12 text-amber-300'
+                  : 'border-amber-600/35 bg-amber-500/12 text-amber-800'
+              )}
+            >
               <WarningCircle size={15} weight="regular" className="shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
         </div>
-      </LiquidGlassCard>
+      </WorkbenchHeader>
 
       {/* Top KPI Strip */}
-      <LiquidGlassCard padding="none" coreClassName="relative">
-        <CornerCrosshairs />
+      <LiquidGlassCard padding="none" crosshairs>
         {loading ? (
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--hairline)]">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="p-4 sm:p-5 space-y-2.5 animate-pulse">
-                <div className="h-3 w-28 rounded bg-[var(--hairline-strong)]" />
-                <div className="h-7 w-24 rounded bg-[var(--hairline)]" />
-                <div className="h-1.5 w-full rounded bg-[var(--hairline)]" />
+                <div className="h-3 w-28 rounded-[4px] bg-[var(--hairline-strong)]" />
+                <div className="h-7 w-24 rounded-[4px] bg-[var(--hairline)]" />
+                <div className="h-1.5 w-full rounded-[3px] bg-[var(--hairline)]" />
               </div>
             ))}
           </div>
@@ -1087,7 +1079,7 @@ export function AlphaMissenseModule({
               <div className="font-editorial text-3xl sm:text-4xl leading-none tracking-tight text-[var(--ink-primary)] tabular-nums">
                 {amData.totalVariants.toLocaleString('en-US')}
               </div>
-              <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[var(--hairline)]">
+              <div className="flex h-1.5 w-full overflow-hidden rounded-[3px] bg-[var(--hairline)]">
                 <div style={{ width: `${pathPct}%`, backgroundColor: '#ef4444' }} />
                 <div style={{ width: `${ambigPct}%`, backgroundColor: '#94a3b8' }} />
                 <div style={{ width: `${benignPct}%`, backgroundColor: '#2563eb' }} />
@@ -1100,18 +1092,18 @@ export function AlphaMissenseModule({
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
                   Likely Pathogenic
                 </span>
-                <span className="font-mono text-[10.5px] text-[#f87171]">&gt;= 0.564</span>
+                <span className={clsx('font-mono text-[10.5px] font-medium', pathogenicText)}>&gt;= 0.564</span>
               </div>
               <div className="flex items-baseline gap-2.5">
                 <span className="font-mono text-2xl sm:text-3xl font-light tracking-tight text-[var(--ink-primary)] tabular-nums">
                   {amData.likelyPathogenicCount.toLocaleString('en-US')}
                 </span>
-                <span className="font-mono text-xs text-[#f87171] tabular-nums">
+                <span className={clsx('font-mono text-xs font-medium tabular-nums', pathogenicText)}>
                   {pathPct.toFixed(1)}%
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--hairline)]">
-                <div className="h-full rounded-full bg-[#ef4444]" style={{ width: `${pathPct}%` }} />
+              <div className="h-1.5 w-full overflow-hidden rounded-[3px] bg-[var(--hairline)]">
+                <div className="h-full rounded-[3px] bg-[#ef4444]" style={{ width: `${pathPct}%` }} />
               </div>
             </div>
 
@@ -1121,7 +1113,7 @@ export function AlphaMissenseModule({
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
                   Ambiguous
                 </span>
-                <span className="font-mono text-[10.5px] text-[var(--ink-muted)]">0.34 - 0.564</span>
+                <span className="font-mono text-[10.5px] text-[var(--ink-secondary)]">0.34 - 0.564</span>
               </div>
               <div className="flex items-baseline gap-2.5">
                 <span className="font-mono text-2xl sm:text-3xl font-light tracking-tight text-[var(--ink-primary)] tabular-nums">
@@ -1131,8 +1123,8 @@ export function AlphaMissenseModule({
                   {ambigPct.toFixed(1)}%
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--hairline)]">
-                <div className="h-full rounded-full bg-[#94a3b8]" style={{ width: `${ambigPct}%` }} />
+              <div className="h-1.5 w-full overflow-hidden rounded-[3px] bg-[var(--hairline)]">
+                <div className="h-full rounded-[3px] bg-[#94a3b8]" style={{ width: `${ambigPct}%` }} />
               </div>
             </div>
 
@@ -1142,18 +1134,18 @@ export function AlphaMissenseModule({
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--ink-secondary)]">
                   Likely Benign
                 </span>
-                <span className="font-mono text-[10.5px] text-[#60a5fa]">&lt; 0.34</span>
+                <span className={clsx('font-mono text-[10.5px] font-medium', benignText)}>&lt; 0.34</span>
               </div>
               <div className="flex items-baseline gap-2.5">
                 <span className="font-mono text-2xl sm:text-3xl font-light tracking-tight text-[var(--ink-primary)] tabular-nums">
                   {amData.likelyBenignCount.toLocaleString('en-US')}
                 </span>
-                <span className="font-mono text-xs text-[#60a5fa] tabular-nums">
+                <span className={clsx('font-mono text-xs font-medium tabular-nums', benignText)}>
                   {benignPct.toFixed(1)}%
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--hairline)]">
-                <div className="h-full rounded-full bg-[#2563eb]" style={{ width: `${benignPct}%` }} />
+              <div className="h-1.5 w-full overflow-hidden rounded-[3px] bg-[var(--hairline)]">
+                <div className="h-full rounded-[3px] bg-[#2563eb]" style={{ width: `${benignPct}%` }} />
               </div>
             </div>
           </div>
@@ -1163,15 +1155,13 @@ export function AlphaMissenseModule({
       {/* Main Split Workspace: Interactive Canvas Heatmap (Left 7 cols) + Synced 3D Structure (Right 5 cols) */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         {/* LEFT: 20 AA x Residue Window Interactive Canvas Heatmap */}
-        <LiquidGlassCard padding="md" className="xl:col-span-7" coreClassName="relative space-y-4">
-          <CornerCrosshairs />
-
+        <LiquidGlassCard padding="md" className="xl:col-span-7" crosshairs coreClassName="space-y-4">
           {/* Heatmap Header & Zoom Controls */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[11px] text-[var(--ink-muted)]">03.1</span>
-                <SlidersHorizontal size={15} weight="regular" className="text-[#0055ff]" />
+                <SlidersHorizontal size={15} weight="regular" className={cobaltText} />
                 <h2 className="text-sm sm:text-base font-medium tracking-tight text-[var(--ink-primary)]">
                   20 AA x Residue Saturation Heatmap
                 </h2>
@@ -1182,36 +1172,47 @@ export function AlphaMissenseModule({
             </div>
 
             {/* Zoom Window Width Selector */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <span className="font-mono text-[10.5px] uppercase text-[var(--ink-muted)]">Window:</span>
               <div
                 role="group"
                 aria-label="Heatmap residue window size"
-                className="inline-flex rounded-xl border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] p-0.5"
+                className="liquid-glass-pill rounded-[10px] p-1 inline-flex items-center gap-1"
               >
-                {WINDOW_SIZES.map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => {
-                      soundEngine.playTick(600, 0.02);
-                      setWindowSize(sz);
-                    }}
-                    className={`rounded-[9px] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors active:scale-[0.98] ${
-                      windowSize === sz
-                        ? 'bg-[#0055ff] text-white'
-                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    {sz} AA
-                  </button>
-                ))}
+                {WINDOW_SIZES.map((sz) => {
+                  const isActive = windowSize === sz;
+                  return (
+                    <button
+                      key={sz}
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playTick(600, 0.02);
+                        setWindowSize(sz);
+                      }}
+                      className={clsx(
+                        'glass-btn after:hidden !overflow-visible relative rounded-[8px] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors',
+                        isActive
+                          ? 'border-transparent text-white shadow-none'
+                          : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      )}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="am-win-pill"
+                          transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_OUT_EXPO }}
+                          className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.3)]"
+                        />
+                      )}
+                      <span className="relative z-10">{sz} AA</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
 
           {/* Glass Cell Inspector Readout */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass-pill)] px-3.5 py-2.5 min-h-[44px]">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3.5 py-2.5 min-h-[44px]">
             {inspectorPayload ? (
               <>
                 <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
@@ -1228,9 +1229,10 @@ export function AlphaMissenseModule({
                   </span>
                   <span className="text-[var(--hairline-strong)]">|</span>
                   <span
-                    className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 text-[10.5px] ${classBadgeTone(
-                      inspectorPayload.classification
-                    )}`}
+                    className={clsx(
+                      'baseline-chip text-[10.5px]',
+                      classBadgeTone(inspectorPayload.classification, darkTheme)
+                    )}
                   >
                     Class: {inspectorPayload.classification}
                   </span>
@@ -1247,7 +1249,7 @@ export function AlphaMissenseModule({
           </div>
 
           {/* Full-Protein Pathogenicity Sparkline Scrubber + Window Range Slider */}
-          <div className="space-y-2 rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass-pill)] p-3">
+          <div className="space-y-2 rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3">
             <div className="flex items-center justify-between font-mono text-[10.5px] text-[var(--ink-secondary)]">
               <span className="tabular-nums">
                 Showing residues <strong className="text-[var(--ink-primary)]">{visibleStartPos} - {visibleEndPos}</strong> of {totalResidues}
@@ -1261,7 +1263,7 @@ export function AlphaMissenseModule({
                   }}
                   disabled={clampedStartIdx === 0}
                   aria-label="Pan window left"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-lg border border-[var(--hairline-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-35 active:scale-[0.95]"
+                  className="glass-btn rounded-[8px] h-7 w-7 p-0 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-35 disabled:pointer-events-none"
                 >
                   <CaretLeft size={12} weight="regular" />
                 </button>
@@ -1273,7 +1275,7 @@ export function AlphaMissenseModule({
                   }}
                   disabled={clampedStartIdx >= maxWindowStart}
                   aria-label="Pan window right"
-                  className="inline-flex h-6 w-6 items-center justify-center rounded-lg border border-[var(--hairline-strong)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-35 active:scale-[0.95]"
+                  className="glass-btn rounded-[8px] h-7 w-7 p-0 text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-35 disabled:pointer-events-none"
                 >
                   <CaretRight size={12} weight="regular" />
                 </button>
@@ -1295,7 +1297,7 @@ export function AlphaMissenseModule({
                 setWindowStartIdx(nextStart);
                 soundEngine.playTick(620, 0.018);
               }}
-              className="relative h-7 w-full cursor-pointer rounded-lg overflow-hidden border border-[var(--hairline)] bg-[var(--surface-canvas)]/50"
+              className="relative h-7 w-full cursor-pointer rounded-[8px] overflow-hidden border border-[var(--hairline)] bg-[var(--surface-canvas)]/55"
               title="Click anywhere along sequence to jump heatmap window"
             >
               <div className="absolute inset-0 flex items-end gap-px px-0.5 py-0.5">
@@ -1314,7 +1316,7 @@ export function AlphaMissenseModule({
               {/* Active Viewport Window Indicator */}
               {totalResidues > 0 && (
                 <div
-                  className="pointer-events-none absolute top-0 bottom-0 border-x-2 border-[#0055ff] bg-[#0055ff]/18"
+                  className="pointer-events-none absolute top-0 bottom-0 border-x-2 border-[var(--accent-cobalt)] bg-[var(--accent-cobalt)]/18"
                   style={{
                     left: `${(clampedStartIdx / totalResidues) * 100}%`,
                     width: `${Math.max(4, (effectiveWindow / totalResidues) * 100)}%`,
@@ -1331,7 +1333,7 @@ export function AlphaMissenseModule({
                 value={clampedStartIdx}
                 onChange={(e) => setWindowStartIdx(Number(e.target.value))}
                 aria-label="Slide residue window position"
-                className="w-full accent-[#0055ff] cursor-pointer h-1.5"
+                className="w-full accent-[var(--accent-cobalt)] cursor-pointer h-1.5"
               />
             )}
           </div>
@@ -1339,7 +1341,7 @@ export function AlphaMissenseModule({
           {/* High-DPI Canvas Container */}
           <div
             ref={canvasHostRef}
-            className="relative w-full rounded-2xl border border-[var(--hairline)] bg-[var(--surface-canvas)]/45 p-2 overflow-hidden"
+            className="relative w-full rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-2 overflow-hidden"
           >
             {loading ? (
               <div
@@ -1388,15 +1390,13 @@ export function AlphaMissenseModule({
         </LiquidGlassCard>
 
         {/* RIGHT: Synced 3D Structural Pathogenicity Panel */}
-        <LiquidGlassCard padding="md" className="xl:col-span-5" coreClassName="relative flex flex-col justify-between gap-4">
-          <CornerCrosshairs />
-
+        <LiquidGlassCard padding="md" className="xl:col-span-5" crosshairs coreClassName="flex flex-col justify-between gap-4">
           <div className="space-y-3">
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-[11px] text-[var(--ink-muted)]">03.2</span>
-                  <Cube size={15} weight="regular" className="text-[#0055ff]" />
+                  <Cube size={15} weight="regular" className={cobaltText} />
                   <h2 className="text-sm sm:text-base font-medium tracking-tight text-[var(--ink-primary)]">
                     Synced 3D Structural Pathogenicity
                   </h2>
@@ -1406,35 +1406,37 @@ export function AlphaMissenseModule({
                 </p>
               </div>
               {selectedResidue !== null && (
-                <span className="baseline-chip text-[#4d8dff] border-[#0055ff]/40">
+                <span className={clsx('baseline-chip border-[var(--accent-cobalt)]/40 font-medium', cobaltText)}>
                   Res {selectedResidueData?.wt || ''}
                   {selectedResidue}
                 </span>
               )}
             </div>
 
-            <Mol3DViewer
-              data={af2Data.pdbText}
-              format="pdb"
-              colorMode="alphamissense"
-              residueScores={residueScoresMap}
-              highlightResidue={selectedResidue}
-              onResidueClick={handle3DResidueClick}
-              darkTheme={darkTheme}
-              height={415}
-            />
+            <div className="rounded-[10px] border border-[var(--hairline)] overflow-hidden">
+              <Mol3DViewer
+                data={af2Data.pdbText}
+                format="pdb"
+                colorMode="alphamissense"
+                residueScores={residueScoresMap}
+                highlightResidue={selectedResidue}
+                onResidueClick={handle3DResidueClick}
+                darkTheme={darkTheme}
+                height={415}
+              />
+            </div>
           </div>
 
           {/* Selected Residue 19-Substitution Breakdown Strip */}
           {selectedResidueData && (
-            <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass-pill)] p-3 space-y-2.5">
+            <div className="rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] p-3 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 font-mono text-xs">
                   <span className="font-semibold text-[var(--ink-primary)]">
                     Residue {AA_THREE_LETTER[selectedResidueData.wt] || selectedResidueData.wt}{' '}
                     {selectedResidueData.position}
                   </span>
-                  <span className="text-[var(--ink-muted)]">
+                  <span className="text-[var(--ink-secondary)]">
                     Mean {selectedResidueData.meanScore.toFixed(3)}
                   </span>
                 </div>
@@ -1445,7 +1447,7 @@ export function AlphaMissenseModule({
               <div className="grid grid-cols-10 gap-1">
                 <div
                   title={`Wild-type: ${selectedResidueData.wt}${selectedResidueData.position}`}
-                  className="flex flex-col items-center justify-center rounded-md py-1 font-mono text-[10px] border border-[var(--hairline-strong)] bg-[var(--surface-canvas)]/60 text-[var(--ink-primary)]"
+                  className="flex flex-col items-center justify-center rounded-[6px] py-1 font-mono text-[10px] border border-[var(--hairline-strong)] bg-[var(--surface-canvas)]/60 text-[var(--ink-primary)]"
                 >
                   <span className="font-semibold leading-none">{selectedResidueData.wt}</span>
                   <span className="text-[8.5px] text-[var(--ink-muted)] leading-tight mt-0.5">WT</span>
@@ -1461,9 +1463,10 @@ export function AlphaMissenseModule({
                         soundEngine.playTick(660, 0.018);
                       }}
                       title={`${selectedResidueData.wt}${selectedResidueData.position}${sub.mut}: ${sub.score.toFixed(3)} (${sub.classification})`}
-                      className={`flex flex-col items-center justify-center rounded-md py-1 font-mono text-[10px] transition-transform active:scale-[0.95] ${
-                        isPicked ? 'ring-2 ring-[#0055ff] ring-offset-1 ring-offset-[var(--surface-canvas)]' : ''
-                      }`}
+                      className={clsx(
+                        'flex flex-col items-center justify-center rounded-[6px] py-1 font-mono text-[10px] cursor-pointer transition-transform active:scale-[0.95]',
+                        isPicked && 'ring-2 ring-[var(--accent-cobalt)] ring-offset-1 ring-offset-[var(--surface-canvas)]'
+                      )}
                       style={{
                         backgroundColor: scoreToHeatmapColor(sub.score),
                         color: '#ffffff',
@@ -1483,14 +1486,12 @@ export function AlphaMissenseModule({
       </div>
 
       {/* Top Pathogenic Hotspots Table */}
-      <LiquidGlassCard padding="md" coreClassName="relative space-y-4">
-        <CornerCrosshairs />
-
+      <LiquidGlassCard padding="md" crosshairs coreClassName="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
               <span className="font-mono text-[11px] text-[var(--ink-muted)]">03.3</span>
-              <TableIcon size={15} weight="regular" className="text-[#0055ff]" />
+              <TableIcon size={15} weight="regular" className={cobaltText} />
               <h2 className="text-sm sm:text-base font-medium tracking-tight text-[var(--ink-primary)]">
                 Top Pathogenic Hotspots &amp; Variant Catalog
               </h2>
@@ -1501,7 +1502,11 @@ export function AlphaMissenseModule({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div
+            role="group"
+            aria-label="Filter variants by classification"
+            className="liquid-glass-pill rounded-[10px] p-1 inline-flex flex-wrap items-center gap-1"
+          >
             {(
               [
                 { id: 'all', label: 'All' },
@@ -1509,29 +1514,40 @@ export function AlphaMissenseModule({
                 { id: 'ambiguous', label: 'Ambiguous' },
                 { id: 'likely_benign', label: 'Benign' },
               ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => {
-                  soundEngine.playTick(580, 0.018);
-                  setTableClassFilter(opt.id);
-                }}
-                className={`rounded-[7px] border px-2.5 py-1 font-mono text-[11px] transition-colors active:scale-[0.98] ${
-                  tableClassFilter === opt.id
-                    ? 'border-[#0055ff] bg-[#0055ff]/14 text-[var(--ink-primary)]'
-                    : 'border-[var(--hairline)] bg-[var(--surface-glass-pill)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+            ).map((opt) => {
+              const isActive = tableClassFilter === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    soundEngine.playTick(580, 0.018);
+                    setTableClassFilter(opt.id);
+                  }}
+                  className={clsx(
+                    'glass-btn after:hidden !overflow-visible relative rounded-[8px] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap transition-colors',
+                    isActive
+                      ? 'border-transparent text-white shadow-none'
+                      : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  )}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="am-class-filter-pill"
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: EASE_OUT_EXPO }}
+                      className="absolute inset-0 rounded-[8px] bg-[var(--accent-cobalt)] shadow-[0_4px_14px_rgba(0,85,255,0.28)]"
+                    />
+                  )}
+                  <span className="relative z-10">{opt.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
         <div className="baseline-dashed-rule" />
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto rounded-[10px] border border-[var(--hairline)] bg-[var(--surface-glass-outer)] px-3">
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-[var(--hairline-strong)] font-mono text-[10.5px] uppercase tracking-wider text-[var(--ink-muted)]">
@@ -1558,11 +1574,10 @@ export function AlphaMissenseModule({
                     <tr
                       key={`${row.variant}-${idx}`}
                       onClick={() => jumpToResidue(row.position, row.mut)}
-                      className={`group cursor-pointer transition-colors ${
-                        isSelected
-                          ? 'bg-[#0055ff]/10'
-                          : 'hover:bg-[var(--surface-glass-pill)]'
-                      }`}
+                      className={clsx(
+                        'group cursor-pointer transition-colors',
+                        isSelected ? 'bg-[var(--accent-cobalt-soft)]' : 'hover:bg-[var(--surface-glass-pill)]'
+                      )}
                     >
                       <td className="py-2.5 pr-3 font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
                         {String(idx + 1).padStart(2, '0')}
@@ -1579,9 +1594,9 @@ export function AlphaMissenseModule({
                           <span className="font-mono font-medium text-[var(--ink-primary)] tabular-nums w-12">
                             {row.score.toFixed(4)}
                           </span>
-                          <div className="hidden sm:block h-1.5 w-24 overflow-hidden rounded-full bg-[var(--hairline)]">
+                          <div className="hidden sm:block h-1.5 w-24 overflow-hidden rounded-[3px] bg-[var(--hairline)]">
                             <div
-                              className="h-full rounded-full"
+                              className="h-full rounded-[3px]"
                               style={{
                                 width: `${Math.round(row.score * 100)}%`,
                                 backgroundColor: scoreToHeatmapColor(row.score),
@@ -1595,16 +1610,17 @@ export function AlphaMissenseModule({
                       </td>
                       <td className="py-2.5 px-3">
                         <span
-                          className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 font-mono text-[10.5px] ${classBadgeTone(
-                            row.classification
-                          )}`}
+                          className={clsx(
+                            'baseline-chip text-[10.5px]',
+                            classBadgeTone(row.classification, darkTheme)
+                          )}
                         >
                           {row.classification}
                         </span>
                       </td>
                       <td className="py-2.5 pl-3 text-right">
-                        <span className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline-strong)] bg-[var(--surface-glass-pill)] px-2 py-1 font-mono text-[10.5px] text-[var(--ink-secondary)] group-hover:border-[#0055ff] group-hover:text-[var(--ink-primary)] transition-colors">
-                          <Crosshair size={12} weight="regular" className="text-[#0055ff]" />
+                        <span className="glass-btn rounded-[8px] px-2.5 py-1 font-mono text-[10.5px] text-[var(--ink-secondary)] group-hover:border-[var(--accent-cobalt)] group-hover:text-[var(--ink-primary)] whitespace-nowrap">
+                          <Crosshair size={12} weight="regular" className={cobaltText} />
                           Focus 3D
                         </span>
                       </td>
