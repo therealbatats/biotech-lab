@@ -101,21 +101,6 @@ export function LiquidCausticCanvas({ darkTheme }: LiquidCausticCanvasProps) {
         ctx.fill();
       }
 
-      // Subtle architectural specular light ribbon (launch-film kinetic optical sweep)
-      const sweepY = height * (0.36 + Math.sin(t * 0.7) * 0.12);
-      const ribbon = ctx.createLinearGradient(0, sweepY - 80, width, sweepY + 80);
-      if (darkTheme) {
-        ribbon.addColorStop(0, 'rgba(255,255,255,0)');
-        ribbon.addColorStop(0.5, 'rgba(147,197,253,0.055)');
-        ribbon.addColorStop(1, 'rgba(255,255,255,0)');
-      } else {
-        ribbon.addColorStop(0, 'rgba(255,255,255,0)');
-        ribbon.addColorStop(0.5, 'rgba(255,255,255,0.42)');
-        ribbon.addColorStop(1, 'rgba(255,255,255,0)');
-      }
-      ctx.fillStyle = ribbon;
-      ctx.fillRect(0, sweepY - 90, width, 180);
-
       if (!reducedMotion) {
         rafId = window.requestAnimationFrame(render);
       }
