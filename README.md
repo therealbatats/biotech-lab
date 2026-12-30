@@ -2,7 +2,7 @@
 
 An Apple Liquid Glass inspired macOS desktop workstation and interactive scientific interface for Google DeepMind and open computational biology engines.
 
-> **Open-Source Interface Edition (v2.3.0)**: This public repository contains the complete macOS desktop & web UI, unified machined Liquid Glass design system, interactive 3D/2D scientific visualizers, macOS `.app` packager, and plug-and-play API connector layer ready to connect to your own endpoints and keys. Zero personal data, API keys, or private configurations are bundled.
+> **Open-Source Interface Edition (v2.3.1)**: This public repository contains the complete macOS desktop & web UI, unified machined Liquid Glass design system, interactive 3D/2D scientific visualizers, macOS `.app` packager, and plug-and-play API connector layer ready to connect to your own endpoints and keys. Zero personal data, API keys, or private configurations are bundled.
 
 ---
 
